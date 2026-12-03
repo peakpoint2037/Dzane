@@ -3,41 +3,20 @@ import { reviews } from "@/data/reviews";
 import { StarIcon } from "./icons";
 import type { Review } from "@/data/reviews";
 
-function initials(name: string) {
-  return name
-    .split(" ")
-    .map((part) => part[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-}
+type PhotoReview = Review & { photo: string };
 
-function ReviewCard({ review }: { review: Review }) {
+function ReviewCard({ review }: { review: PhotoReview }) {
   return (
     <div className="flex w-80 shrink-0 flex-col gap-3 overflow-hidden rounded-md border border-ink/10 bg-white shadow-sm">
-      <div
-        className={
-          review.kind === "studio-story"
-            ? "relative aspect-[2/3] w-full bg-lavender"
-            : review.photo
-            ? "relative aspect-[4/3] w-full bg-lavender sm:aspect-square"
-            : "relative flex aspect-[4/3] w-full items-center justify-center bg-gradient-to-br from-lavender to-lavender-dark sm:aspect-square"
-        }
-      >
-        {review.photo ? (
-          <Image
-            src={review.photo}
-            alt={`${review.name} wearing DZANE`}
-            fill
-            quality={90}
-            sizes="320px"
-            className={review.kind === "studio-story" ? "object-cover object-[50%_20%]" : "object-cover object-top"}
-          />
-        ) : (
-          <span className="font-serif text-3xl font-semibold text-gold">
-            {initials(review.name)}
-          </span>
-        )}
+      <div className="relative aspect-[2/3] w-full bg-lavender">
+        <Image
+          src={review.photo}
+          alt={`${review.name} wearing DZANE`}
+          fill
+          quality={90}
+          sizes="320px"
+          className={review.kind === "studio-story" ? "object-cover object-[50%_20%]" : "object-cover object-top"}
+        />
       </div>
       <div className="flex flex-col gap-3 px-5 pb-5 pt-1 first:pt-5">
         <div>
@@ -64,12 +43,10 @@ function ReviewCard({ review }: { review: Review }) {
 }
 
 export default function ReviewsSection() {
-  const sorted = [...reviews].sort((a, b) => {
-    if (a.photo && !b.photo) return -1;
-    if (!a.photo && b.photo) return 1;
-    return 0;
-  });
-  const track = [...sorted, ...sorted];
+  const photoReviews = reviews.filter(
+    (review): review is PhotoReview => Boolean(review.photo?.trim()),
+  );
+  const track = [...photoReviews, ...photoReviews];
 
   return (
     <section
