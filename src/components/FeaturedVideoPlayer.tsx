@@ -28,7 +28,7 @@ export default function FeaturedVideoPlayer({
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && !manuallyPaused.current) {
         void video.play().catch(() => {
-          // The button below remains available if the browser blocks autoplay.
+          // Desktop visitors can still start playback with the button below.
         });
       }
     }, { threshold: 0.25 });
@@ -77,7 +77,7 @@ export default function FeaturedVideoPlayer({
         <source src={source} type="video/mp4" />
         Your browser does not support video playback.
       </video>
-      <div className="text-center">
+      <div className="hidden text-center md:block">
         <button
           type="button"
           aria-controls={`${id}-player`}
