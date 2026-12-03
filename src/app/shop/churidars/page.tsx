@@ -145,7 +145,7 @@ export default async function ChuridarsPage() {
         </section>
 
         <section className="mx-auto max-w-5xl px-6 py-14">
-          <h2 className="text-center font-serif text-2xl text-ink">
+          <h2 id="churidar-fabric-collection" className="scroll-mt-28 text-center font-serif text-2xl text-ink">
             Our Churidar Fabric Collection
           </h2>
           <p className="mx-auto mt-2 max-w-md text-center text-xs text-ink/50">
