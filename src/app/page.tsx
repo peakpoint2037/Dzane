@@ -15,10 +15,10 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <FeaturedVideoSection
-          id="plum-floral-video"
-          title="Plum Floral, in Motion"
-          source="/videos/dzane-plum-floral.mp4"
-          poster="/images/dzane-plum-floral-poster.webp"
+          id="meera-medallion-video"
+          title="Meera Medallion, in Motion"
+          source="/videos/dzane-meera-medallion.mp4"
+          poster="/images/dzane-meera-medallion-poster.webp"
           href="/shop/readymade-wear"
           linkLabel="Shop Readymade Wear"
         />
