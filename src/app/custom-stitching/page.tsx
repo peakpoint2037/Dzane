@@ -15,7 +15,7 @@ import { blouseStitchingPrices } from "@/data/stitching";
 export const metadata = {
   title: "Custom Stitching | DZANE",
   description:
-    "Hand-finished custom stitching from DZANE — choose our fabric by price tier, or bring your own and we'll stitch it to your measurements.",
+    "Hand-finished custom stitching from DZANE — choose one of our fabrics, or bring your own and we'll stitch it to your measurements.",
 };
 
 const steps = [
@@ -23,7 +23,7 @@ const steps = [
     icon: TagIcon,
     title: "Pick a Fabric or Bring Your Own",
     description:
-      "Choose fabric by price tier for Churidar Fabrics & Nighty Fabrics, or bring your own fabric — we'll stitch either.",
+      "Choose a churidar or nighty fabric from our collection, or bring your own fabric — we'll stitch either.",
   },
   {
     icon: ShieldIcon,
@@ -49,12 +49,12 @@ const stitchedCategories = [
   {
     title: "Churidar Fabrics",
     href: "/shop/churidars",
-    description: "Fabric by price tier, stitched to your size.",
+    description: "Choose a fabric and have it stitched to your size.",
   },
   {
     title: "Nighties & Loungewear",
     href: "/shop/nighties-loungewear",
-    description: "Fabric by price tier, stitched to your size.",
+    description: "Choose a fabric and have it stitched to your size.",
   },
   {
     title: "Sarees",

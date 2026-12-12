@@ -4,44 +4,15 @@ import { useMemo, useState } from "react";
 import ProductGrid from "./ProductGrid";
 import type { PublicProduct } from "@/lib/products";
 
-import { getSalePrice } from "@/data/saleSkus";
-
-type PriceBand = { min: number; max: number; label: string };
-
-function computePriceBands(products: PublicProduct[]): PriceBand[] {
-  const prices = products.map((p) => getSalePrice(p) ?? p.sellingPrice).filter((p) => p > 0);
-  if (prices.length === 0) return [];
-
-  const min = Math.min(...prices);
-  const max = Math.max(...prices);
-  if (min === max) return [{ min, max, label: `₹${min}` }];
-
-  const range = max - min;
-  const step = range > 2000 ? 500 : range > 500 ? 250 : 100;
-  const bands: PriceBand[] = [];
-  let start = Math.floor(min / step) * step;
-  while (start < max) {
-    const end = start + step;
-    bands.push({ min: start, max: end, label: `₹${start} – ₹${end}` });
-    start = end;
-  }
-  return bands;
-}
-
 export default function ProductBrowser({
   products,
   dense = false,
-  showPriceFilter = true,
 }: {
   products: PublicProduct[];
   dense?: boolean;
-  showPriceFilter?: boolean;
 }) {
-  const [priceBand, setPriceBand] = useState("");
   const [color, setColor] = useState("");
   const [visibleCount, setVisibleCount] = useState(24);
-
-  const priceBands = useMemo(() => showPriceFilter ? computePriceBands(products) : [], [products, showPriceFilter]);
 
   const colors = useMemo(() => {
     const set = new Set<string>();
@@ -51,49 +22,16 @@ export default function ProductBrowser({
     return Array.from(set).sort((a, b) => a.localeCompare(b));
   }, [products]);
 
-  const filtered = useMemo(() => {
-    const band = priceBand ? priceBands[Number(priceBand)] : null;
-    return products.filter((p) => {
-      const price = getSalePrice(p) ?? p.sellingPrice;
-      if (band && (price < band.min || price > band.max))
-        return false;
-      if (color && p.color !== color) return false;
-      return true;
-    });
-  }, [products, priceBand, color, priceBands]);
-
-  const hasActiveFilters = (showPriceFilter && priceBand !== "") || color !== "";
+  const filtered = color ? products.filter((product) => product.color === color) : products;
 
   function clearFilters() {
     setVisibleCount(24);
-    setPriceBand("");
     setColor("");
   }
 
   return (
     <div>
       <div className="mb-6 flex flex-wrap items-center gap-3">
-        {priceBands.length > 1 && (
-          <div className="flex items-center gap-2 text-xs">
-            <label htmlFor="price-range" className="text-ink/50">
-              Price Range
-            </label>
-            <select
-              id="price-range"
-              value={priceBand}
-              onChange={(e) => { setPriceBand(e.target.value); setVisibleCount(24); }}
-              className="rounded-sm border border-ink/15 bg-white px-2 py-1.5 text-ink focus:border-gold focus:outline-none"
-            >
-              <option value="">All Prices</option>
-              {priceBands.map((band, i) => (
-                <option key={i} value={i}>
-                  {band.label}
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
-
         {colors.length > 1 && (
           <div className="flex items-center gap-2 text-xs">
             <label htmlFor="filter-by" className="text-ink/50">
@@ -115,7 +53,7 @@ export default function ProductBrowser({
           </div>
         )}
 
-        {hasActiveFilters && (
+        {color && (
           <button
             type="button"
             onClick={clearFilters}

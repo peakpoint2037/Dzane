@@ -17,7 +17,7 @@ export const searchIndex: SearchEntry[] = [
   {
     title: "Churidar Fabrics",
     href: "/shop/churidars",
-    description: "Pick a fabric by price tier and we stitch it to your size.",
+    description: "Choose a fabric and have it stitched to your measurements.",
     keywords: ["churidar", "churidars", "churidar fabrics", "salwar", "kameez", "stitching"],
   },
   {

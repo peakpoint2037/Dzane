@@ -68,7 +68,7 @@ export default async function SareesPage() {
           </p>
           {items.length > 0 ? (
             <div className="mt-8">
-              <ProductBrowser products={items} showPriceFilter={false} />
+              <ProductBrowser products={items} />
             </div>
           ) : (
             <div className="mx-auto mt-8 grid max-w-xs grid-cols-1 gap-4">
