@@ -24,12 +24,11 @@ export default function ChristmasHero() {
         </div>
         <div className="relative -mt-6 px-5 pb-7 text-center sm:px-10 md:mt-0 md:flex md:text-left md:min-h-[27rem] md:items-center md:py-14 lg:px-[7%]">
           <div className="max-w-xl">
-            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.24em] md:mb-4 md:text-xs text-[#e5c48f]">The Christmas Edit by DZANE</p>
             <h1 id="christmas-heading" className="font-serif text-balance text-[clamp(2.1rem,9vw,3.5rem)] leading-[1.02] tracking-tight md:text-[clamp(2.7rem,5.1vw,4.6rem)]">
-              Something beautiful to wear <em className="font-normal text-[#e8c690]">this Christmas.</em>
+              Make your Christmas look <em className="font-normal text-[#e8c690]">your own.</em>
             </h1>
             <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-[#fff6e6]/90 sm:text-base md:mx-0">
-              Find your Christmas Day saree, a favourite for the family dinner, or a fabric we can tailor just for you.
+              Choose a festive fabric you love and let us stitch it to your fit. Explore ready-to-wear favourites for your celebrations and elegant sarees for Christmas Day.
             </p>
             <p className="mt-4 flex items-center justify-center gap-2 text-[#e9bd76] md:mt-5 md:justify-start">
               <span aria-hidden="true">&#10022;</span>
