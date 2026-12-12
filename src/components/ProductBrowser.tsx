@@ -31,15 +31,17 @@ function computePriceBands(products: PublicProduct[]): PriceBand[] {
 export default function ProductBrowser({
   products,
   dense = false,
+  showPriceFilter = true,
 }: {
   products: PublicProduct[];
   dense?: boolean;
+  showPriceFilter?: boolean;
 }) {
   const [priceBand, setPriceBand] = useState("");
   const [color, setColor] = useState("");
   const [visibleCount, setVisibleCount] = useState(24);
 
-  const priceBands = useMemo(() => computePriceBands(products), [products]);
+  const priceBands = useMemo(() => showPriceFilter ? computePriceBands(products) : [], [products, showPriceFilter]);
 
   const colors = useMemo(() => {
     const set = new Set<string>();
@@ -60,7 +62,7 @@ export default function ProductBrowser({
     });
   }, [products, priceBand, color, priceBands]);
 
-  const hasActiveFilters = priceBand !== "" || color !== "";
+  const hasActiveFilters = (showPriceFilter && priceBand !== "") || color !== "";
 
   function clearFilters() {
     setVisibleCount(24);

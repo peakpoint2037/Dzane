@@ -1,3 +1,5 @@
+import Link from "next/link";
+import TailoringWhatsApp from "@/components/TailoringWhatsApp";
 import Header from "@/components/Header";
 import ChristmasHero, { ChristmasGiftHelp, ChristmasSaleBanner } from "@/components/ChristmasHero";
 import HowWeWorkSection from "@/components/HowWeWorkSection";
@@ -13,6 +15,25 @@ export default function Home() {
       <Header />
       <main className="christmas-home flex-1">
         <ChristmasHero />
+        <section aria-labelledby="home-tailoring-heading" className="mx-auto max-w-[90rem] px-3 pt-4 sm:px-7 sm:pt-6">
+          <div className="flex flex-col gap-4 rounded-2xl border border-[#e5ceb5] bg-[#fff8ec] p-4 sm:p-6 md:flex-row md:items-center md:justify-between md:gap-6">
+            <div>
+              <h2 id="home-tailoring-heading" className="font-serif text-2xl text-[#521025] sm:text-3xl">Custom Stitching</h2>
+              <p className="mt-1 text-sm leading-relaxed text-[#574038]">
+                Bring your own fabric or choose ours, and we&apos;ll stitch it to your measurements.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+              <TailoringWhatsApp />
+              <Link
+                href="/custom-stitching"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-[#a9747d] px-4 py-2.5 text-center text-sm font-semibold text-[#62172d] hover:bg-[#f5dfd7] sm:w-auto"
+              >
+                View stitching services
+              </Link>
+            </div>
+          </div>
+        </section>
         <CategorySection />
         <ChristmasSaleBanner />
         <TrustBar />
