@@ -38,7 +38,7 @@ export default function ChristmasHero() {
               </span>
               <span aria-hidden="true">&#10022;</span>
             </p>
-            <Link href="#collection" className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-3 rounded-full bg-[#f2dbb6] px-5 py-3 text-sm font-semibold text-[#531123] hover:bg-[#fff0d5] md:mt-6 md:w-auto md:bg-[#9b243d] md:text-white md:hover:bg-[#ac3350]">
+            <Link href="/shop/christmas-edit" className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-3 rounded-full bg-[#f2dbb6] px-5 py-3 text-sm font-semibold text-[#531123] hover:bg-[#fff0d5] md:mt-6 md:w-auto md:bg-[#9b243d] md:text-white md:hover:bg-[#ac3350]">
               Find Your Christmas Look <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>

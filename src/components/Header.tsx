@@ -161,7 +161,11 @@ export default function Header() {
           >
             {navLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="uppercase transition-colors hover:text-gold">
+                <Link
+                  href={link.href}
+                  aria-current={pathname === link.href ? "page" : undefined}
+                  className="uppercase transition-colors hover:text-gold aria-[current=page]:text-[#781c38]"
+                >
                   {link.label}
                 </Link>
               </li>
@@ -223,8 +227,9 @@ export default function Header() {
               <li key={link.href}>
                 <Link
                   href={link.href}
+                  aria-current={pathname === link.href ? "page" : undefined}
                   onClick={() => openMenu(false)}
-                  className="block py-3 uppercase tracking-wide transition-colors hover:text-gold"
+                  className="block py-3 uppercase tracking-wide transition-colors hover:text-gold aria-[current=page]:text-[#781c38]"
                 >
                   {link.label}
                 </Link>
