@@ -9,6 +9,7 @@ import {
   WhatsAppIcon,
 } from "@/components/icons";
 import { whatsappContacts } from "@/data/contacts";
+import { blouseStitchingPrices } from "@/data/stitching";
 
 export const metadata = {
   title: "Custom Stitching | DZANE",
@@ -39,8 +40,7 @@ const steps = [
 
 const stitchingPrices = [
   { item: "Churidar", price: "₹500 onwards" },
-  { item: "Normal Blouse", price: "₹350 onwards" },
-  { item: "Lining Blouse", price: "₹550 onwards" },
+  ...blouseStitchingPrices,
   { item: "Nighty", price: "₹100 onwards" },
 ];
 
@@ -58,7 +58,7 @@ const stitchedCategories = [
   {
     title: "Sarees",
     href: "/shop/sarees",
-    description: "Ready-made saree, blouse stitched to match.",
+    description: "Shop ready-made sarees. Blouse stitching is priced separately.",
   },
 ];
 

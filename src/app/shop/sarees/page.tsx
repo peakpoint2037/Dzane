@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import ProductBrowser from "@/components/ProductBrowser";
 import { NeedleIcon, TagIcon, WhatsAppIcon } from "@/components/icons";
 import { whatsappContacts } from "@/data/contacts";
+import { blouseStitchingPrices } from "@/data/stitching";
 import { fetchProducts } from "@/lib/products";
 
 // Backend can cold-start slowly on Render's free tier — give it room
@@ -12,7 +13,7 @@ export const maxDuration = 30;
 export const metadata = {
   title: "Sarees | DZANE",
   description:
-    "Shop ready-made sarees from ₹500 to ₹3,000, with matching blouse stitching available.",
+    "Shop ready-made sarees from ₹500 to ₹3,000. Blouse stitching is priced separately.",
 };
 
 const gallery = [
@@ -59,8 +60,7 @@ export default async function SareesPage() {
                 Sarees
               </h1>
               <p className="mt-2 max-w-sm text-sm text-ink/70 sm:text-base">
-                Ready-made sarees, with the blouse stitched to match your
-                size.
+                Ready-made sarees for everyday wear and special occasions.
               </p>
             </div>
           </div>
@@ -74,7 +74,7 @@ export default async function SareesPage() {
             </h2>
           </div>
           <p className="mx-auto mt-2 max-w-md text-center text-sm text-ink/60">
-            Our sarees range from ₹500 to ₹3,000. Message us for current
+            The prices below are for sarees only. Message us for current
             stock and photos in your price range.
           </p>
 
@@ -113,24 +113,31 @@ export default async function SareesPage() {
               <NeedleIcon className="h-5 w-5" />
             </span>
             <h2 className="mt-4 font-serif text-2xl text-ink">
-              Blouse Stitching Available
+              Blouse Stitching Prices
             </h2>
             <p className="mx-auto mt-2 max-w-md text-sm text-ink/60">
-              Every saree can be paired with a blouse stitched to your
-              measurements &mdash; bring your own blouse fabric or ask us
-              about matching options.
+              We can stitch a blouse to your measurements for a separate charge.
+              Bring your own fabric or ask us about matching options.
             </p>
+            <dl className="mx-auto mt-5 grid max-w-md gap-3 sm:grid-cols-2">
+              {blouseStitchingPrices.map(({ item, price }) => (
+                <div key={item} className="rounded-md border border-ink/10 bg-white/70 px-4 py-3">
+                  <dt className="text-sm text-ink/70">{item}</dt>
+                  <dd className="mt-1 font-serif text-lg text-ink">{price}</dd>
+                </div>
+              ))}
+            </dl>
             {stitchingContact && (
               <a
                 href={`https://wa.me/${stitchingContact.phone}?text=${encodeURIComponent(
-                  "Hi DZANE! I'd like my saree blouse stitched to my measurements.",
+                  "Hi DZANE! Could you quote the stitching price for a blouse made to my measurements?",
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-5 inline-flex items-center gap-2 rounded-sm border border-ink/30 px-8 py-3 text-xs font-semibold uppercase tracking-widest text-ink transition-colors hover:border-ink"
               >
                 <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
-                Chat With Our Tailors
+                Ask for a Stitching Quote
               </a>
             )}
           </div>

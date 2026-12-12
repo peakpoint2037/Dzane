@@ -41,7 +41,7 @@ export const searchIndex: SearchEntry[] = [
   {
     title: "Sarees",
     href: "/shop/sarees",
-    description: "Ready-made sarees with the blouse stitched to match.",
+    description: "Ready-made sarees. Blouse stitching is available at a separate charge.",
     keywords: ["saree", "sarees", "blouse", "blouse stitching"],
   },
   {
