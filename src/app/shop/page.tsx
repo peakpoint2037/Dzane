@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
 import { categories } from "@/data/categories";
+import { isChristmasSaleActive } from "@/data/saleSkus";
 
 export const metadata = {
   title: "Shop All Collections | DZANE",
@@ -28,12 +29,14 @@ const moreCollections = [
     cta: "Shop Now",
     gradient: "from-stone-200 via-cream-dark to-cream",
   },
-  {
-    title: "Sale",
-    href: "/shop/sale",
-    cta: "Shop Now",
-    gradient: "from-gold-light/40 via-cream-dark to-cream",
-  },
+  ...(isChristmasSaleActive ? [
+    {
+      title: "Sale",
+      href: "/shop/sale",
+      cta: "Shop Now",
+      gradient: "from-gold-light/40 via-cream-dark to-cream",
+    },
+  ] : []),
 ];
 
 export default function ShopPage() {

@@ -1,3 +1,5 @@
+import { isChristmasSaleActive } from "./saleSkus";
+
 export type SearchEntry = {
   title: string;
   href: string;
@@ -66,12 +68,14 @@ export const searchIndex: SearchEntry[] = [
     description: "How our fabric + stitching process works, start to finish.",
     keywords: ["custom stitching", "stitching", "tailoring", "measurements", "bring your own fabric"],
   },
-  {
-    title: "Sale",
-    href: "/shop/sale",
-    description: "Discounted DZANE pieces, while stocks last.",
-    keywords: ["sale", "discount", "offer", "clearance"],
-  },
+  ...(isChristmasSaleActive ? [
+    {
+      title: "Sale",
+      href: "/shop/sale",
+      description: "Discounted DZANE pieces, while stocks last.",
+      keywords: ["sale", "discount", "offer", "clearance"],
+    },
+  ] : []),
   {
     title: "About Us",
     href: "/about",
@@ -94,16 +98,13 @@ export const searchIndex: SearchEntry[] = [
   {
     title: "Offers & Rewards",
     href: "/#offers-heading",
-    description: "Points & rewards, welcome offer, referrals and free shipping.",
+    description: "Points, rewards and free shipping.",
     keywords: [
       "offers",
       "rewards",
       "points",
       "discount",
       "loyalty",
-      "referral",
-      "refer",
-      "welcome offer",
       "free shipping",
     ],
   },

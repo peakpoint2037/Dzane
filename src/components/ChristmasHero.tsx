@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import christmasPhoto from "../../public/images/christmas-velvet-gifts.webp";
 import salePhoto from "../../public/images/christmas-gift-editorial.webp";
-import { christmasDiscount } from "@/data/saleSkus";
+import { christmasDiscount, isChristmasSaleActive } from "@/data/saleSkus";
 import { whatsappContacts } from "@/data/contacts";
 
 export default function ChristmasHero() {
@@ -49,6 +49,8 @@ export default function ChristmasHero() {
 }
 
 export function ChristmasSaleBanner() {
+  if (!isChristmasSaleActive) return null;
+
   return (
     <section aria-labelledby="christmas-sale-heading" className="mx-3 overflow-hidden rounded-2xl bg-[#5c1023] text-[#fff6e6] sm:mx-7 md:mx-0 md:rounded-none">
       <div className="mx-auto grid max-w-[90rem] md:grid-cols-[1.05fr_0.95fr]">

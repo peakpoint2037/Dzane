@@ -23,7 +23,7 @@ export default function OffersSection() {
             Offers &amp; Rewards
           </h2>
         </div>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2">
           {offers.map((offer) => {
             const Icon = iconMap[offer.icon];
             return (

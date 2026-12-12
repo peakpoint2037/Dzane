@@ -1,17 +1,31 @@
 import { whatsappContacts } from "@/data/contacts";
 import Header from "@/components/Header";
+import ComingSoon from "@/components/ComingSoon";
 import ProductBrowser from "@/components/ProductBrowser";
-import { christmasDiscount, getSalePrice } from "@/data/saleSkus";
+import { christmasDiscount, getSalePrice, isChristmasSaleActive } from "@/data/saleSkus";
 import { fetchProducts } from "@/lib/products";
 
 export const maxDuration = 30;
 
 export const metadata = {
-  title: "Christmas Sale | DZANE",
-  description: `Save ${christmasDiscount}% on in-stock DZANE pieces this Christmas.`,
+  title: isChristmasSaleActive ? "Christmas Sale | DZANE" : "Offers | DZANE",
+  description: isChristmasSaleActive
+    ? `Save ${christmasDiscount}% on in-stock DZANE pieces this Christmas.`
+    : "Check back for future DZANE offers.",
 };
 
 export default async function SalePage() {
+  if (!isChristmasSaleActive) {
+    return (
+      <ComingSoon
+        heading="New offers"
+        description="Check back for our next offers."
+        waMessage="Hi DZANE! I'd like to know about upcoming offers."
+        ctaLabel="Ask on WhatsApp"
+      />
+    );
+  }
+
   const { items, pagination } = await fetchProducts({ limit: 100 });
   const remainingPages = await Promise.all(
     Array.from({ length: Math.max(0, pagination.totalPages - 1) }, (_, index) =>
