@@ -30,7 +30,8 @@ export const categories: Category[] = [
     cta: "Shop Now",
     gradient: "from-emerald-200/60 via-cream-dark to-cream",
     image: "/images/fabric-finds-christmas-portrait.webp",
-    imageFocus: "object-[center_27%]",
+    imageFocus: "object-[center_28%]",
+    imageScale: 1.14,
   },
   {
     title: "Cozy Lounge",

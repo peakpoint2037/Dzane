@@ -59,7 +59,7 @@ export default async function ChuridarsPage() {
             preload
             quality={90}
             sizes="100vw"
-            className="object-cover object-[center_16%]"
+            className="origin-top scale-[1.14] object-cover object-[center_14%]"
           />
           <div className="absolute inset-0 flex items-center bg-gradient-to-r from-cream/90 via-cream/40 to-transparent">
             <div className="mx-auto w-full max-w-7xl px-6">
