@@ -2,7 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import type { PublicProduct } from "@/lib/products";
 
+import { christmasDiscount, getSalePrice } from "@/data/saleSkus";
+
 function ProductCard({ product }: { product: PublicProduct }) {
+  const salePrice = getSalePrice(product);
+
   return (
     <Link
       href={`/product/${product.id}`}
@@ -21,6 +25,11 @@ function ProductCard({ product }: { product: PublicProduct }) {
         ) : (
           <span className="flex h-full items-center justify-center px-3 text-center text-[11px] text-ink/30">
             No photo yet
+          </span>
+        )}
+        {salePrice !== null && (
+          <span className="absolute top-2 left-2 rounded-full bg-[#801a32] px-2.5 py-1 text-xs font-semibold text-white">
+            {christmasDiscount}% off
           </span>
         )}
         {!product.inStock && (
@@ -44,7 +53,14 @@ function ProductCard({ product }: { product: PublicProduct }) {
           </p>
         )}
         <p className="mt-1 font-serif text-base text-gold">
-          ₹{product.sellingPrice}
+          {salePrice !== null ? (
+            <>
+              <del className="mr-2 text-sm text-ink/60">&#8377;{product.sellingPrice}</del>
+              <span className="font-semibold text-[#801a32]">&#8377;{salePrice}</span>
+            </>
+          ) : (
+            <>&#8377;{product.sellingPrice}</>
+          )}
         </p>
       </div>
     </Link>

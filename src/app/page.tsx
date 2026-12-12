@@ -1,10 +1,9 @@
 import Header from "@/components/Header";
-import Hero from "@/components/Hero";
+import ChristmasHero, { ChristmasGiftHelp, ChristmasSaleBanner } from "@/components/ChristmasHero";
 import HowWeWorkSection from "@/components/HowWeWorkSection";
 import OffersSection from "@/components/OffersSection";
 import CategorySection from "@/components/CategorySection";
 import FeaturedVideoSection from "@/components/FeaturedVideoSection";
-// import VisitStudioSection from "@/components/VisitStudioSection";
 import TrustBar from "@/components/TrustBar";
 import ReviewsSection from "@/components/ReviewsSection";
 
@@ -12,8 +11,11 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main className="flex-1">
-        <Hero />
+      <main className="christmas-home flex-1">
+        <ChristmasHero />
+        <CategorySection />
+        <ChristmasSaleBanner />
+        <TrustBar />
         <FeaturedVideoSection
           id="plum-floral-video"
           title="Plum Floral, in Motion"
@@ -35,11 +37,9 @@ export default function Home() {
           <p>Discover our Churidar Fabric Collection and bring your dream outfit to life with our custom stitching.</p>
         </FeaturedVideoSection>
         <HowWeWorkSection />
-        <CategorySection />
-        {/* <VisitStudioSection /> */}
-        <TrustBar />
         <OffersSection />
         <ReviewsSection />
+        <ChristmasGiftHelp />
       </main>
     </>
   );

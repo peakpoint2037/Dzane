@@ -4,6 +4,7 @@ import ProductGallery from "@/components/ProductGallery";
 import { WhatsAppIcon } from "@/components/icons";
 import { whatsappContacts } from "@/data/contacts";
 import { fetchProduct } from "@/lib/products";
+import { christmasDiscount, getSalePrice } from "@/data/saleSkus";
 
 // Backend can cold-start slowly on Render's free tier — give it room
 // to wake up before Vercel kills the request.
@@ -33,9 +34,11 @@ export default async function ProductPage({
 
   if (!product) notFound();
 
+  const salePrice = getSalePrice(product);
   const orderContact = whatsappContacts[0];
   const waHref = `https://wa.me/${orderContact.phone}?text=${encodeURIComponent(
-    `Hi DZANE! I'd like to order ${product.name} (${product.sku}).`
+    `Hi DZANE! I'd like to order ${product.name} (${product.sku}).` +
+      (salePrice === null ? "" : ` Christmas Sale price: INR ${salePrice}.`)
   )}`;
 
   return (
@@ -63,7 +66,17 @@ export default async function ProductPage({
               )}
 
               <p className="mt-4 font-serif text-3xl text-gold">
-                ₹{product.sellingPrice}
+                {salePrice !== null ? (
+                  <>
+                    <del className="mr-3 text-lg text-ink/60">&#8377;{product.sellingPrice}</del>
+                    <span className="text-[#801a32]">&#8377;{salePrice}</span>
+                    <span className="ml-3 text-sm font-semibold text-[#801a32]">
+                      Christmas Sale &middot; {christmasDiscount}% off
+                    </span>
+                  </>
+                ) : (
+                  <>&#8377;{product.sellingPrice}</>
+                )}
               </p>
 
               <p className="mt-1 text-xs uppercase tracking-wide text-ink/40">

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import SiteSearch from "./SiteSearch";
+import { christmasDiscount } from "@/data/saleSkus";
 import { navLinks } from "@/data/nav";
 import {
   LeafIcon,
@@ -14,18 +15,12 @@ import {
   CloseIcon,
 } from "./icons";
 
-// On the homepage, the header floats transparently over the hero photo until
-// the section right after it ("How We Work") scrolls up to this fraction of
-// the viewport height, then turns solid.
-const SOLID_TRIGGER_VIEWPORT_FRACTION = 0.2;
-
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const [solid, setSolid] = useState(!isHome);
   const headerRef = useRef<HTMLElement>(null);
   const [headerHeight, setHeaderHeight] = useState(0);
 
@@ -43,22 +38,6 @@ export default function Header() {
       setSearchQuery("");
     }
   };
-
-  useEffect(() => {
-    if (!isHome) return;
-    const onScroll = () => {
-      const target = document.getElementById("how-we-work-section");
-      const top = target?.getBoundingClientRect().top ?? Infinity;
-      setSolid(top <= window.innerHeight * SOLID_TRIGGER_VIEWPORT_FRACTION);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [isHome]);
 
   // Measure the header's own height so the full-screen mobile menu can start
   // right below it instead of a hardcoded pixel value (the header's height
@@ -84,29 +63,19 @@ export default function Header() {
     };
   }, [menuOpen, searchOpen]);
 
-  const panelOpen = menuOpen || searchOpen;
-  const transparent = isHome && !solid && !panelOpen;
-  const textColor = transparent ? "text-cream" : "text-ink";
-
   return (
     <header
       ref={headerRef}
-      className={`${isHome ? "fixed" : "sticky"} inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        // While a full-screen panel is open the header has to match it,
-        // otherwise a white bar sits on top of the blush sheet. The menu is
-        // mobile-only; search is only a sheet below `sm` (a dropdown above),
-        // so above that the header keeps its normal colour.
-        menuOpen
-          ? "bg-lavender"
-          : searchOpen
-            ? "bg-lavender sm:bg-cream"
-            : transparent
-              ? "bg-transparent"
-              : "bg-cream"
+      className={`sticky inset-x-0 top-0 z-50 text-ink transition-colors ${
+        menuOpen ? "bg-lavender" : searchOpen ? "bg-lavender sm:bg-cream" : isHome ? "bg-[#fbf2e3]" : "bg-cream"
       }`}
     >
       {/* Announcement bar */}
-      {!transparent && (
+      {isHome ? (
+        <Link href="/shop/sale" className="block bg-[#15352a] px-4 py-2 text-center text-xs font-medium tracking-wide text-[#fff5df] hover:bg-[#234c3b]">
+          <span aria-hidden="true">&#10022; </span> Christmas Sale &middot; {christmasDiscount}% off in-stock styles <span aria-hidden="true">&rarr;</span>
+        </Link>
+      ) : (
         <div className="hidden bg-olive text-cream/90 md:block">
           <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2 text-[11px] tracking-wide">
             <div className="flex items-center gap-6">
@@ -132,21 +101,32 @@ export default function Header() {
       )}
 
       {/* Nav (mobile menu toggle + category links + cart) */}
-      <nav className={transparent ? "" : "border-t border-ink/10"}>
+      <nav className="border-b border-ink/10">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
           <div className="-ml-2 flex items-center gap-2">
             <button
               type="button"
               onClick={() => openMenu(!menuOpen)}
-              className={`flex h-9 w-9 items-center justify-center lg:hidden ${textColor}`}
+              className="flex h-9 w-9 items-center justify-center lg:hidden"
               aria-label="Toggle menu"
             >
               {menuOpen ? <CloseIcon className="h-6 w-6" /> : <MenuIcon className="h-6 w-6" />}
             </button>
+            <Link
+              href="/"
+              aria-label="DZANE home"
+              onClick={() => {
+                openMenu(false);
+                openSearch(false);
+              }}
+              className="shrink-0 rounded-sm px-1 py-2 font-serif text-xl tracking-[0.16em] hover:text-[#b44051] sm:text-2xl"
+            >
+              DZANE
+            </Link>
           </div>
 
           <ul
-            className={`hidden flex-1 items-center justify-center gap-8 text-xs font-medium tracking-wide lg:flex ${textColor}`}
+            className="hidden flex-1 items-center justify-center gap-x-4 px-3 text-center text-xs font-medium tracking-wide lg:flex xl:gap-x-7"
           >
             {navLinks.map((link) => (
               <li key={link.href}>
@@ -157,7 +137,7 @@ export default function Header() {
             ))}
           </ul>
 
-          <div className={`-mr-2 ${textColor}`}>
+          <div className="-mr-2">
             <SiteSearch
               open={searchOpen}
               onOpenChange={openSearch}

@@ -81,3 +81,40 @@ body {
   color: transparent;
   animation: shimmer 3.5s ease-in-out infinite;
 }
+
+.christmas-home {
+  --color-cream: #f8efdf;
+  --color-cream-dark: #eddfc8;
+  --color-lavender: #f2e6d3;
+  --color-lavender-dark: #e8d6bc;
+  --color-ink: #233229;
+  --color-gold: #9e2945;
+  --color-gold-light: #bd4e64;
+  --color-gold-dark: #75172f;
+  --color-olive: #255346;
+  --color-olive-light: #376c5c;
+  --color-plum: #8b2441;
+  background: var(--color-cream);
+}
+
+.christmas-hero {
+  background-image: radial-gradient(ellipse at 5% 20%, #1c4032, transparent 65%);
+}
+
+.christmas-hero-photo::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(0deg, #15352a, transparent 34%);
+}
+
+@media (min-width: 768px) {
+  .christmas-hero-photo::after {
+    background: linear-gradient(90deg, #17392c 0%, #102d24af 22%, transparent 66%);
+  }
+}
+
+.christmas-home + footer {
+  background: #0e281f;
+  color: #f8efdf;
+}

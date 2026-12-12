@@ -4,10 +4,12 @@ import { useMemo, useState } from "react";
 import ProductGrid from "./ProductGrid";
 import type { PublicProduct } from "@/lib/products";
 
+import { getSalePrice } from "@/data/saleSkus";
+
 type PriceBand = { min: number; max: number; label: string };
 
 function computePriceBands(products: PublicProduct[]): PriceBand[] {
-  const prices = products.map((p) => p.sellingPrice).filter((p) => p > 0);
+  const prices = products.map((p) => getSalePrice(p) ?? p.sellingPrice).filter((p) => p > 0);
   if (prices.length === 0) return [];
 
   const min = Math.min(...prices);
@@ -50,7 +52,8 @@ export default function ProductBrowser({
   const filtered = useMemo(() => {
     const band = priceBand ? priceBands[Number(priceBand)] : null;
     return products.filter((p) => {
-      if (band && (p.sellingPrice < band.min || p.sellingPrice > band.max))
+      const price = getSalePrice(p) ?? p.sellingPrice;
+      if (band && (price < band.min || price > band.max))
         return false;
       if (color && p.color !== color) return false;
       return true;
