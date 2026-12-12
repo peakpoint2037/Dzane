@@ -13,7 +13,7 @@ import {
   HeartIcon,
   TruckIcon,
   UserIcon,
-  MoreIcon,
+  MenuIcon,
   CloseIcon,
 } from "./icons";
 
@@ -191,12 +191,12 @@ export default function Header() {
               ref={menuButtonRef}
               type="button"
               onClick={() => openMenu(!menuOpen)}
-              aria-label={menuOpen ? "Close more options" : "More options"}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               aria-controls={menuOpen ? "header-more-nav" : undefined}
               className="grid size-11 place-items-center rounded-full hover:bg-ink/5 hover:text-[#781c38]"
             >
-              {menuOpen ? <CloseIcon className="size-5" /> : <MoreIcon className="size-6" />}
+              {menuOpen ? <CloseIcon className="size-5" /> : <MenuIcon className="size-6" />}
             </button>
           </div>
         </div>
