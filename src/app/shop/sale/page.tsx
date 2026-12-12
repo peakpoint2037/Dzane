@@ -36,27 +36,29 @@ export default async function SalePage() {
     <>
       <Header />
       <main className="flex-1 bg-[#fff2ef]">
-        <div className="mx-auto max-w-7xl px-3 pt-3 sm:px-8 sm:pt-6">
-          <section
-            aria-labelledby="sale-heading"
-            className="grid overflow-hidden rounded-2xl bg-[#5c1023] text-[#fff5df] md:min-h-80 md:grid-cols-2"
-          >
-            <div className="flex flex-col items-center justify-center px-5 py-9 text-center sm:px-10">
-              <h1 id="sale-heading" className="font-serif text-4xl sm:text-5xl">Christmas Sale</h1>
-              <p className="mt-3 text-sm text-[#ffce79]">{christmasDiscount}% off selected sarees. Order via WhatsApp.</p>
+        <section
+          aria-labelledby="sale-heading"
+          className="relative aspect-[4/3] min-h-64 w-full overflow-hidden bg-[#f4e4d6] sm:aspect-[16/7]"
+        >
+          <Image
+            src={sweetDealsPhoto}
+            alt="Red floral outfit in a Kerala garden decorated for Christmas"
+            fill
+            preload
+            sizes="100vw"
+            className="object-cover object-[center_22%]"
+          />
+          <div className="absolute inset-0 flex items-center bg-linear-to-r from-[#fff5e8]/95 via-[#fff5e8]/60 to-transparent sm:via-[#fff5e8]/35">
+            <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
+              <div className="max-w-[52%] sm:max-w-sm">
+                <h1 id="sale-heading" className="font-serif text-3xl leading-none text-[#521025] sm:text-5xl">Christmas Sale</h1>
+                <p className="mt-3 text-sm font-medium text-[#421d28] sm:text-base">
+                  {christmasDiscount}% off selected sarees. Order via WhatsApp.
+                </p>
+              </div>
             </div>
-            <div className="relative aspect-[5/4] overflow-hidden bg-[#19372a] md:aspect-auto">
-              <Image
-                src={sweetDealsPhoto}
-                alt="Red floral outfit in a Kerala garden decorated for Christmas"
-                fill
-                preload
-                sizes="(min-width: 1280px) 608px, (min-width: 768px) 50vw, 96vw"
-                className="object-cover object-[center_36%]"
-              />
-            </div>
-          </section>
-        </div>
+          </div>
+        </section>
         <section aria-label="Christmas sale products" className="mx-auto max-w-7xl px-6 py-8">
           {saleItems.length > 0 ? (
             <ProductBrowser products={saleItems} dense />
