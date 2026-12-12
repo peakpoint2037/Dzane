@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import SiteSearch from "./SiteSearch";
 import { christmasDiscount } from "@/data/saleSkus";
 import { navLinks } from "@/data/nav";
@@ -104,6 +105,27 @@ export default function Header() {
       <nav className="border-b border-ink/10">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
           <div className="-ml-2 flex items-center gap-2">
+            <Link
+              href="/"
+              aria-label="DZANE home"
+              onClick={() => {
+                openMenu(false);
+                openSearch(false);
+              }}
+              className="inline-flex shrink-0 items-center gap-2 rounded-sm px-1 py-2 font-serif text-xl tracking-[0.16em] hover:text-[#b44051] sm:text-2xl"
+            >
+              <span aria-hidden="true" className="block size-8 overflow-hidden">
+                <Image
+                  src="/images/dzane-brand-black.svg"
+                  alt=""
+                  width={32}
+                  height={40}
+                  unoptimized
+                  className="max-w-none"
+                />
+              </span>
+              <span>DZANE</span>
+            </Link>
             <button
               type="button"
               onClick={() => openMenu(!menuOpen)}
@@ -112,17 +134,6 @@ export default function Header() {
             >
               {menuOpen ? <CloseIcon className="h-6 w-6" /> : <MenuIcon className="h-6 w-6" />}
             </button>
-            <Link
-              href="/"
-              aria-label="DZANE home"
-              onClick={() => {
-                openMenu(false);
-                openSearch(false);
-              }}
-              className="shrink-0 rounded-sm px-1 py-2 font-serif text-xl tracking-[0.16em] hover:text-[#b44051] sm:text-2xl"
-            >
-              DZANE
-            </Link>
           </div>
 
           <ul
