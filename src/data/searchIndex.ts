@@ -67,12 +67,6 @@ export const searchIndex: SearchEntry[] = [
     keywords: ["custom stitching", "stitching", "tailoring", "measurements", "bring your own fabric"],
   },
   {
-    title: "New Arrivals",
-    href: "/shop/new-arrivals",
-    description: "Our latest pieces.",
-    keywords: ["new arrivals", "new", "latest"],
-  },
-  {
     title: "Sale",
     href: "/shop/sale",
     description: "Discounted DZANE pieces, while stocks last.",

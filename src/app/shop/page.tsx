@@ -29,12 +29,6 @@ const moreCollections = [
     gradient: "from-stone-200 via-cream-dark to-cream",
   },
   {
-    title: "New Arrivals",
-    href: "/shop/new-arrivals",
-    cta: "Shop Now",
-    gradient: "from-lavender via-cream-dark to-cream",
-  },
-  {
     title: "Sale",
     href: "/shop/sale",
     cta: "Shop Now",

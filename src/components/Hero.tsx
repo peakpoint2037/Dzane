@@ -89,7 +89,7 @@ const SCROLL_DISTANCE_VH = 220;
 // Where the final "Explore collection" button sends visitors. A route
 // navigates; a same-page hash (e.g. "/#collection") scrolls to that section
 // instead — see handleCtaClick.
-const CTA_HREF = "/shop/new-arrivals";
+const CTA_HREF = "/shop";
 
 // A small safety margin added to the image's rendered size so the subtle
 // mouse-tilt effect never reveals an edge of the photo.
