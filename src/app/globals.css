@@ -87,34 +87,34 @@ body {
   --color-cream-dark: #eddfc8;
   --color-lavender: #f2e6d3;
   --color-lavender-dark: #e8d6bc;
-  --color-ink: #233229;
+  --color-ink: #39232b;
   --color-gold: #9e2945;
   --color-gold-light: #bd4e64;
   --color-gold-dark: #75172f;
-  --color-olive: #255346;
-  --color-olive-light: #376c5c;
+  --color-olive: #741c35;
+  --color-olive-light: #91304b;
   --color-plum: #8b2441;
   background: var(--color-cream);
 }
 
 .christmas-hero {
-  background-image: radial-gradient(ellipse at 5% 20%, #1c4032, transparent 65%);
+  background-image: radial-gradient(ellipse at 16% 25%, #6f1832, transparent 68%);
 }
 
 .christmas-hero-photo::after {
   position: absolute;
   inset: 0;
   content: "";
-  background: linear-gradient(0deg, #15352a, transparent 34%);
+  background: linear-gradient(0deg, #360913, transparent 34%);
 }
 
 @media (min-width: 768px) {
   .christmas-hero-photo::after {
-    background: linear-gradient(90deg, #17392c 0%, #102d24af 22%, transparent 66%);
+    background: linear-gradient(90deg, #4c0f23 0%, #360913c9 25%, transparent 73%);
   }
 }
 
 .christmas-home + footer {
-  background: #0e281f;
+  background: #310b16;
   color: #f8efdf;
 }

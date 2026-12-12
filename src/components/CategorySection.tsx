@@ -8,7 +8,7 @@ export default function CategorySection() {
   return (
     <section id="collection" className="scroll-mt-28 bg-cream pt-10 sm:pt-13" aria-labelledby="shop-by-category">
       <div className="mx-auto max-w-7xl px-5 pb-10 sm:px-8">
-        <h2 id="shop-by-category" className="text-center font-serif text-3xl text-[#1b372c] sm:text-5xl">
+        <h2 id="shop-by-category" className="text-center font-serif text-3xl text-[#521025] sm:text-5xl">
           Christmas Favourites
         </h2>
         <p className="mx-auto mb-7 mt-3 max-w-md text-center text-sm text-ink/75">Explore festive favourites from the DZANE collection.</p>
@@ -53,7 +53,7 @@ export default function CategorySection() {
                 <h3 className="font-serif text-base leading-snug text-ink">
                   {category.title}
                 </h3>
-                <span className="mt-3 inline-flex w-full justify-center rounded-sm bg-[#1b412f] px-2 py-2 text-center text-xs font-medium text-white group-hover:bg-[#2a513e]">
+                <span className="mt-3 inline-flex w-full justify-center rounded-sm bg-[#711a32] px-2 py-2 text-center text-xs font-medium text-white group-hover:bg-[#8c2440]">
                   {category.cta} →
                 </span>
               </div>

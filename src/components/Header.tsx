@@ -72,7 +72,7 @@ export default function Header() {
     >
       {/* Announcement bar */}
       {isHome ? (
-        <Link href="/shop/sale" className="block bg-[#15352a] px-4 py-2 text-center text-xs font-medium tracking-wide text-[#fff5df] hover:bg-[#234c3b]">
+        <Link href="/shop/sale" className="block bg-[#501023] px-4 py-2 text-center text-xs font-medium tracking-wide text-[#fff5df] hover:bg-[#711a32]">
           <span aria-hidden="true">&#10022; </span> Christmas Sale &middot; {christmasDiscount}% off in-stock styles <span aria-hidden="true">&rarr;</span>
         </Link>
       ) : (
