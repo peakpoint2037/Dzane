@@ -38,14 +38,14 @@ export const categories: Category[] = [
     href: "/shop/nighties-loungewear",
     cta: "Shop Now",
     gradient: "from-rose-200/70 via-cream-dark to-cream",
-    image: "/images/category-nighties-v2.webp",
-    imageScale: 1.12,
+    image: "/images/christmas-edit-loungewear.webp",
   },
   {
     title: "Sarees",
     href: "/shop/sarees",
     cta: "Shop Now",
     gradient: "from-amber-200/70 via-cream-dark to-cream",
-    image: "/images/category-sarees-v3.webp",
+    image: "/images/christmas-edit-sarees.webp",
+    imageFocus: "object-[center_25%]",
   },
 ];
