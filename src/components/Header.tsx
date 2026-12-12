@@ -12,7 +12,8 @@ import {
   ScissorsIcon,
   HeartIcon,
   TruckIcon,
-  MenuIcon,
+  UserIcon,
+  MoreIcon,
   CloseIcon,
 } from "./icons";
 
@@ -23,6 +24,7 @@ export default function Header() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [headerHeight, setHeaderHeight] = useState(0);
 
   // The menu and the search sheet both fill the screen below the header, so
@@ -58,11 +60,37 @@ export default function Header() {
   useEffect(() => {
     if (!menuOpen && !searchOpen) return;
     const { overflow } = document.body.style;
-    document.body.style.overflow = "hidden";
+    const mobilePanel = window.matchMedia(menuOpen ? "(width < 64rem)" : "(width < 40rem)");
+    const syncScroll = () => {
+      document.body.style.overflow = mobilePanel.matches ? "hidden" : overflow;
+    };
+    syncScroll();
+    mobilePanel.addEventListener("change", syncScroll);
     return () => {
+      mobilePanel.removeEventListener("change", syncScroll);
       document.body.style.overflow = overflow;
     };
   }, [menuOpen, searchOpen]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [menuOpen]);
 
   return (
     <header
@@ -101,7 +129,7 @@ export default function Header() {
         </div>
       )}
 
-      {/* Nav (mobile menu toggle + category links + cart) */}
+      {/* Primary navigation and storefront controls */}
       <nav className="border-b border-ink/10">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 sm:px-6 sm:py-3">
           <div className="-ml-2 flex items-center gap-2">
@@ -126,14 +154,6 @@ export default function Header() {
               </span>
               <span>DZANE</span>
             </Link>
-            <button
-              type="button"
-              onClick={() => openMenu(!menuOpen)}
-              className="flex size-11 items-center justify-center lg:hidden"
-              aria-label="Toggle menu"
-            >
-              {menuOpen ? <CloseIcon className="h-6 w-6" /> : <MenuIcon className="h-6 w-6" />}
-            </button>
           </div>
 
           <ul
@@ -148,7 +168,7 @@ export default function Header() {
             ))}
           </ul>
 
-          <div className="-mr-2">
+          <div className="-mr-2 flex shrink-0 items-center gap-0.5">
             <SiteSearch
               open={searchOpen}
               onOpenChange={openSearch}
@@ -156,6 +176,28 @@ export default function Header() {
               onQueryChange={setSearchQuery}
               headerHeight={headerHeight}
             />
+            <Link
+              href="/account"
+              aria-label="Account"
+              onClick={() => {
+                openMenu(false);
+                openSearch(false);
+              }}
+              className="grid size-11 place-items-center rounded-full hover:bg-ink/5 hover:text-[#781c38]"
+            >
+              <UserIcon className="size-5" />
+            </Link>
+            <button
+              ref={menuButtonRef}
+              type="button"
+              onClick={() => openMenu(!menuOpen)}
+              aria-label={menuOpen ? "Close more options" : "More options"}
+              aria-expanded={menuOpen}
+              aria-controls={menuOpen ? "header-more-nav" : undefined}
+              className="grid size-11 place-items-center rounded-full hover:bg-ink/5 hover:text-[#781c38]"
+            >
+              {menuOpen ? <CloseIcon className="size-5" /> : <MoreIcon className="size-6" />}
+            </button>
           </div>
         </div>
       </nav>
@@ -168,10 +210,12 @@ export default function Header() {
         </p>
       )}
 
-      {/* Mobile nav */}
+      {/* More navigation */}
       {menuOpen && (
         <nav
-          className="fixed inset-x-0 bottom-0 z-40 overflow-y-auto border-t border-ink/10 bg-lavender lg:hidden"
+          id="header-more-nav"
+          aria-label="More navigation"
+          className="fixed inset-x-0 bottom-0 z-40 overflow-y-auto border-t border-ink/10 bg-lavender lg:inset-x-auto lg:right-6 lg:bottom-auto lg:max-h-[70dvh] lg:w-72 lg:rounded-b-lg lg:border lg:bg-cream lg:shadow-xl"
           style={{ top: headerHeight }}
         >
           <ul className="flex flex-col gap-1 px-6 py-4 text-sm font-medium text-ink">

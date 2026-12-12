@@ -79,7 +79,7 @@ export default function SiteSearch({
         aria-label={open ? "Close search" : "Search"}
         aria-expanded={open}
         onClick={() => onOpenChange(!open)}
-        className="flex size-11 items-center justify-center hover:text-gold sm:size-9"
+        className="flex size-11 items-center justify-center rounded-full hover:bg-ink/5 hover:text-[#781c38]"
       >
         {open ? <CloseIcon className="h-5 w-5" /> : <SearchIcon className="h-5 w-5" />}
       </button>
@@ -88,7 +88,7 @@ export default function SiteSearch({
         <div
           // Full-width sheet below the header on phones; a dropdown panel
           // anchored to the icon from `sm` up.
-          className="fixed inset-x-0 bottom-0 z-40 flex flex-col overflow-hidden border-t border-ink/10 bg-lavender sm:absolute sm:inset-auto sm:right-0 sm:top-full sm:bottom-auto sm:mt-2 sm:max-h-[70vh] sm:w-96 sm:rounded-md sm:border sm:bg-white sm:shadow-xl"
+          className="fixed inset-x-0 bottom-0 z-40 flex flex-col overflow-hidden border-t border-ink/10 bg-lavender sm:absolute sm:inset-auto sm:right-0 sm:top-full! sm:bottom-auto sm:mt-2 sm:max-h-[70vh] sm:w-96 sm:rounded-md sm:border sm:bg-white sm:shadow-xl"
           style={{ top: headerHeight }}
         >
           <div className="p-3 sm:p-3">
