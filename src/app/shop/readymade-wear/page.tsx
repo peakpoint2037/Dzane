@@ -47,15 +47,15 @@ export default async function ReadymadeWearPage() {
     <>
       <Header />
       <main className="flex-1 bg-cream">
-        <section className="relative aspect-[16/7] w-full overflow-hidden bg-lavender">
+        <section className="relative aspect-[4/3] w-full overflow-hidden bg-lavender sm:aspect-[16/7]">
           <Image
-            src="/images/category-premium-wear-v3.webp"
-            alt="Readymade Wear from DZANE"
+            src="/images/ready-to-wear-christmas-portrait.webp"
+            alt="Red festive outfit on a Kerala veranda decorated for Christmas"
             fill
-            priority
+            preload
             quality={90}
             sizes="100vw"
-            className="object-cover object-top"
+            className="object-cover object-[center_14%]"
           />
           <div className="absolute inset-0 flex items-center bg-gradient-to-r from-cream/90 via-cream/40 to-transparent">
             <div className="mx-auto w-full max-w-7xl px-6">

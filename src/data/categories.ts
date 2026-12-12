@@ -21,8 +21,8 @@ export const categories: Category[] = [
     href: "/shop/readymade-wear",
     cta: "Shop Now",
     gradient: "from-fuchsia-200/60 via-cream-dark to-cream",
-    image: "/images/category-premium-wear-v3.webp",
-    imageScale: 1.12,
+    image: "/images/ready-to-wear-christmas-portrait.webp",
+    imageFocus: "object-[center_28%]",
   },
   {
     title: "Fabric Finds",
