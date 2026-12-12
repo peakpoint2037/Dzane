@@ -1,10 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
 import ProductBrowser from "@/components/ProductBrowser";
 import { NeedleIcon, ScissorsIcon, TagIcon, WhatsAppIcon } from "@/components/icons";
 import { whatsappContacts } from "@/data/contacts";
-import { fetchProducts } from "@/lib/products";
+import { fetchAvailableProducts } from "@/lib/products";
 
 // Backend can cold-start slowly on Render's free tier — give it room
 // to wake up before Vercel kills the request.
@@ -15,29 +14,12 @@ export const metadata = {
   description: "Shop nighty fabric at one flat rate, stitched to your size.",
 };
 
-const gallery: { src?: string; alt: string }[] = [
-  {
-    src: "/images/category-nighties-v2.webp",
-    alt: "Woman wearing lilac nightwear from DZANE",
-  },
-  {
-    src: "/images/hero-banner-lavender.webp",
-    alt: "Woman wearing lavender nightwear from DZANE",
-  },
-  {
-    alt: "More fabric options",
-  },
-];
-
 const stitchingContact = whatsappContacts.find(
   (c) => c.role === "Stitching & Tailoring",
 );
 
 export default async function NightyFabricsPage() {
-  const { items } = await fetchProducts({
-    category: "nighty-fabric",
-    limit: 100,
-  });
+  const items = await fetchAvailableProducts("nighty-fabric");
 
   return (
     <>
@@ -68,48 +50,25 @@ export default async function NightyFabricsPage() {
               <ProductBrowser products={items} dense />
             </div>
           ) : (
-            <div className="mx-auto mt-8 grid max-w-lg grid-cols-3 gap-2 sm:gap-4">
-              {gallery.map((photo, i) => (
-                <div
-                  key={i}
-                  className="overflow-hidden rounded-md border border-ink/10 bg-white/40"
-                >
-                  <div className="relative flex aspect-[3/4] items-center justify-center bg-lavender">
-                    {photo.src ? (
-                      <Image
-                        src={photo.src}
-                        alt={photo.alt}
-                        fill
-                        quality={90}
-                        sizes="(min-width: 640px) 15vw, 33vw"
-                        className="object-cover object-top"
-                      />
-                    ) : (
-                      <span className="px-3 text-center text-[11px] text-ink/30">
-                        Photo coming soon
-                      </span>
-                    )}
-                  </div>
-                  <p className="p-2 text-center text-[11px] leading-snug text-ink/60 sm:p-3 sm:text-xs">
-                    Nighty Fabric
-                  </p>
-                </div>
-              ))}
-            </div>
+            <p className="mt-8 rounded-md border border-ink/10 bg-cream px-5 py-6 text-center text-sm text-ink/70">
+              Check back for available fabrics, or ask us on WhatsApp about our current selection.
+            </p>
           )}
 
           {stitchingContact && (
             <div className="mt-6 text-center">
               <a
                 href={`https://wa.me/${stitchingContact.phone}?text=${encodeURIComponent(
-                  "Hi DZANE! I'd like to order a nighty fabric with stitching.",
+                  items.length > 0
+                    ? "Hi DZANE! I'd like to order a nighty fabric with stitching."
+                    : "Hi DZANE! Which nighty fabrics are currently available?",
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-sm bg-olive px-8 py-3 text-xs font-semibold uppercase tracking-widest text-cream transition-colors hover:bg-olive-light"
               >
                 <ScissorsIcon className="h-4 w-4" />
-                Order a Nighty
+                {items.length > 0 ? "Order a Nighty" : "Ask About Nighty Fabrics"}
               </a>
             </div>
           )}

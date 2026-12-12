@@ -85,6 +85,20 @@ export async function fetchProducts(
   }
 }
 
+export async function fetchAvailableProducts(category: string): Promise<PublicProduct[]> {
+  const query = { category, limit: 100 };
+  const firstPage = await fetchProducts(query);
+  const remainingPages = await Promise.all(
+    Array.from({ length: Math.max(0, firstPage.pagination.totalPages - 1) }, (_, index) =>
+      fetchProducts({ ...query, page: index + 2 }),
+    ),
+  );
+
+  return [firstPage, ...remainingPages].flatMap(({ items }) =>
+    items.filter((product) => product.inStock),
+  );
+}
+
 // Returns null for a missing/inactive product (404) or any fetch failure —
 // callers should render a not-found style fallback in that case.
 export async function fetchProduct(

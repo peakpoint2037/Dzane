@@ -3,7 +3,7 @@ import Header from "@/components/Header";
 import ProductBrowser from "@/components/ProductBrowser";
 import { WhatsAppIcon } from "@/components/icons";
 import { whatsappContacts } from "@/data/contacts";
-import { fetchProducts } from "@/lib/products";
+import { fetchAvailableProducts } from "@/lib/products";
 
 // Backend can cold-start slowly on Render's free tier — give it room
 // to wake up before Vercel kills the request.
@@ -14,21 +14,12 @@ export const metadata = {
   description: "Finished nighties by Nakshatra, ready to wear — no stitching wait.",
 };
 
-const readyMadeGallery = [
-  { caption: "Nakshatra Nighties", gradient: "from-rose-100 via-cream-dark to-cream" },
-  { caption: "Nakshatra Nighties", gradient: "from-amber-100 via-cream-dark to-cream" },
-  { caption: "Nakshatra Nighties", gradient: "from-lavender via-cream-dark to-cream" },
-];
-
 const stitchingContact = whatsappContacts.find(
   (c) => c.role === "Stitching & Tailoring",
 );
 
 export default async function ReadyMadeNightiesPage() {
-  const { items } = await fetchProducts({
-    category: "ready-made-nighties",
-    limit: 100,
-  });
+  const items = await fetchAvailableProducts("ready-made-nighties");
 
   return (
     <>
@@ -58,25 +49,9 @@ export default async function ReadyMadeNightiesPage() {
                 <ProductBrowser products={items} dense />
               </div>
             ) : (
-              <div className="mt-8 grid grid-cols-3 gap-2 sm:gap-4">
-                {readyMadeGallery.map((photo, i) => (
-                  <div
-                    key={i}
-                    className="overflow-hidden rounded-md border border-ink/10 bg-white/40"
-                  >
-                    <div
-                      className={`relative flex aspect-[3/4] items-center justify-center bg-gradient-to-br ${photo.gradient}`}
-                    >
-                      <span className="px-3 text-center text-[11px] text-ink/30">
-                        Photo coming soon
-                      </span>
-                    </div>
-                    <p className="p-2 text-center text-[11px] leading-snug text-ink/60 sm:p-3 sm:text-xs">
-                      {photo.caption}
-                    </p>
-                  </div>
-                ))}
-              </div>
+              <p className="mt-8 rounded-md border border-ink/10 bg-cream px-5 py-6 text-center text-sm text-ink/70">
+                Check back for available nighties, or contact us on WhatsApp for a stock update.
+              </p>
             )}
 
             {stitchingContact && (
