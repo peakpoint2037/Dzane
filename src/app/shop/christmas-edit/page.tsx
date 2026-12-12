@@ -1,9 +1,8 @@
-import CategorySection from "@/components/CategorySection";
 import Header from "@/components/Header";
 
 export const metadata = {
   title: "The Christmas Edit | DZANE",
-  description: "Explore festive sarees, ready-to-wear styles, and fabrics to tailor for Christmas.",
+  description: "Christmas collection photos from DZANE are coming soon.",
 };
 
 export default function ChristmasEditPage() {
@@ -11,7 +10,7 @@ export default function ChristmasEditPage() {
     <>
       <Header />
       <main className="christmas-home flex-1">
-        <div className="mx-auto max-w-7xl px-3 pt-3 sm:px-8 sm:pt-6">
+        <div className="mx-auto max-w-7xl px-3 py-3 sm:px-8 sm:py-6">
           <section
             aria-labelledby="christmas-edit-heading"
             className="rounded-2xl bg-[#5c1023] bg-[radial-gradient(ellipse_at_top,#91304b,transparent_70%)] px-6 py-10 text-center text-[#fff6e6] sm:px-10 sm:py-15"
@@ -23,11 +22,10 @@ export default function ChristmasEditPage() {
               The Christmas Edit
             </h1>
             <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-[#fff6e6]/90 sm:text-base">
-              Shop festive sarees, ready-to-wear styles, and fabrics we can tailor to your fit.
+              Christmas collection photos coming soon.
             </p>
           </section>
         </div>
-        <CategorySection />
       </main>
     </>
   );

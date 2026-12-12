@@ -11,7 +11,7 @@ export const searchIndex: SearchEntry[] = [
   {
     title: "The Christmas Edit",
     href: "/shop/christmas-edit",
-    description: "Explore festive sarees, ready-to-wear styles, and fabrics to tailor for Christmas.",
+    description: "Christmas collection photos from DZANE are coming soon.",
     keywords: ["christmas", "festive", "holiday", "christmas collection"],
   },
   {

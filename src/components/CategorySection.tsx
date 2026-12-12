@@ -8,10 +8,7 @@ export default function CategorySection() {
   return (
     <section id="collection" className="scroll-mt-36 bg-cream pt-8 sm:scroll-mt-28 sm:pt-13" aria-labelledby="shop-by-category">
       <div className="mx-auto max-w-7xl px-3 pb-8 sm:px-8 sm:pb-10">
-        <h2 id="shop-by-category" className="text-center font-serif text-3xl text-[#521025] sm:text-5xl">
-          Christmas Favourites
-        </h2>
-        <p className="mx-auto mb-7 mt-3 max-w-md text-center text-sm text-ink/75">Explore festive favourites from the DZANE collection.</p>
+        <h2 id="shop-by-category" className="sr-only">Shop by Collection</h2>
         <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {featuredCategories.map((category) => (
             <Link
