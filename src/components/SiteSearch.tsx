@@ -79,7 +79,7 @@ export default function SiteSearch({
         aria-label={open ? "Close search" : "Search"}
         aria-expanded={open}
         onClick={() => onOpenChange(!open)}
-        className="flex h-9 w-9 items-center justify-center hover:text-gold"
+        className="flex size-11 items-center justify-center hover:text-gold sm:size-9"
       >
         {open ? <CloseIcon className="h-5 w-5" /> : <SearchIcon className="h-5 w-5" />}
       </button>

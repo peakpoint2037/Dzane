@@ -103,7 +103,7 @@ export default function Header() {
 
       {/* Nav (mobile menu toggle + category links + cart) */}
       <nav className="border-b border-ink/10">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 sm:px-6 sm:py-3">
           <div className="-ml-2 flex items-center gap-2">
             <Link
               href="/"
@@ -129,7 +129,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => openMenu(!menuOpen)}
-              className="flex h-9 w-9 items-center justify-center lg:hidden"
+              className="flex size-11 items-center justify-center lg:hidden"
               aria-label="Toggle menu"
             >
               {menuOpen ? <CloseIcon className="h-6 w-6" /> : <MenuIcon className="h-6 w-6" />}

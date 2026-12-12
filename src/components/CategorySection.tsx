@@ -6,8 +6,8 @@ const featuredCategories = categories.filter((category) => category.href !== "/c
 
 export default function CategorySection() {
   return (
-    <section id="collection" className="scroll-mt-28 bg-cream pt-10 sm:pt-13" aria-labelledby="shop-by-category">
-      <div className="mx-auto max-w-7xl px-5 pb-10 sm:px-8">
+    <section id="collection" className="scroll-mt-36 bg-cream pt-8 sm:scroll-mt-28 sm:pt-13" aria-labelledby="shop-by-category">
+      <div className="mx-auto max-w-7xl px-3 pb-8 sm:px-8 sm:pb-10">
         <h2 id="shop-by-category" className="text-center font-serif text-3xl text-[#521025] sm:text-5xl">
           Christmas Favourites
         </h2>
@@ -17,12 +17,12 @@ export default function CategorySection() {
             <Link
               key={category.href}
               href={category.href}
-              className="group block overflow-hidden rounded-lg border border-[#dbcbb3] bg-[#fff9ed] transition-shadow hover:shadow-md"
+              className="group flex flex-col overflow-hidden rounded-xl border border-[#dbcbb3] bg-[#fff9ed] transition-shadow hover:shadow-md"
             >
               <div
                 className={
                   category.image
-                    ? "relative aspect-[5/4] overflow-hidden bg-cream"
+                    ? "relative aspect-[4/5] overflow-hidden sm:aspect-[5/4] bg-cream"
                     : `relative flex aspect-[4/5] items-center justify-center bg-gradient-to-br ${category.gradient}`
                 }
               >
@@ -49,11 +49,11 @@ export default function CategorySection() {
                   </span>
                 )}
               </div>
-              <div className="p-3 sm:p-4">
-                <h3 className="font-serif text-base leading-snug text-ink">
+              <div className="flex flex-1 flex-col justify-between gap-2 p-2.5 sm:p-4">
+                <h3 className="font-serif text-[15px] leading-snug text-ink sm:text-base">
                   {category.title}
                 </h3>
-                <span className="mt-3 inline-flex w-full justify-center rounded-sm bg-[#711a32] px-2 py-2 text-center text-xs font-medium text-white group-hover:bg-[#8c2440]">
+                <span className="inline-flex min-h-9 w-full items-center justify-center rounded-md sm:mt-1 bg-[#711a32] px-2 py-2 text-center text-xs font-medium text-white group-hover:bg-[#8c2440]">
                   {category.cta} →
                 </span>
               </div>

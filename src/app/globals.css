@@ -106,7 +106,7 @@ body {
   inset: 0;
   content: "";
   background:
-    linear-gradient(0deg, #360913, transparent 34%),
+    linear-gradient(0deg, #360913, #36091399 11%, transparent 43%),
     radial-gradient(ellipse at 100% 0%, #244e38a6, transparent 58%);
 }
 
