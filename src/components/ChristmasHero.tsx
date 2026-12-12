@@ -24,12 +24,12 @@ export default function ChristmasHero() {
         </div>
         <div className="relative -mt-6 px-5 pb-7 text-center sm:px-10 md:mt-0 md:flex md:text-left md:min-h-[27rem] md:items-center md:py-14 lg:px-[7%]">
           <div className="max-w-xl">
-            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.24em] md:mb-4 md:text-xs text-[#e5c48f]">Christmas at DZANE</p>
-            <h1 id="christmas-heading" className="font-serif text-[clamp(2.2rem,10vw,3.65rem)] leading-[0.98] md:text-[clamp(2.7rem,6vw,5.7rem)] tracking-tight">
-              Make it a Christmas <em className="block font-normal text-[#e8c690]">to remember.</em>
+            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.24em] md:mb-4 md:text-xs text-[#e5c48f]">The Christmas Edit by DZANE</p>
+            <h1 id="christmas-heading" className="font-serif text-balance text-[clamp(2.1rem,9vw,3.5rem)] leading-[1.02] tracking-tight md:text-[clamp(2.7rem,5.1vw,4.6rem)]">
+              Something beautiful to wear <em className="font-normal text-[#e8c690]">this Christmas.</em>
             </h1>
-            <p className="mx-auto mt-4 max-w-xs text-sm leading-relaxed text-[#fff6e6]/90 sm:text-base md:mx-0">
-              Festive sarees, beautiful fabrics and thoughtful gifts for the people you love.
+            <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-[#fff6e6]/90 sm:text-base md:mx-0">
+              Find your Christmas Day saree, a favourite for the family dinner, or a fabric we can tailor just for you.
             </p>
             <p className="mt-4 flex items-center justify-center gap-2 text-[#e9bd76] md:mt-5 md:justify-start">
               <span aria-hidden="true">&#10022;</span>
@@ -39,7 +39,7 @@ export default function ChristmasHero() {
               <span aria-hidden="true">&#10022;</span>
             </p>
             <Link href="#collection" className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-3 rounded-full bg-[#f2dbb6] px-5 py-3 text-sm font-semibold text-[#531123] hover:bg-[#fff0d5] md:mt-6 md:w-auto md:bg-[#9b243d] md:text-white md:hover:bg-[#ac3350]">
-              Discover the collection <span aria-hidden="true">&rarr;</span>
+              Find Your Christmas Look <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>
         </div>
