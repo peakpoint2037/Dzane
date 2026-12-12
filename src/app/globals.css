@@ -122,3 +122,38 @@ body {
   background: #310b16;
   color: #f8efdf;
 }
+
+.dzane-brand-title {
+  animation: dzane-brand-slide 4.6s ease-out both;
+}
+
+@keyframes dzane-brand-slide {
+  from { transform: translateX(calc(-50vw - 50%)); }
+  to { transform: translateX(0); }
+}
+
+.christmas-caption {
+  color: #f5d49c;
+}
+
+@supports (background-clip: text) {
+  .christmas-caption {
+    background-image: linear-gradient(108deg, #e9bd76 35%, #fff9e6 48%, #f7d99f 54%, #e9bd76 64%);
+    background-size: 230% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: christmas-caption-glitter 2.25s ease-in-out 2;
+  }
+}
+
+@keyframes christmas-caption-glitter {
+  from { background-position: 120% 50%; }
+  to { background-position: 0 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dzane-brand-title,
+  .christmas-caption {
+    animation: none;
+  }
+}

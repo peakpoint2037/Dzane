@@ -31,6 +31,13 @@ export default function ChristmasHero() {
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#fff6e6]/90 sm:text-base">
               Festive sarees, beautiful fabrics and thoughtful gifts for the people you love.
             </p>
+            <p className="mt-5 flex flex-wrap items-center gap-x-2 text-[#e9bd76]">
+              <span aria-hidden="true">&#10022;</span>
+              <span className="christmas-caption font-serif text-xl font-semibold italic sm:text-2xl">
+                Tailored Grace, Timeless Fit
+              </span>
+              <span aria-hidden="true">&#10022;</span>
+            </p>
             <Link href="#collection" className="mt-6 inline-flex items-center gap-3 rounded-full bg-[#9b243d] px-5 py-3 text-sm font-semibold text-white hover:bg-[#ac3350]">
               Discover the collection <span aria-hidden="true">&rarr;</span>
             </Link>
