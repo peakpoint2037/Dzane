@@ -124,7 +124,15 @@ export default function Header() {
                   className="max-w-none"
                 />
               </span>
-              <span>DZANE</span>
+              <span className="flex flex-col">
+                <span>DZANE</span>
+                {isHome && (
+                  <span className="mt-1 font-sans text-[10px] font-medium leading-tight tracking-normal text-[#65182e]">
+                    <span className="block">Stitching Studio</span>
+                    <span className="block">Premium Ladies Wear</span>
+                  </span>
+                )}
+              </span>
             </Link>
             <button
               type="button"
