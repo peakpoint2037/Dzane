@@ -1,3 +1,5 @@
+import { christmasEditProductIds } from "@/data/saleSkus";
+
 const API_BASE =
   process.env.PRODUCTS_API_URL ??
   "https://textile-admin-backend-1tre.onrender.com";
@@ -116,4 +118,19 @@ export async function fetchProduct(
   } catch {
     return null;
   }
+}
+
+// Keep the products in the order specified for The Christmas Edit.
+export async function fetchChristmasEditProducts(): Promise<PublicProduct[]> {
+  const products = await Promise.all(christmasEditProductIds.map(fetchProduct));
+  return products
+    .filter((product) => product !== null)
+    .map(({ images, ...product }) => ({
+      ...product,
+      primaryImageUrl:
+        product.primaryImageUrl ??
+        images.find((image) => image.isPrimary)?.imageUrl ??
+        images[0]?.imageUrl ??
+        null,
+    }));
 }

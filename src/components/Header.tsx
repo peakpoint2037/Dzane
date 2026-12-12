@@ -102,7 +102,7 @@ export default function Header() {
       {/* Announcement bar */}
       {isHome && isChristmasSaleActive ? (
         <Link href="/shop/sale" className="block bg-[#501023] px-4 py-2 text-center text-xs font-medium tracking-wide text-[#fff5df] hover:bg-[#711a32]">
-          <span aria-hidden="true">&#10022; </span> Christmas Sweet Deals &middot; {christmasDiscount}% off in-stock styles <span aria-hidden="true">&rarr;</span>
+          <span aria-hidden="true">&#10022; </span> Christmas Sweet Deals &middot; {christmasDiscount}% off selected sarees <span aria-hidden="true">&rarr;</span>
         </Link>
       ) : (
         <div className="hidden bg-olive text-cream/90 md:block">

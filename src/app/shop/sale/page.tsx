@@ -3,14 +3,14 @@ import Header from "@/components/Header";
 import ComingSoon from "@/components/ComingSoon";
 import ProductBrowser from "@/components/ProductBrowser";
 import { christmasDiscount, getSalePrice, isChristmasSaleActive } from "@/data/saleSkus";
-import { fetchProducts } from "@/lib/products";
+import { fetchChristmasEditProducts } from "@/lib/products";
 
 export const maxDuration = 30;
 
 export const metadata = {
   title: isChristmasSaleActive ? "Christmas Sale | DZANE" : "Offers | DZANE",
   description: isChristmasSaleActive
-    ? `Save ${christmasDiscount}% on in-stock DZANE pieces this Christmas.`
+    ? `Save ${christmasDiscount}% on selected DZANE sarees this Christmas.`
     : "Check back for future DZANE offers.",
 };
 
@@ -26,13 +26,7 @@ export default async function SalePage() {
     );
   }
 
-  const { items, pagination } = await fetchProducts({ limit: 100 });
-  const remainingPages = await Promise.all(
-    Array.from({ length: Math.max(0, pagination.totalPages - 1) }, (_, index) =>
-      fetchProducts({ limit: 100, page: index + 2 }),
-    ),
-  );
-  const saleItems = [...items, ...remainingPages.flatMap((page) => page.items)].filter(
+  const saleItems = (await fetchChristmasEditProducts()).filter(
     (product) => getSalePrice(product) !== null,
   );
 
@@ -42,7 +36,7 @@ export default async function SalePage() {
       <main className="flex-1 bg-[#fff2ef]">
         <div className="bg-[#74182d] px-6 py-12 text-center text-[#fff5df]">
           <h1 className="font-serif text-4xl sm:text-5xl">Christmas Sale</h1>
-          <p className="mt-3 text-sm text-[#ffce79]">{christmasDiscount}% off in-stock pieces. Order via WhatsApp.</p>
+          <p className="mt-3 text-sm text-[#ffce79]">{christmasDiscount}% off selected sarees. Order via WhatsApp.</p>
         </div>
         <section aria-label="Christmas sale products" className="mx-auto max-w-7xl px-6 py-8">
           {saleItems.length > 0 ? (

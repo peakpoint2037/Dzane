@@ -63,7 +63,7 @@ export function ChristmasSaleBanner() {
           <h2 id="christmas-sale-heading" className="mt-3 font-serif text-4xl leading-tight sm:text-5xl">
             Holiday dressing, <em className="block font-normal text-[#e8c690]">{christmasDiscount}% off.</em>
           </h2>
-          <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-[#fff6e6]/90 md:mx-0">Save on in-stock styles and order through WhatsApp.</p>
+          <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-[#fff6e6]/90 md:mx-0">Save on selected sarees and order through WhatsApp.</p>
           <Link href="/shop/sale" className="mt-6 inline-flex items-center gap-3 rounded-full bg-[#9b243d] px-5 py-3 text-sm font-semibold text-white hover:bg-[#ac3350]">
             Shop the sale <span aria-hidden="true">&rarr;</span>
           </Link>
