@@ -29,8 +29,8 @@ export const categories: Category[] = [
     href: "/shop/churidars",
     cta: "Shop Now",
     gradient: "from-emerald-200/60 via-cream-dark to-cream",
-    image: "/images/category-churidars-v2.webp",
-    imageScale: 1.12,
+    image: "/images/fabric-finds-christmas-portrait.webp",
+    imageFocus: "object-[center_27%]",
   },
   {
     title: "Cozy Lounge",
