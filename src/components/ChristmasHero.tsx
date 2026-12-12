@@ -50,7 +50,7 @@ export function ChristmasSaleBanner() {
           <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-[#5c1023]/40 to-transparent md:bg-linear-to-l" />
         </div>
         <div className="px-6 py-10 sm:px-12 lg:px-[12%] lg:py-16">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#e8c690]">The Christmas Sale</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#e8c690]">Christmas Sweet Deals</p>
           <h2 id="christmas-sale-heading" className="mt-3 font-serif text-4xl leading-tight sm:text-5xl">
             Holiday dressing, <em className="block font-normal text-[#e8c690]">{christmasDiscount}% off.</em>
           </h2>

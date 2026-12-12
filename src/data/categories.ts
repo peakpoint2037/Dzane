@@ -17,7 +17,7 @@ export const categories: Category[] = [
     image: "/images/category-custom-stitching-v2.webp",
   },
   {
-    title: "Readymade Wear",
+    title: "Ready-to-Wear Edit",
     href: "/shop/readymade-wear",
     cta: "Shop Now",
     gradient: "from-fuchsia-200/60 via-cream-dark to-cream",
@@ -25,7 +25,7 @@ export const categories: Category[] = [
     imageScale: 1.12,
   },
   {
-    title: "Churidar Fabrics",
+    title: "Fabric Finds",
     href: "/shop/churidars",
     cta: "Shop Now",
     gradient: "from-emerald-200/60 via-cream-dark to-cream",
@@ -33,7 +33,7 @@ export const categories: Category[] = [
     imageScale: 1.12,
   },
   {
-    title: "Nighties & Loungewear",
+    title: "Cozy Lounge",
     href: "/shop/nighties-loungewear",
     cta: "Shop Now",
     gradient: "from-rose-200/70 via-cream-dark to-cream",
