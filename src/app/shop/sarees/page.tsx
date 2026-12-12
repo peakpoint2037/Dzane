@@ -43,15 +43,15 @@ export default async function SareesPage() {
     <>
       <Header />
       <main className="flex-1 bg-cream">
-        <section className="relative aspect-[16/7] w-full overflow-hidden bg-lavender">
+        <section className="relative aspect-[4/3] w-full overflow-hidden bg-lavender sm:aspect-[16/7]">
           <Image
-            src="/images/hero-banner-plum-saree.webp"
-            alt="Sarees from DZANE"
+            src="/images/christmas-edit-sarees.webp"
+            alt="Red saree with a gold border beside a lit Christmas tree in a Kerala courtyard"
             fill
-            priority
+            preload
             quality={90}
             sizes="100vw"
-            className="object-cover object-[75%_center]"
+            className="object-cover object-[center_20%]"
           />
           <div className="absolute inset-0 flex items-center bg-gradient-to-r from-cream/90 via-cream/40 to-transparent">
             <div className="mx-auto w-full max-w-7xl px-6">
