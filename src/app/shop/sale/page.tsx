@@ -1,9 +1,11 @@
+import Image from "next/image";
 import { whatsappContacts } from "@/data/contacts";
 import Header from "@/components/Header";
 import ComingSoon from "@/components/ComingSoon";
 import ProductBrowser from "@/components/ProductBrowser";
 import { christmasDiscount, getSalePrice, isChristmasSaleActive } from "@/data/saleSkus";
 import { fetchChristmasEditProducts } from "@/lib/products";
+import sweetDealsPhoto from "../../../../public/images/sweet-deals-christmas-portrait.webp";
 
 export const maxDuration = 30;
 
@@ -34,9 +36,26 @@ export default async function SalePage() {
     <>
       <Header />
       <main className="flex-1 bg-[#fff2ef]">
-        <div className="bg-[#74182d] px-6 py-12 text-center text-[#fff5df]">
-          <h1 className="font-serif text-4xl sm:text-5xl">Christmas Sale</h1>
-          <p className="mt-3 text-sm text-[#ffce79]">{christmasDiscount}% off selected sarees. Order via WhatsApp.</p>
+        <div className="mx-auto max-w-7xl px-3 pt-3 sm:px-8 sm:pt-6">
+          <section
+            aria-labelledby="sale-heading"
+            className="grid overflow-hidden rounded-2xl bg-[#5c1023] text-[#fff5df] md:min-h-80 md:grid-cols-2"
+          >
+            <div className="flex flex-col items-center justify-center px-5 py-9 text-center sm:px-10">
+              <h1 id="sale-heading" className="font-serif text-4xl sm:text-5xl">Christmas Sale</h1>
+              <p className="mt-3 text-sm text-[#ffce79]">{christmasDiscount}% off selected sarees. Order via WhatsApp.</p>
+            </div>
+            <div className="relative aspect-[5/4] overflow-hidden bg-[#19372a] md:aspect-auto">
+              <Image
+                src={sweetDealsPhoto}
+                alt="Red floral outfit in a Kerala garden decorated for Christmas"
+                fill
+                preload
+                sizes="(min-width: 1280px) 608px, (min-width: 768px) 50vw, 96vw"
+                className="object-cover object-[center_36%]"
+              />
+            </div>
+          </section>
         </div>
         <section aria-label="Christmas sale products" className="mx-auto max-w-7xl px-6 py-8">
           {saleItems.length > 0 ? (
