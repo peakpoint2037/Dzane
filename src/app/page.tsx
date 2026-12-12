@@ -1,6 +1,7 @@
 import Link from "next/link";
 import TailoringWhatsApp from "@/components/TailoringWhatsApp";
 import Header from "@/components/Header";
+import { collectionNames } from "@/data/categories";
 import ChristmasHero, { ChristmasGiftHelp, ChristmasSaleBanner } from "@/components/ChristmasHero";
 import HowWeWorkSection from "@/components/HowWeWorkSection";
 import OffersSection from "@/components/OffersSection";
@@ -43,7 +44,7 @@ export default function Home() {
           source="/videos/dzane-plum-floral.mp4"
           poster="/images/dzane-plum-floral-poster.webp"
           href="/shop/readymade-wear"
-          linkLabel="Shop Readymade Wear"
+          linkLabel={`Shop ${collectionNames.readyToWear}`}
         />
         <FeaturedVideoSection
           id="lemon-blossom-video"
@@ -51,11 +52,11 @@ export default function Home() {
           source="/videos/dzane-lemon-blossom.mp4"
           poster="/images/dzane-lemon-blossom-poster.webp"
           href="/shop/churidars#churidar-fabric-collection"
-          linkLabel="Shop Churidar Fabrics"
+          linkLabel={`Shop ${collectionNames.fabrics}`}
         >
           <p>A little sunshine, a touch of floral grace.</p>
           <p>Beautiful fabrics to choose from, thoughtfully stitched to perfection at DZANE. 🪡</p>
-          <p>Discover our Churidar Fabric Collection and bring your dream outfit to life with our custom stitching.</p>
+          <p>Explore {collectionNames.fabrics} and bring your outfit to life with our custom stitching.</p>
         </FeaturedVideoSection>
         <HowWeWorkSection />
         <OffersSection />

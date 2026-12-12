@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Header from "@/components/Header";
+import { collectionNames } from "@/data/categories";
 import ProductBrowser from "@/components/ProductBrowser";
 import { NeedleIcon, WhatsAppIcon } from "@/components/icons";
 import { whatsappContacts } from "@/data/contacts";
@@ -11,7 +12,7 @@ import { fetchProducts } from "@/lib/products";
 export const maxDuration = 30;
 
 export const metadata = {
-  title: "Sarees | DZANE",
+  title: `${collectionNames.sarees} | DZANE`,
   description:
     "Shop ready-made sarees. Blouse stitching is priced separately.",
 };
@@ -50,7 +51,7 @@ export default async function SareesPage() {
           <div className="absolute inset-0 flex items-center bg-gradient-to-r from-cream/90 via-cream/40 to-transparent">
             <div className="mx-auto w-full max-w-7xl px-6">
               <h1 className="max-w-md font-serif text-3xl text-ink sm:text-4xl">
-                Sarees
+                {collectionNames.sarees}
               </h1>
               <p className="mt-2 max-w-sm text-sm text-ink/70 sm:text-base">
                 Ready-made sarees for everyday wear and special occasions.
@@ -61,7 +62,7 @@ export default async function SareesPage() {
 
         <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
           <h2 className="text-center font-serif text-2xl text-ink">
-            Our Saree Collection
+            Shop {collectionNames.sarees}
           </h2>
           <p className="mx-auto mt-2 max-w-md text-center text-sm text-ink/65">
             Listed prices are for sarees only. Blouse stitching is charged separately.

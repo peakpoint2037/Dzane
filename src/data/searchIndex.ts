@@ -1,3 +1,4 @@
+import { collectionNames } from "./categories";
 import { isChristmasSaleActive } from "./saleSkus";
 
 export type SearchEntry = {
@@ -15,37 +16,37 @@ export const searchIndex: SearchEntry[] = [
     keywords: ["christmas", "festive", "holiday", "christmas collection"],
   },
   {
-    title: "Churidar Fabrics",
+    title: collectionNames.fabrics,
     href: "/shop/churidars",
     description: "Choose a fabric and have it stitched to your measurements.",
     keywords: ["churidar", "churidars", "churidar fabrics", "salwar", "kameez", "stitching"],
   },
   {
-    title: "Nighties & Loungewear",
+    title: collectionNames.lounge,
     href: "/shop/nighties-loungewear",
     description: "Nighty fabrics, or ready-made nighties by Nakshatra.",
     keywords: ["nighty", "nighties", "loungewear", "nightwear", "sleepwear"],
   },
   {
-    title: "Nighty Fabrics",
+    title: collectionNames.nightyFabrics,
     href: "/shop/nighties-loungewear/fabrics",
     description: "One flat rate on all nighty fabric, stitched to your size.",
     keywords: ["nighty fabric", "nighty fabrics", "nightwear fabric"],
   },
   {
-    title: "Ready Made Nighties",
+    title: collectionNames.nighties,
     href: "/shop/nighties-loungewear/ready-made",
     description: "Finished nighties by Nakshatra, ready to wear.",
     keywords: ["ready made nighty", "nakshatra", "ready made nighties"],
   },
   {
-    title: "Sarees",
+    title: collectionNames.sarees,
     href: "/shop/sarees",
     description: "Ready-made sarees. Blouse stitching is available at a separate charge.",
     keywords: ["saree", "sarees", "blouse", "blouse stitching"],
   },
   {
-    title: "Readymade Wear",
+    title: collectionNames.readyToWear,
     href: "/shop/readymade-wear",
     description: "Finished pieces, ready to wear — no stitching needed.",
     keywords: ["readymade", "ready made", "premium wear", "dress", "dresses"],
@@ -76,14 +77,14 @@ export const searchIndex: SearchEntry[] = [
   },
   ...(isChristmasSaleActive ? [
     {
-      title: "Sale",
+      title: "Sweet Deals",
       href: "/shop/sale",
       description: "Discounted DZANE pieces, while stocks last.",
       keywords: ["sale", "discount", "offer", "clearance"],
     },
   ] : []),
   {
-    title: "About Us",
+    title: "Our Story",
     href: "/about",
     description: "Our story — founder Usha Balan and DZANE's journey.",
     keywords: [

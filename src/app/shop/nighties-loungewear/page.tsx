@@ -1,23 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
+import { collectionNames } from "@/data/categories";
 
 export const metadata = {
-  title: "Nighties & Loungewear | DZANE",
+  title: `${collectionNames.lounge} | DZANE`,
   description:
     "Choose fabric stitched to your size, or ready-made nighties by Nakshatra.",
 };
 
 const options = [
   {
-    title: "Nighty Fabrics",
+    title: collectionNames.nightyFabrics,
     description:
       "Pick our fabric at one flat rate and we'll stitch it to your size.",
     href: "/shop/nighties-loungewear/fabrics",
     image: "/images/readymade-nighties-cover.jpg",
   },
   {
-    title: "Ready Made Nighties",
+    title: collectionNames.nighties,
     description:
       "Finished nighties by Nakshatra, ready to wear — no stitching wait.",
     href: "/shop/nighties-loungewear/ready-made",
@@ -32,7 +33,7 @@ export default function NightiesHubPage() {
       <main className="flex-1 bg-cream">
         <section className="mx-auto max-w-5xl px-6 py-14">
           <h1 className="text-center font-serif text-3xl text-ink sm:text-4xl">
-            Nighties &amp; Loungewear
+            {collectionNames.lounge}
           </h1>
           <p className="mx-auto mt-2 max-w-md text-center text-sm text-ink/60">
             Choose how you&apos;d like to shop.

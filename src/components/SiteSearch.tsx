@@ -2,15 +2,16 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
+import { collectionNames } from "@/data/categories";
 import { searchIndex } from "@/data/searchIndex";
 import { SearchIcon, CloseIcon } from "./icons";
 
 // Shown before anything is typed, so the panel opens with somewhere to go
 // rather than a blank box.
 const QUICK_LINKS = [
-  "Churidar Fabrics",
-  "Nighties & Loungewear",
-  "Sarees",
+  collectionNames.fabrics,
+  collectionNames.lounge,
+  collectionNames.sarees,
   "Custom Stitching",
 ];
 
@@ -104,7 +105,7 @@ export default function SiteSearch({
                 autoCapitalize="off"
                 value={query}
                 onChange={(e) => onQueryChange(e.target.value)}
-                placeholder="Search churidars, sarees, offers…"
+                placeholder="Search collections and offers?"
                 aria-label="Search the site"
                 // The native WebKit clear button is suppressed — we render our
                 // own, and both together read as a stray double ✕.

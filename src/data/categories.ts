@@ -1,3 +1,21 @@
+export const collectionNames = {
+  readyToWear: "Ready-to-Wear Edit",
+  fabrics: "Fabric Finds",
+  lounge: "Cozy Lounge",
+  nightyFabrics: "Dreamy Nighty Fabrics",
+  nighties: "Cozy Nighties",
+  sarees: "Saree Stories",
+} as const;
+
+export const collectionNamesBySlug: Readonly<Record<string, string>> = {
+  "readymade-wear": collectionNames.readyToWear,
+  "churidar-fabric": collectionNames.fabrics,
+  "nighties-loungewear": collectionNames.lounge,
+  "nighty-fabric": collectionNames.nightyFabrics,
+  "ready-made-nighties": collectionNames.nighties,
+  sarees: collectionNames.sarees,
+};
+
 export type Category = {
   title: string;
   href: string;
@@ -17,7 +35,7 @@ export const categories: Category[] = [
     image: "/images/category-custom-stitching-v2.webp",
   },
   {
-    title: "Ready-to-Wear Edit",
+    title: collectionNames.readyToWear,
     href: "/shop/readymade-wear",
     cta: "Shop Now",
     gradient: "from-fuchsia-200/60 via-cream-dark to-cream",
@@ -25,7 +43,7 @@ export const categories: Category[] = [
     imageFocus: "object-[center_28%]",
   },
   {
-    title: "Fabric Finds",
+    title: collectionNames.fabrics,
     href: "/shop/churidars",
     cta: "Shop Now",
     gradient: "from-emerald-200/60 via-cream-dark to-cream",
@@ -34,14 +52,14 @@ export const categories: Category[] = [
     imageScale: 1.14,
   },
   {
-    title: "Cozy Lounge",
+    title: collectionNames.lounge,
     href: "/shop/nighties-loungewear",
     cta: "Shop Now",
     gradient: "from-rose-200/70 via-cream-dark to-cream",
     image: "/images/christmas-edit-loungewear.webp",
   },
   {
-    title: "Sarees",
+    title: collectionNames.sarees,
     href: "/shop/sarees",
     cta: "Shop Now",
     gradient: "from-amber-200/70 via-cream-dark to-cream",

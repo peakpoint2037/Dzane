@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import Header from "@/components/Header";
+import { collectionNames } from "@/data/categories";
 import TailoringWhatsApp from "@/components/TailoringWhatsApp";
 import {
   TagIcon,
@@ -47,17 +48,17 @@ const stitchingPrices = [
 
 const stitchedCategories = [
   {
-    title: "Churidar Fabrics",
+    title: collectionNames.fabrics,
     href: "/shop/churidars",
     description: "Choose a fabric and have it stitched to your size.",
   },
   {
-    title: "Nighties & Loungewear",
+    title: collectionNames.lounge,
     href: "/shop/nighties-loungewear",
     description: "Choose a fabric and have it stitched to your size.",
   },
   {
-    title: "Sarees",
+    title: collectionNames.sarees,
     href: "/shop/sarees",
     description: "Shop ready-made sarees. Blouse stitching is priced separately.",
   },

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Header from "@/components/Header";
+import { collectionNames } from "@/data/categories";
 import ProductBrowser from "@/components/ProductBrowser";
 import { WhatsAppIcon } from "@/components/icons";
 import { whatsappContacts } from "@/data/contacts";
@@ -10,7 +11,7 @@ import { fetchProducts } from "@/lib/products";
 export const maxDuration = 30;
 
 export const metadata = {
-  title: "Readymade Wear | DZANE",
+  title: `${collectionNames.readyToWear} | DZANE`,
   description:
     "Shop ready-made ladies wear, ready to ship.",
 };
@@ -53,7 +54,7 @@ export default async function ReadymadeWearPage() {
           <div className="absolute inset-0 flex items-center bg-gradient-to-r from-cream/90 via-cream/40 to-transparent">
             <div className="mx-auto w-full max-w-7xl px-6">
               <h1 className="max-w-md font-serif text-3xl text-ink sm:text-4xl">
-                Readymade Wear
+                {collectionNames.readyToWear}
               </h1>
               <p className="mt-2 max-w-sm text-sm text-ink/70 sm:text-base">
                 Finished pieces, ready to wear — no stitching wait.
@@ -64,7 +65,7 @@ export default async function ReadymadeWearPage() {
 
         <section className="mx-auto max-w-5xl px-6 py-14">
           <h2 className="text-center font-serif text-2xl text-ink">
-            Our Readymade Collection
+            Shop {collectionNames.readyToWear}
           </h2>
           {items.length > 0 ? (
             <div className="mt-8">

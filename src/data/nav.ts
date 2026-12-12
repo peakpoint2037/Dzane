@@ -1,3 +1,4 @@
+import { collectionNames } from "./categories";
 import { isChristmasSaleActive } from "./saleSkus";
 
 export type NavLink = {
@@ -8,10 +9,10 @@ export type NavLink = {
 export const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "The Christmas Edit", href: "/shop/christmas-edit" },
-  { label: "Cozy Lounge", href: "/shop/nighties-loungewear" },
-  { label: "Fabric Finds", href: "/shop/churidars" },
-  { label: "Ready-to-Wear Edit", href: "/shop/readymade-wear" },
-  { label: "Sarees", href: "/shop/sarees" },
+  { label: collectionNames.lounge, href: "/shop/nighties-loungewear" },
+  { label: collectionNames.fabrics, href: "/shop/churidars" },
+  { label: collectionNames.readyToWear, href: "/shop/readymade-wear" },
+  { label: collectionNames.sarees, href: "/shop/sarees" },
   ...(isChristmasSaleActive ? [{ label: "Sweet Deals", href: "/shop/sale" }] : []),
   { label: "Our Story", href: "/about" },
 ];

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Header from "@/components/Header";
+import { collectionNames } from "@/data/categories";
 import ProductBrowser from "@/components/ProductBrowser";
 import { NeedleIcon, ScissorsIcon, WhatsAppIcon } from "@/components/icons";
 import { whatsappContacts } from "@/data/contacts";
@@ -10,7 +11,7 @@ import { fetchProducts } from "@/lib/products";
 export const maxDuration = 30;
 
 export const metadata = {
-  title: "Churidar Fabrics | DZANE",
+  title: `${collectionNames.fabrics} | DZANE`,
   description:
     "Choose a churidar fabric and get it stitched to your size, or bring your own fabric to us.",
 };
@@ -57,7 +58,7 @@ export default async function ChuridarsPage() {
           <div className="absolute inset-0 flex items-center bg-gradient-to-r from-cream/90 via-cream/40 to-transparent">
             <div className="mx-auto w-full max-w-7xl px-6">
               <h1 className="max-w-md font-serif text-3xl text-ink sm:text-4xl">
-                Churidar Fabrics
+                {collectionNames.fabrics}
               </h1>
               <p className="mt-2 max-w-sm text-sm text-ink/70 sm:text-base">
                 Pick a fabric and we&apos;ll stitch it to your
@@ -69,7 +70,7 @@ export default async function ChuridarsPage() {
 
         <section className="mx-auto max-w-5xl px-6 py-14">
           <h2 id="churidar-fabric-collection" className="scroll-mt-28 text-center font-serif text-2xl text-ink">
-            Our Churidar Fabric Collection
+            Shop {collectionNames.fabrics}
           </h2>
           <p className="mx-auto mt-2 max-w-md text-center text-sm text-ink/70">
             Fabric prices are shown per item. Stitching is charged separately based on the design.

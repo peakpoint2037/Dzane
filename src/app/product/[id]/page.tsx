@@ -1,3 +1,4 @@
+import { collectionNamesBySlug } from "@/data/categories";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import ProductGallery from "@/components/ProductGallery";
@@ -35,6 +36,7 @@ export default async function ProductPage({
   if (!product) notFound();
 
   const salePrice = getSalePrice(product);
+  const categoryName = (product.categorySlug && collectionNamesBySlug[product.categorySlug]) || product.categoryName;
   const orderContact = whatsappContacts[0];
   const waHref = `https://wa.me/${orderContact.phone}?text=${encodeURIComponent(
     `Hi DZANE! I'd like to order ${product.name} (${product.sku}).` +
@@ -50,9 +52,9 @@ export default async function ProductPage({
             <ProductGallery images={product.images} productName={product.name} />
 
             <div>
-              {product.categoryName && (
+              {categoryName && (
                 <p className="text-xs uppercase tracking-wide text-ink/40">
-                  {product.categoryName}
+                  {categoryName}
                 </p>
               )}
               <h1 className="mt-1 font-serif text-2xl text-ink sm:text-3xl">

@@ -1,3 +1,4 @@
+import { collectionNames } from "@/data/categories";
 import { BagIcon, ScissorsIcon, NeedleIcon } from "./icons";
 
 const ways = [
@@ -5,7 +6,7 @@ const ways = [
     icon: BagIcon,
     title: "Shop Ready-Made",
     description:
-      "Browse Readymade Wear and buy finished pieces, ready to wear.",
+      `Browse the ${collectionNames.readyToWear} for finished pieces.`,
   },
   {
     icon: ScissorsIcon,

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Header from "@/components/Header";
+import { collectionNames } from "@/data/categories";
 import ProductBrowser from "@/components/ProductBrowser";
 import { WhatsAppIcon } from "@/components/icons";
 import { whatsappContacts } from "@/data/contacts";
@@ -10,7 +11,7 @@ import { fetchAvailableProducts } from "@/lib/products";
 export const maxDuration = 30;
 
 export const metadata = {
-  title: "Ready Made Nighties | DZANE",
+  title: `${collectionNames.nighties} | DZANE`,
   description: "Finished nighties by Nakshatra, ready to wear — no stitching wait.",
 };
 
@@ -30,14 +31,14 @@ export default async function ReadyMadeNightiesPage() {
             href="/shop/nighties-loungewear"
             className="inline-flex items-center gap-1 text-xs font-medium text-ink/50 hover:text-gold"
           >
-            ← Nighties &amp; Loungewear
+            &larr; {collectionNames.lounge}
           </Link>
         </section>
 
         <section className="py-8">
           <div className="mx-auto max-w-5xl px-6">
             <h1 className="text-center font-serif text-2xl text-ink sm:text-3xl">
-              Ready Made Nighties
+              {collectionNames.nighties}
             </h1>
             <p className="mx-auto mt-2 max-w-md text-center text-sm text-ink/60">
               Finished nighties by Nakshatra, ready to wear — no stitching
@@ -65,7 +66,7 @@ export default async function ReadyMadeNightiesPage() {
                   className="inline-flex items-center gap-2 rounded-sm bg-olive px-8 py-3 text-xs font-semibold uppercase tracking-widest text-cream transition-colors hover:bg-olive-light"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
-                  Ask About Ready Made Nighties
+                  Ask About {collectionNames.nighties}
                 </a>
               </div>
             )}

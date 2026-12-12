@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Header from "@/components/Header";
+import { collectionNames } from "@/data/categories";
 import ProductBrowser from "@/components/ProductBrowser";
 import { NeedleIcon, ScissorsIcon, TagIcon, WhatsAppIcon } from "@/components/icons";
 import { whatsappContacts } from "@/data/contacts";
@@ -10,7 +11,7 @@ import { fetchAvailableProducts } from "@/lib/products";
 export const maxDuration = 30;
 
 export const metadata = {
-  title: "Nighty Fabrics | DZANE",
+  title: `${collectionNames.nightyFabrics} | DZANE`,
   description: "Shop nighty fabric at one flat rate, stitched to your size.",
 };
 
@@ -30,7 +31,7 @@ export default async function NightyFabricsPage() {
             href="/shop/nighties-loungewear"
             className="inline-flex items-center gap-1 text-xs font-medium text-ink/50 hover:text-gold"
           >
-            ← Nighties &amp; Loungewear
+            &larr; {collectionNames.lounge}
           </Link>
         </section>
 
@@ -38,7 +39,7 @@ export default async function NightyFabricsPage() {
           <div className="flex items-center justify-center gap-2">
             <TagIcon className="h-5 w-5 text-gold" />
             <h1 className="font-serif text-2xl text-ink sm:text-3xl">
-              Nighty Fabrics
+              {collectionNames.nightyFabrics}
             </h1>
           </div>
           <p className="mx-auto mt-2 max-w-md text-center text-sm text-ink/60">
@@ -68,7 +69,7 @@ export default async function NightyFabricsPage() {
                 className="inline-flex items-center gap-2 rounded-sm bg-olive px-8 py-3 text-xs font-semibold uppercase tracking-widest text-cream transition-colors hover:bg-olive-light"
               >
                 <ScissorsIcon className="h-4 w-4" />
-                {items.length > 0 ? "Order a Nighty" : "Ask About Nighty Fabrics"}
+                {items.length > 0 ? "Order a Nighty" : `Ask About ${collectionNames.nightyFabrics}`}
               </a>
             </div>
           )}
