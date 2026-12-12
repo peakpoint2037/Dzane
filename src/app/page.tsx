@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import StudioIntro from "@/components/StudioIntro";
 import ChristmasHero, { ChristmasGiftHelp, ChristmasSaleBanner } from "@/components/ChristmasHero";
 import HowWeWorkSection from "@/components/HowWeWorkSection";
 import OffersSection from "@/components/OffersSection";
@@ -12,6 +13,7 @@ export default function Home() {
     <>
       <Header />
       <main className="christmas-home flex-1">
+        <StudioIntro />
         <ChristmasHero />
         <CategorySection />
         <ChristmasSaleBanner />

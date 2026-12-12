@@ -17,7 +17,6 @@ export default function ChristmasHero() {
             src={christmasPhoto}
             alt="Wrapped Christmas gifts with burgundy velvet ribbons"
             fill
-            preload
             sizes="(min-width: 768px) 73vw, 100vw"
             className="object-cover object-[70%_center]"
           />
@@ -25,9 +24,9 @@ export default function ChristmasHero() {
         <div className="relative px-6 pb-9 pt-1 sm:px-10 md:flex md:min-h-[27rem] md:items-center md:py-14 lg:px-[7%]">
           <div className="max-w-xl">
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-[#e5c48f]">Christmas at DZANE</p>
-            <h1 id="christmas-heading" className="font-serif text-[clamp(2.7rem,6vw,5.7rem)] leading-[0.98] tracking-tight">
+            <h2 id="christmas-heading" className="font-serif text-[clamp(2.7rem,6vw,5.7rem)] leading-[0.98] tracking-tight">
               Make it a Christmas <em className="block font-normal text-[#e8c690]">to remember.</em>
-            </h1>
+            </h2>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#fff6e6]/90 sm:text-base">
               Festive sarees, beautiful fabrics and thoughtful gifts for the people you love.
             </p>
