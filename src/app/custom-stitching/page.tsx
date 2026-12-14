@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Header from "@/components/Header";
 import { collectionNames } from "@/data/categories";
+import StitchingGuide from "@/components/StitchingGuide";
 import TailoringWhatsApp from "@/components/TailoringWhatsApp";
 import {
   TagIcon,
@@ -107,6 +108,8 @@ export default function CustomStitchingPage() {
             </div>
           </div>
         </section>
+
+        <StitchingGuide />
 
         <section className="mx-auto max-w-5xl px-6 py-14">
           <h2 className="text-center font-serif text-2xl text-ink">
