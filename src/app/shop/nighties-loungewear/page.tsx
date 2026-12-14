@@ -31,15 +31,27 @@ export default function NightiesHubPage() {
     <>
       <Header />
       <main className="flex-1 bg-cream">
-        <section className="mx-auto max-w-5xl px-6 py-14">
-          <h1 className="text-center font-serif text-3xl text-ink sm:text-4xl">
-            {collectionNames.lounge}
-          </h1>
-          <p className="mx-auto mt-2 max-w-md text-center text-sm text-ink/60">
-            Choose how you&apos;d like to shop.
-          </p>
+        <section aria-labelledby="cozy-lounge-heading" className="relative aspect-[4/3] min-h-64 w-full overflow-hidden bg-[#f4e4d6] sm:aspect-[16/7]">
+          <Image
+            src="/images/cozy-lounge-sage.webp"
+            alt="Sage green lounge dress on a veranda decorated for Christmas"
+            fill
+            preload
+            sizes="100vw"
+            className="object-cover object-[center_8%]"
+          />
+          <div className="absolute inset-0 flex items-center bg-linear-to-r from-[#fff5e8]/95 via-[#fff5e8]/60 to-transparent sm:via-[#fff5e8]/35">
+            <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
+              <h1 id="cozy-lounge-heading" className="max-w-[48%] font-serif text-3xl leading-none text-[#521025] sm:max-w-sm sm:text-5xl">
+                {collectionNames.lounge}
+              </h1>
+            </div>
+          </div>
+        </section>
 
-          <div className="mx-auto mt-10 grid max-w-2xl gap-6 sm:grid-cols-2">
+        <section aria-label="Cozy Lounge collections" className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+
+          <div className="mx-auto grid max-w-2xl gap-6 sm:grid-cols-2">
             {options.map((option) => (
               <Link
                 key={option.href}
