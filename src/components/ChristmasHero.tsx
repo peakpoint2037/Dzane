@@ -7,12 +7,12 @@ import { whatsappContacts } from "@/data/contacts";
 
 export default function ChristmasHero() {
   return (
-    <div className="mx-auto max-w-[90rem] px-3 pt-3 sm:px-7 sm:pt-7">
+    <div className="mx-auto max-w-[90rem] md:px-7 md:pt-7">
       <section
         aria-labelledby="christmas-heading"
-        className="christmas-hero relative isolate overflow-hidden rounded-2xl bg-[#360913] md:rounded-xl text-[#fff6e6]"
+        className="christmas-hero relative isolate overflow-hidden bg-[#360913] md:rounded-xl text-[#fff6e6]"
       >
-        <div className="relative aspect-[4/3] overflow-hidden [mask-image:linear-gradient(to_bottom,black_65%,transparent)] sm:aspect-[16/10] md:absolute md:inset-y-0 md:right-0 md:w-[67%] md:aspect-auto md:[mask-image:linear-gradient(to_right,transparent,black_54%)]">
+        <div className="relative aspect-[6/5] max-h-[23rem] overflow-hidden [mask-image:linear-gradient(to_bottom,black_53%,transparent)] md:absolute md:max-h-none md:inset-y-0 md:right-0 md:w-[67%] md:aspect-auto md:[mask-image:linear-gradient(to_right,transparent,black_54%)]">
           <Image
             src={servicePortrait}
             alt="Ivory outfit with an embroidered dupatta"
@@ -24,8 +24,8 @@ export default function ChristmasHero() {
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#dc9f49]/30 mix-blend-multiply" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-br from-[#821532]/35 via-transparent to-[#c89043]/20" />
         </div>
-        <div className="relative -mt-1 px-5 pb-7 text-center sm:px-10 md:mt-0 md:flex md:text-left md:min-h-[27rem] md:items-center md:py-14 lg:px-[7%]">
-          <div className="max-w-xl md:w-[55%]">
+        <div className="relative -mt-10 px-5 pb-8 text-center sm:px-10 md:mt-0 md:flex md:text-left md:min-h-[27rem] md:items-center md:py-14 lg:px-[7%]">
+          <div className="mx-auto max-w-xl md:mx-0 md:w-[55%]">
             <h1 id="christmas-heading" className="font-serif text-balance text-[clamp(2.1rem,9vw,3.5rem)] leading-[1.02] tracking-tight md:text-[clamp(2.7rem,5.1vw,4.6rem)]">
               Make your Christmas look <em className="font-normal text-[#e8c690]">your own.</em>
             </h1>
