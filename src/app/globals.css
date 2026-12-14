@@ -98,7 +98,7 @@ body {
 }
 
 .christmas-hero {
-  background-image: linear-gradient(112deg, #922e4d 0%, #741c37 49%, #8b2948 100%);
+  background-image: radial-gradient(ellipse at 16% 25%, #6f1832, transparent 68%);
 }
 
 .christmas-home + footer {

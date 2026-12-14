@@ -10,7 +10,7 @@ export default function ChristmasHero() {
     <div className="mx-auto max-w-[90rem] md:px-7 md:pt-7">
       <section
         aria-labelledby="christmas-heading"
-        className="christmas-hero relative isolate overflow-hidden bg-[#741c37] md:rounded-xl text-[#fff6e6]"
+        className="christmas-hero relative isolate overflow-hidden bg-[#360913] md:rounded-xl text-[#fff6e6]"
       >
         <div className="relative aspect-[6/5] max-h-[23rem] overflow-hidden [mask-image:linear-gradient(to_bottom,black_53%,transparent)] md:absolute md:max-h-none md:inset-y-0 md:right-0 md:w-[67%] md:aspect-auto md:[mask-image:linear-gradient(to_right,transparent,black_54%)]">
           <Image
