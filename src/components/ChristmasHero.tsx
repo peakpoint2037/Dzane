@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import christmasPhoto from "../../public/images/christmas-velvet-gifts.webp";
+import servicePortrait from "../../public/images/christmas-service-portrait.webp";
 import salePhoto from "../../public/images/christmas-gift-editorial.webp";
 import { christmasDiscount, isChristmasSaleActive } from "@/data/saleSkus";
 import { whatsappContacts } from "@/data/contacts";
@@ -17,13 +18,27 @@ export default function ChristmasHero() {
             src={christmasPhoto}
             alt="Wrapped Christmas gifts with burgundy velvet ribbons"
             fill
-            preload
             sizes="(min-width: 768px) 73vw, 100vw"
             className="object-cover object-[82%_center] md:object-[70%_center]"
           />
+          <figure className="absolute inset-y-3 left-1/2 z-10 flex w-[52%] -translate-x-1/2 flex-col overflow-hidden rounded-t-[44%] rounded-b-xl border border-[#e8c690]/75 bg-[#3d1020] shadow-2xl md:inset-y-5 md:right-[11%] md:left-auto md:w-[43%] md:translate-x-0">
+            <div className="relative min-h-0 flex-1">
+              <Image
+                src={servicePortrait}
+                alt="Ivory outfit with an embroidered dupatta, styled for Christmas service"
+                fill
+                preload
+                sizes="(min-width: 1440px) 450px, (min-width: 768px) 32vw, 52vw"
+                className="object-cover object-[center_78%]"
+              />
+            </div>
+            <figcaption className="px-2 py-2 text-center font-serif text-xs italic text-[#f3d4a0] sm:text-sm">
+              For Christmas service
+            </figcaption>
+          </figure>
         </div>
-        <div className="relative -mt-6 px-5 pb-7 text-center sm:px-10 md:mt-0 md:flex md:text-left md:min-h-[27rem] md:items-center md:py-14 lg:px-[7%]">
-          <div className="max-w-xl">
+        <div className="relative -mt-1 px-5 pb-7 text-center sm:px-10 md:mt-0 md:flex md:text-left md:min-h-[27rem] md:items-center md:py-14 lg:px-[7%]">
+          <div className="max-w-xl md:w-[55%]">
             <h1 id="christmas-heading" className="font-serif text-balance text-[clamp(2.1rem,9vw,3.5rem)] leading-[1.02] tracking-tight md:text-[clamp(2.7rem,5.1vw,4.6rem)]">
               Make your Christmas look <em className="font-normal text-[#e8c690]">your own.</em>
             </h1>
