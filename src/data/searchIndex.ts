@@ -116,8 +116,8 @@ export const searchIndex: SearchEntry[] = [
     ],
   },
   {
-    title: "Customer Reviews",
-    href: "/#customer-reviews",
+    title: "Lovely Words",
+    href: "/reviews",
     description: "Real reviews from women who've worn DZANE.",
     keywords: ["reviews", "testimonials", "feedback", "ratings"],
   },

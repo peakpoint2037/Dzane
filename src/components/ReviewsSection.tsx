@@ -7,14 +7,14 @@ type PhotoReview = Review & { photo: string };
 
 function ReviewCard({ review }: { review: PhotoReview }) {
   return (
-    <div className="flex w-80 shrink-0 flex-col gap-3 overflow-hidden rounded-md border border-ink/10 bg-white shadow-sm">
+    <div className="flex min-w-0 flex-col gap-3 overflow-hidden rounded-md border border-ink/10 bg-white shadow-sm">
       <div className="relative aspect-[2/3] w-full bg-lavender">
         <Image
           src={review.photo}
           alt={`${review.name} wearing DZANE`}
           fill
           quality={90}
-          sizes="320px"
+          sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
           className={review.kind === "studio-story" ? "object-cover object-[50%_20%]" : "object-cover object-top"}
         />
       </div>
@@ -46,29 +46,26 @@ export default function ReviewsSection() {
   const photoReviews = reviews.filter(
     (review): review is PhotoReview => Boolean(review.photo?.trim()),
   );
-  const track = [...photoReviews, ...photoReviews];
 
   return (
     <section
-      className="border-t border-ink/10 bg-lavender/40 py-14"
+      className="bg-lavender/40 px-4 py-10 sm:px-6 sm:py-14"
       aria-labelledby="customer-reviews"
     >
-      <h2
+      <h1
         id="customer-reviews"
-        className="px-6 text-center font-serif text-3xl text-ink"
+        className="text-center font-serif text-4xl text-ink sm:text-5xl"
       >
-        Loved by Our Customers
-      </h2>
+        Lovely Words
+      </h1>
       <p className="mx-auto mt-2 max-w-md px-6 text-center text-sm text-ink/60">
         Customer stories and reviews from women who&apos;ve worn DZANE.
       </p>
 
-      <div className="mt-10 overflow-hidden">
-        <div className="animate-marquee flex w-max gap-5 px-6">
-          {track.map((review, i) => (
-            <ReviewCard key={`${review.name}-${i}`} review={review} />
-          ))}
-        </div>
+      <div className="mx-auto mt-8 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {photoReviews.map((review) => (
+          <ReviewCard key={review.photo} review={review} />
+        ))}
       </div>
     </section>
   );
