@@ -101,23 +101,6 @@ body {
   background-image: radial-gradient(ellipse at 16% 25%, #6f1832, transparent 68%);
 }
 
-.christmas-hero-photo::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background:
-    linear-gradient(0deg, #360913, #36091399 11%, transparent 43%),
-    radial-gradient(ellipse at 100% 0%, #244e38a6, transparent 58%);
-}
-
-@media (min-width: 768px) {
-  .christmas-hero-photo::after {
-    background:
-      linear-gradient(90deg, #4c0f23 0%, #360913c9 25%, transparent 73%),
-      radial-gradient(ellipse at 100% 0%, #244e38a6, transparent 58%);
-  }
-}
-
 .christmas-home + footer {
   background: #310b16;
   color: #f8efdf;
