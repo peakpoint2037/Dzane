@@ -30,7 +30,7 @@ export default function Home() {
                 href="/custom-stitching"
                 className="inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-[#a9747d] px-4 py-2.5 text-center text-sm font-semibold text-[#62172d] hover:bg-[#f5dfd7] sm:w-auto"
               >
-                View stitching services
+                Explore the Stitching Studio
               </Link>
             </div>
           </div>
