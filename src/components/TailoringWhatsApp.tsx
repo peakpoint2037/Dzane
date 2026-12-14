@@ -16,7 +16,7 @@ export default function TailoringWhatsApp() {
     >
       <span aria-hidden="true"><WhatsAppIcon className="size-5" /></span>
       <span className="flex flex-col">
-        <span className="text-xs font-medium">Tailoring on WhatsApp</span>
+        <span className="text-xs font-medium">Chat with Our Tailors</span>
         <span className="text-base font-semibold leading-tight tabular-nums">{displayNumber}</span>
       </span>
     </a>
