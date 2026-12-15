@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Header from "@/components/Header";
 import ProductGrid from "@/components/ProductGrid";
-import { christmasDiscount, isChristmasSaleActive } from "@/data/saleSkus";
+import { christmasSaleDescription, isChristmasSaleActive } from "@/data/saleSkus";
 import { fetchChristmasEditProducts } from "@/lib/products";
 import verandaPortrait from "../../../../public/images/christmas-edit-veranda-portrait.webp";
 
@@ -9,7 +9,7 @@ export const maxDuration = 30;
 
 export const metadata = {
   title: "The Christmas Edit | DZANE",
-  description: "Explore selected sarees in The Christmas Edit by DZANE.",
+  description: "Explore festive sarees and churidar fabrics in The Christmas Edit by DZANE.",
 };
 
 export default async function ChristmasEditPage() {
@@ -39,7 +39,7 @@ export default async function ChristmasEditPage() {
                 </h1>
                 {isChristmasSaleActive && (
                   <p className="mt-3 text-sm font-medium text-[#421d28] sm:text-base">
-                    {christmasDiscount}% off selected sarees
+                    {christmasSaleDescription}
                   </p>
                 )}
               </div>
@@ -49,13 +49,13 @@ export default async function ChristmasEditPage() {
 
         <section aria-labelledby="christmas-sarees-heading" className="mx-auto max-w-7xl px-3 py-8 sm:px-8 sm:py-12">
           <h2 id="christmas-sarees-heading" className="mb-5 text-center font-serif text-2xl text-[#521025] sm:text-3xl">
-            Sarees for Christmas
+            Sarees &amp; Churidar Fabrics
           </h2>
           {products.length > 0 ? (
             <ProductGrid products={products} dense />
           ) : (
             <p className="p-5 text-center text-sm text-ink/75">
-              We couldn&apos;t load the sarees right now. Please check back shortly.
+              We couldn&apos;t load the collection right now. Please check back shortly.
             </p>
           )}
         </section>

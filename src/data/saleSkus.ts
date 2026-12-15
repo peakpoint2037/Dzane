@@ -1,6 +1,9 @@
 import type { PublicProduct } from "@/lib/products";
 
 export const christmasDiscount = 20;
+export const churidarDiscount = 10;
+export const churidarSaleCategory = "churidar-fabric";
+export const christmasSaleDescription = `${christmasDiscount}% off selected sarees and ${churidarDiscount}% off churidar fabrics.`;
 
 const discountedSareeIds: readonly string[] = [
   "37609d6e-7828-45f3-a1a3-028af0740fbd",
@@ -13,18 +16,19 @@ export const christmasEditProductIds = [
   ...discountedSareeIds,
   "5823852a-f540-4c95-b341-99d4258533c1",
 ];
-export const isChristmasSaleActive = christmasDiscount > 0 && discountedSareeIds.length > 0;
+export const isChristmasSaleActive = (christmasDiscount > 0 && discountedSareeIds.length > 0) || churidarDiscount > 0;
+
+export function getSaleDiscount(product: PublicProduct): number {
+  if (!product.inStock || product.sellingPrice <= 0) return 0;
+  if (discountedSareeIds.includes(product.id)) return christmasDiscount;
+  if (product.categorySlug === churidarSaleCategory) return churidarDiscount;
+  return 0;
+}
 
 export function getSalePrice(product: PublicProduct): number | null {
-  if (
-    !isChristmasSaleActive ||
-    !product.inStock ||
-    product.sellingPrice <= 0 ||
-    !discountedSareeIds.includes(product.id)
-  ) {
-    return null;
-  }
+  const discount = getSaleDiscount(product);
+  if (discount <= 0) return null;
 
   const regularPriceInPaise = Math.round(product.sellingPrice * 100);
-  return Math.ceil((regularPriceInPaise * (100 - christmasDiscount)) / 10_000);
+  return Math.ceil((regularPriceInPaise * (100 - discount)) / 10_000);
 }

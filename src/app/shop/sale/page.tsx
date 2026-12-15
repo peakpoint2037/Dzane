@@ -3,7 +3,7 @@ import { whatsappContacts } from "@/data/contacts";
 import Header from "@/components/Header";
 import ComingSoon from "@/components/ComingSoon";
 import ProductBrowser from "@/components/ProductBrowser";
-import { christmasDiscount, getSalePrice, isChristmasSaleActive } from "@/data/saleSkus";
+import { christmasSaleDescription, getSalePrice, isChristmasSaleActive } from "@/data/saleSkus";
 import { fetchChristmasEditProducts } from "@/lib/products";
 import sweetDealsPhoto from "../../../../public/images/sweet-deals-christmas-portrait.webp";
 
@@ -12,7 +12,7 @@ export const maxDuration = 30;
 export const metadata = {
   title: isChristmasSaleActive ? "Christmas Sale | DZANE" : "Offers | DZANE",
   description: isChristmasSaleActive
-    ? `Save ${christmasDiscount}% on selected DZANE sarees this Christmas.`
+    ? christmasSaleDescription
     : "Check back for future DZANE offers.",
 };
 
@@ -53,7 +53,7 @@ export default async function SalePage() {
               <div className="max-w-[52%] sm:max-w-sm">
                 <h1 id="sale-heading" className="font-serif text-3xl leading-none text-[#521025] sm:text-5xl">Christmas Sale</h1>
                 <p className="mt-3 text-sm font-medium text-[#421d28] sm:text-base">
-                  {christmasDiscount}% off selected sarees. Order via WhatsApp.
+                  {christmasSaleDescription} Order via WhatsApp.
                 </p>
               </div>
             </div>
