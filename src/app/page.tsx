@@ -61,7 +61,7 @@ export default function Home() {
         <OffersSection />
         <section id="customer-reviews" className="mx-auto max-w-6xl px-4 py-6 text-center">
           <Link href="/reviews" className="inline-flex min-h-11 items-center rounded-full border border-[#a9747d] bg-[#fff8ec] px-5 text-sm font-semibold text-[#62172d] hover:bg-[#f5dfd7]">
-            Read Lovely Words from our customers <span aria-hidden="true" className="ml-2">→</span>
+            Explore Styled in DZANE <span aria-hidden="true" className="ml-2">→</span>
           </Link>
         </section>
         <ChristmasGiftHelp />

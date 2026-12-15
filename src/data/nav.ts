@@ -15,5 +15,5 @@ export const navLinks: NavLink[] = [
   { label: collectionNames.sarees, href: "/shop/sarees" },
   ...(isChristmasSaleActive ? [{ label: "Sweet Deals", href: "/shop/sale" }] : []),
   { label: "Our Story", href: "/about" },
-  { label: "Lovely Words", href: "/reviews" },
+  { label: "Styled in DZANE", href: "/reviews" },
 ];

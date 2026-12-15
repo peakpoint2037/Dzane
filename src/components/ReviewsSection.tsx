@@ -47,10 +47,10 @@ export default function ReviewsSection() {
         id="customer-reviews"
         className="text-center font-serif text-4xl text-ink sm:text-5xl"
       >
-        Lovely Words
+        Styled in DZANE
       </h1>
       <p className="mx-auto mt-2 max-w-md px-6 text-center text-sm text-ink/60">
-        A photo gallery of pieces we’ve tailored and looks from our collection. Shared with our customers’ permission.
+        See how our customers wear DZANE, from pieces tailored in our studio to ready-to-wear favourites. Shared with our customers’ permission.
       </p>
 
       <div className="mx-auto mt-8 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">

@@ -116,9 +116,9 @@ export const searchIndex: SearchEntry[] = [
     ],
   },
   {
-    title: "Lovely Words",
+    title: "Styled in DZANE",
     href: "/reviews",
-    description: "Real reviews from women who've worn DZANE.",
+    description: "A customer photo gallery featuring studio tailoring and ready-to-wear looks.",
     keywords: ["reviews", "testimonials", "feedback", "ratings"],
   },
   {

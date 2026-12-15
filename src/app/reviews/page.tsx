@@ -2,8 +2,8 @@ import Header from "@/components/Header";
 import ReviewsSection from "@/components/ReviewsSection";
 
 export const metadata = {
-  title: "Lovely Words | DZANE",
-  description: "A photo gallery of pieces tailored at DZANE and looks from our collection.",
+  title: "Styled in DZANE",
+  description: "See how our customers wear DZANE, from pieces tailored in our studio to ready-to-wear favourites.",
 };
 
 export default function ReviewsPage() {
