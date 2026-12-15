@@ -59,6 +59,10 @@ const EMPTY_PAGE: ProductPage = {
   pagination: { page: 1, limit: 0, total: 0, totalPages: 0 },
 };
 
+function isVisibleInStorefront(product: PublicProduct): boolean {
+  return product.inStock || product.sellingPrice >= 1000;
+}
+
 // Backend is on Render's free tier and can cold-start slowly, so this is
 // generous, and failures degrade to an empty page rather than breaking the
 // page render — callers should have a fallback UI for the empty case.
@@ -81,7 +85,8 @@ export async function fetchProducts(
     if (!res.ok) return EMPTY_PAGE;
     const json = await res.json();
     if (!json?.success) return EMPTY_PAGE;
-    return json.data as ProductPage;
+    const page = json.data as ProductPage;
+    return { ...page, items: page.items.filter(isVisibleInStorefront) };
   } catch {
     return EMPTY_PAGE;
   }
@@ -114,7 +119,8 @@ export async function fetchProduct(
     if (!res.ok) return null;
     const json = await res.json();
     if (!json?.success) return null;
-    return json.data as PublicProductDetail;
+    const product = json.data as PublicProductDetail;
+    return isVisibleInStorefront(product) ? product : null;
   } catch {
     return null;
   }
