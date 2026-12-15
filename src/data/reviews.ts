@@ -15,7 +15,7 @@ export const reviews: Review[] = [
     product: "Custom-Stitched Christmas Dress",
     comment:
       "Annmaria loves her red Christmas dress, stitched for her at DZANE. The heart-print collar and sleeves and the little bow at the neckline make it a festive favourite.",
-    photo: "/images/customer-annmaria-christmas.webp",
+    photo: "/images/customer-annmaria-kerala.webp",
   },
   {
     name: "Sreekala",
