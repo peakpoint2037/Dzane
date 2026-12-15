@@ -3,7 +3,7 @@ import ReviewsSection from "@/components/ReviewsSection";
 
 export const metadata = {
   title: "Lovely Words | DZANE",
-  description: "Customer reviews and style stories from the DZANE Stitching Studio.",
+  description: "A photo gallery of pieces tailored at DZANE and looks from our collection.",
 };
 
 export default function ReviewsPage() {

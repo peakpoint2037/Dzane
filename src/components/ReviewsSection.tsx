@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { reviews } from "@/data/reviews";
-import { StarIcon } from "./icons";
 import type { Review } from "@/data/reviews";
 
 type PhotoReview = Review & { photo: string };
@@ -23,19 +22,11 @@ function ReviewCard({ review }: { review: PhotoReview }) {
           <p className="text-sm font-semibold text-ink">{review.name}</p>
           {review.location && <p className="text-xs text-ink/50">{review.location}</p>}
         </div>
-        {review.rating !== undefined && <div className="flex items-center gap-0.5 text-gold">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <StarIcon
-              key={i}
-              className={`h-3.5 w-3.5 ${i < (review.rating ?? 0) ? "text-gold" : "text-ink/15"}`}
-            />
-          ))}
-        </div>}
         <p className="text-sm leading-relaxed text-ink/70">
-          {review.kind === "studio-story" ? review.comment : <> &ldquo;{review.comment}&rdquo;</>}
+          {review.caption}
         </p>
         <p className="text-[11px] font-medium uppercase tracking-wide text-ink/40">
-          {review.kind === "studio-story" ? "DZANE Customer Story" : "Verified Purchase"} &middot; {review.product}
+          {review.product}
         </p>
       </div>
     </div>
@@ -59,7 +50,7 @@ export default function ReviewsSection() {
         Lovely Words
       </h1>
       <p className="mx-auto mt-2 max-w-md px-6 text-center text-sm text-ink/60">
-        Customer stories and reviews from women who&apos;ve worn DZANE.
+        A photo gallery of pieces we’ve tailored and looks from our collection. Shared with our customers’ permission.
       </p>
 
       <div className="mx-auto mt-8 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
