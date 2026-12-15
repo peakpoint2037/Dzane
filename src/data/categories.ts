@@ -1,5 +1,6 @@
 export const collectionNames = {
-  readyToWear: "Ready-to-Wear Edit",
+  readyToWear: "Ready to Charm",
+  christmas: "Merry & Bright",
   fabrics: "Fabric Finds",
   lounge: "Cozy Lounge",
   nightyFabrics: "Dreamy Nighty Fabrics",
@@ -50,13 +51,6 @@ export const categories: Category[] = [
     image: "/images/fabric-finds-christmas-portrait.webp",
     imageFocus: "object-[center_28%]",
     imageScale: 1.14,
-  },
-  {
-    title: collectionNames.lounge,
-    href: "/shop/nighties-loungewear",
-    cta: "Shop Now",
-    gradient: "from-rose-200/70 via-cream-dark to-cream",
-    image: "/images/christmas-edit-loungewear.webp",
   },
   {
     title: collectionNames.sarees,

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { collectionNames } from "@/data/categories";
 import Header from "@/components/Header";
 import ProductGrid from "@/components/ProductGrid";
 import { christmasSaleDescription, isChristmasSaleActive } from "@/data/saleSkus";
@@ -8,8 +9,8 @@ import verandaPortrait from "../../../../public/images/christmas-edit-veranda-po
 export const maxDuration = 30;
 
 export const metadata = {
-  title: "The Christmas Edit | DZANE",
-  description: "Explore festive sarees and churidar fabrics in The Christmas Edit by DZANE.",
+  title: `${collectionNames.christmas} | DZANE`,
+  description: "Explore festive sarees and churidar fabrics from DZANE.",
 };
 
 export default async function ChristmasEditPage() {
@@ -35,7 +36,7 @@ export default async function ChristmasEditPage() {
             <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
               <div className="max-w-[52%] sm:max-w-sm">
                 <h1 id="christmas-edit-heading" className="font-serif text-3xl leading-none text-[#521025] sm:text-5xl">
-                  The Christmas Edit
+                  {collectionNames.christmas}
                 </h1>
                 {isChristmasSaleActive && (
                   <p className="mt-3 text-sm font-medium text-[#421d28] sm:text-base">

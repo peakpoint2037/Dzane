@@ -59,7 +59,10 @@ const EMPTY_PAGE: ProductPage = {
   pagination: { page: 1, limit: 0, total: 0, totalPages: 0 },
 };
 
+const hiddenCategorySlugs = new Set(["nighties-loungewear", "nighty-fabric", "ready-made-nighties"]);
+
 function isVisibleInStorefront(product: PublicProduct): boolean {
+  if (product.categorySlug && hiddenCategorySlugs.has(product.categorySlug)) return false;
   return product.inStock || product.sellingPrice >= 1000;
 }
 
@@ -126,7 +129,7 @@ export async function fetchProduct(
   }
 }
 
-// Keep the products in the order specified for The Christmas Edit.
+// Keep the products in the order specified for the Christmas collection.
 export async function fetchChristmasEditProducts(): Promise<PublicProduct[]> {
   const products = await Promise.all(christmasEditProductIds.map(fetchProduct));
   return products

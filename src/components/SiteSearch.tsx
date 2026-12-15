@@ -10,7 +10,7 @@ import { SearchIcon, CloseIcon } from "./icons";
 // rather than a blank box.
 const QUICK_LINKS = [
   collectionNames.fabrics,
-  collectionNames.lounge,
+  collectionNames.readyToWear,
   collectionNames.sarees,
   "Custom Stitching",
 ];

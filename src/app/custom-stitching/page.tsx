@@ -25,7 +25,7 @@ const steps = [
     icon: TagIcon,
     title: "Pick a Fabric or Bring Your Own",
     description:
-      "Choose a churidar or nighty fabric from our collection, or bring your own fabric — we'll stitch either.",
+      "Choose a churidar fabric from our collection, or bring your own fabric — we'll stitch either.",
   },
   {
     icon: ShieldIcon,
@@ -51,11 +51,6 @@ const stitchedCategories = [
   {
     title: collectionNames.fabrics,
     href: "/shop/churidars",
-    description: "Choose a fabric and have it stitched to your size.",
-  },
-  {
-    title: collectionNames.lounge,
-    href: "/shop/nighties-loungewear",
     description: "Choose a fabric and have it stitched to your size.",
   },
   {

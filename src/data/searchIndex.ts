@@ -10,9 +10,9 @@ export type SearchEntry = {
 
 export const searchIndex: SearchEntry[] = [
   {
-    title: "The Christmas Edit",
+    title: collectionNames.christmas,
     href: "/shop/christmas-edit",
-    description: "Explore selected festive sarees in The Christmas Edit by DZANE.",
+    description: "Explore festive sarees and churidar fabrics from DZANE.",
     keywords: ["christmas", "festive", "holiday", "christmas collection"],
   },
   {
@@ -20,24 +20,6 @@ export const searchIndex: SearchEntry[] = [
     href: "/shop/churidars",
     description: "Choose a fabric and have it stitched to your measurements.",
     keywords: ["churidar", "churidars", "churidar fabrics", "salwar", "kameez", "stitching"],
-  },
-  {
-    title: collectionNames.lounge,
-    href: "/shop/nighties-loungewear",
-    description: "Nighty fabrics, or ready-made nighties by Nakshatra.",
-    keywords: ["nighty", "nighties", "loungewear", "nightwear", "sleepwear"],
-  },
-  {
-    title: collectionNames.nightyFabrics,
-    href: "/shop/nighties-loungewear/fabrics",
-    description: "One flat rate on all nighty fabric, stitched to your size.",
-    keywords: ["nighty fabric", "nighty fabrics", "nightwear fabric"],
-  },
-  {
-    title: collectionNames.nighties,
-    href: "/shop/nighties-loungewear/ready-made",
-    description: "Finished nighties by Nakshatra, ready to wear.",
-    keywords: ["ready made nighty", "nakshatra", "ready made nighties"],
   },
   {
     title: collectionNames.sarees,

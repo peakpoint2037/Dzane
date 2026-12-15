@@ -7,7 +7,7 @@ import { isChristmasSaleActive } from "@/data/saleSkus";
 export const metadata = {
   title: "Shop All Collections | DZANE",
   description:
-    "Browse every DZANE collection — churidar fabrics, nighty fabrics, sarees, readymade wear, custom stitching, jewellery, kids and men's wear.",
+    "Browse every DZANE collection — churidar fabrics, sarees, readymade wear, custom stitching, jewellery, kids and men's wear.",
 };
 
 const moreCollections = [
