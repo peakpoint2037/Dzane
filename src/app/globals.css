@@ -132,10 +132,6 @@ body {
   min-height: calc(100dvh + 1px);
 }
 
-.year-end-photo {
-  mask-image: linear-gradient(to bottom, transparent, #0009 9%, black 22%);
-}
-
 @media (min-width: 48rem) {
   .year-end-photo {
     mask-image: linear-gradient(to right, transparent, #0009 12%, black 27%);
