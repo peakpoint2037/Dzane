@@ -37,7 +37,7 @@ export default function ChristmasHero() {
           <h1 id="season-heading" className="font-serif text-[calc(clamp(1.15rem,7vw,2.5rem)+2px)] whitespace-nowrap md:text-balance md:whitespace-normal font-medium leading-[0.96] tracking-tight text-[#6f1428] md:text-[clamp(3.3rem,6.1vw,6.25rem)]">
             {collectionNames.christmas}
           </h1>
-          <p className="mx-auto mt-3 max-w-xs text-balance text-sm leading-relaxed sm:max-w-md sm:text-base md:mx-0">
+          <p className="mx-auto mt-5 max-w-xs text-balance md:mt-3 text-sm leading-relaxed sm:max-w-md sm:text-base md:mx-0">
             Explore festive sarees and fabrics for Christmas gatherings and New Year celebrations.
           </p>
           <Link
