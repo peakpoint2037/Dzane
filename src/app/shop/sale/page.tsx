@@ -11,7 +11,7 @@ import sweetDealsPhoto from "../../../../public/images/sweet-deals-christmas-por
 export const maxDuration = 30;
 
 export const metadata = {
-  title: isChristmasSaleActive ? "Christmas Sale | DZANE" : "Offers | DZANE",
+  title: isChristmasSaleActive ? "End of Season Sale | DZANE" : "Offers | DZANE",
   description: isChristmasSaleActive
     ? christmasSaleDescription
     : "Check back for future DZANE offers.",
@@ -36,10 +36,10 @@ export default async function SalePage() {
   return (
     <>
       <Header />
-      <main className="flex-1 bg-[#fff2ef]">
+      <main className="flex-1 bg-[#faf7f2]">
         <section
           aria-labelledby="sale-heading"
-          className="relative aspect-[4/3] min-h-64 w-full overflow-hidden bg-[#f4e4d6] sm:aspect-[16/7]"
+          className="relative aspect-[4/3] min-h-64 w-full overflow-hidden bg-[#f8e7eb] sm:aspect-[16/7]"
         >
           <Image
             src={sweetDealsPhoto}
@@ -49,10 +49,10 @@ export default async function SalePage() {
             sizes="100vw"
             className="object-cover object-[center_22%]"
           />
-          <div className="absolute inset-0 flex items-center bg-linear-to-r from-[#fff5e8]/95 via-[#fff5e8]/60 to-transparent sm:via-[#fff5e8]/35">
+          <div className="absolute inset-0 flex items-center bg-linear-to-r from-[#faf7f2]/95 via-[#faf7f2]/60 to-transparent sm:via-[#faf7f2]/35">
             <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
               <div className="max-w-[52%] sm:max-w-sm">
-                <h1 id="sale-heading" className="font-serif text-3xl leading-none text-[#521025] sm:text-5xl">Christmas Sale</h1>
+                <h1 id="sale-heading" className="font-serif text-3xl leading-none text-[#521025] sm:text-5xl">End of Season Sale</h1>
                 <p className="mt-3 text-sm font-medium text-[#421d28] sm:text-base">
                   {christmasSaleDescription} Order via WhatsApp.
                 </p>
@@ -66,9 +66,9 @@ export default async function SalePage() {
             <ProductBrowser products={saleItems} dense />
           ) : (
             <div className="py-10 text-center">
-              <p className="text-ink">Ask us which pieces are available in the Christmas Sale.</p>
+              <p className="text-ink">Ask us which pieces are available in the End of Season Sale.</p>
               <a
-                href={`https://wa.me/${whatsappContacts[0].phone}?text=${encodeURIComponent("Hi DZANE! Which items are available in the Christmas Sale?")}`}
+                href={`https://wa.me/${whatsappContacts[0].phone}?text=${encodeURIComponent("Hi DZANE! Which items are available in the End of Season Sale?")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-5 inline-flex rounded-full bg-[#74182d] px-6 py-3 text-sm font-semibold text-white hover:bg-[#9e2945]"

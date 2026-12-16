@@ -7,7 +7,7 @@ export default function Footer() {
   )}`;
 
   return (
-    <footer className="storefront-red-band border-t border-white/20 py-4 text-white">
+    <footer className="bg-ink border-t border-white/20 py-4 text-white">
       <div className="mx-auto max-w-7xl px-6 text-center text-[11px] leading-relaxed">
         <p>
           Some product category images on this website are AI-generated for

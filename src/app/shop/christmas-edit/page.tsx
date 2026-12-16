@@ -23,7 +23,7 @@ export default async function ChristmasEditPage() {
       <main className="christmas-home flex-1">
         <section
           aria-labelledby="christmas-edit-heading"
-          className="relative isolate flex w-full flex-col overflow-hidden bg-linear-to-br from-white via-[#fff0f3] to-[#ed5267] md:min-h-[clamp(26rem,43vw,42rem)] md:justify-center"
+          className="relative isolate flex w-full flex-col overflow-hidden bg-linear-to-br from-[#faf7f2] via-[#faf7f2] to-[#f8e7eb] md:min-h-[clamp(26rem,43vw,42rem)] md:justify-center"
         >
           <div className="relative aspect-[6/5] overflow-hidden [mask-image:linear-gradient(to_bottom,black_65%,transparent)] md:absolute md:inset-y-0 md:right-0 md:w-[64%] md:aspect-auto md:[mask-image:linear-gradient(to_right,transparent,black_36%)]">
             <Image

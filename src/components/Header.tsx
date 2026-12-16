@@ -96,13 +96,13 @@ export default function Header() {
     <header
       ref={headerRef}
       className={`sticky inset-x-0 top-0 z-50 text-ink transition-colors ${
-        menuOpen ? "bg-lavender" : searchOpen ? "bg-lavender sm:bg-cream" : "bg-cream"
+        menuOpen ? "bg-white" : searchOpen ? "bg-lavender sm:bg-cream" : "bg-cream"
       }`}
     >
       {/* Announcement bar */}
       {isHome && isChristmasSaleActive ? (
         <Link href="/shop/sale" className="storefront-red-band block px-4 py-2 text-center text-xs font-medium tracking-wide text-white hover:underline">
-          <span aria-hidden="true">&#10022; </span> Christmas Sweet Deals &middot; {christmasDiscount}% off selected sarees <span aria-hidden="true">&rarr;</span>
+          <span aria-hidden="true">&#10022; </span> End of Season Sale &middot; {christmasDiscount}% off selected sarees <span aria-hidden="true">&rarr;</span>
         </Link>
       ) : (
         <div className="storefront-red-band hidden text-white md:block">
@@ -219,7 +219,7 @@ export default function Header() {
         <nav
           id="header-more-nav"
           aria-label="More navigation"
-          className="fixed inset-x-0 bottom-0 z-40 overflow-y-auto border-t border-ink/10 bg-lavender lg:inset-x-auto lg:right-6 lg:bottom-auto lg:max-h-[70dvh] lg:w-72 lg:rounded-b-lg lg:border lg:bg-cream lg:shadow-xl"
+          className="fixed inset-x-0 bottom-0 z-40 overflow-y-auto border-t border-ink/10 bg-white lg:inset-x-auto lg:right-6 lg:bottom-auto lg:max-h-[70dvh] lg:w-72 lg:rounded-b-lg lg:border lg:bg-cream lg:shadow-xl"
           style={{ top: headerHeight }}
         >
           <ul className="flex flex-col gap-1 px-6 py-4 text-sm font-medium text-ink">

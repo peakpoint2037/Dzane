@@ -2,22 +2,20 @@
 
 :root {
   --background: #ffffff;
-  --cherry: #a61237;
-  --watermelon: #ed5267;
-  --red-gradient: linear-gradient(115deg, var(--cherry), #ba2146 65%, #c62b4c);
-  --foreground: #33272a;
+  --cherry: #A6193C;
+  --foreground: #2D2327;
 
-  --color-cream: #ffffff;
-  --color-cream-dark: #fff0f3;
-  --color-lavender: #fff0f3;
-  --color-lavender-dark: #f8d4dc;
-  --color-olive: #a61237;
+  --color-cream: #FAF7F2;
+  --color-cream-dark: #F8E7EB;
+  --color-lavender: #F8E7EB;
+  --color-lavender-dark: #efd7dd;
+  --color-olive: #A6193C;
   --color-olive-light: #ba2146;
-  --color-ink: #33272a;
-  --color-gold: #a61237;
+  --color-ink: #2D2327;
+  --color-gold: #A6193C;
   --color-gold-light: #c62b4c;
   --color-gold-dark: #84102f;
-  --color-plum: #a61237;
+  --color-plum: #A6193C;
 }
 
 @theme inline {
@@ -86,26 +84,22 @@ body {
 }
 
 .christmas-home {
-  --color-cream: #ffffff;
-  --color-cream-dark: #fff0f3;
-  --color-lavender: #fff0f3;
-  --color-lavender-dark: #f8d4dc;
-  --color-ink: #39232b;
-  --color-gold: #a61237;
+  --color-cream: #FAF7F2;
+  --color-cream-dark: #F8E7EB;
+  --color-lavender: #F8E7EB;
+  --color-lavender-dark: #efd7dd;
+  --color-ink: #2D2327;
+  --color-gold: #A6193C;
   --color-gold-light: #c62b4c;
   --color-gold-dark: #84102f;
-  --color-olive: #a61237;
+  --color-olive: #A6193C;
   --color-olive-light: #ba2146;
-  --color-plum: #a61237;
+  --color-plum: #A6193C;
   background: var(--color-cream);
 }
 
-.christmas-hero {
-  background-image: radial-gradient(ellipse at 16% 25%, #b62045, transparent 68%);
-}
-
 .storefront-red-band {
-  background: var(--red-gradient);
+  background: var(--cherry);
 }
 
 .dzane-brand-title {
@@ -118,12 +112,12 @@ body {
 }
 
 .christmas-caption {
-  color: #fff0f3;
+  color: #F8E7EB;
 }
 
 @supports (background-clip: text) {
   .christmas-caption {
-    background-image: linear-gradient(108deg, #ffd9e1 35%, #ffffff 48%, #fff0f3 54%, #ffd9e1 64%);
+    background-image: linear-gradient(108deg, #ffd9e1 35%, #ffffff 48%, #F8E7EB 54%, #ffd9e1 64%);
     background-size: 230% 100%;
     background-clip: text;
     color: transparent;

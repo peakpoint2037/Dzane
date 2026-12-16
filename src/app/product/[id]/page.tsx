@@ -72,9 +72,9 @@ export default async function ProductPage({
                 {salePrice !== null ? (
                   <>
                     <del className="mr-3 text-lg text-ink/60">&#8377;{product.sellingPrice}</del>
-                    <span className="text-[#801a32]">&#8377;{salePrice}</span>
-                    <span className="ml-3 text-sm font-semibold text-[#801a32]">
-                      Christmas Sale &middot; {getSaleDiscount(product)}% off
+                    <span className="text-[#a6193c]">&#8377;{salePrice}</span>
+                    <span className="ml-3 text-sm font-semibold text-[#a6193c]">
+                      End of Season Sale &middot; {getSaleDiscount(product)}% off
                     </span>
                   </>
                 ) : (
