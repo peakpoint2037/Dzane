@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { collectionNames } from "@/data/categories";
-import goldenScene from "../../public/images/golden-year-end-hero.webp";
-import saleModel from "../../public/images/season-sale-model-cutout.webp";
+import goldenPortrait from "../../public/images/golden-year-end-portrait.webp";
 import salePhoto from "../../public/images/christmas-gift-editorial.webp";
 import { isChristmasSaleActive, saleName } from "@/data/saleSkus";
 import { whatsappContacts } from "@/data/contacts";
@@ -13,16 +12,7 @@ export default function ChristmasHero() {
   return (
     <div className="mx-auto max-w-[100rem]">
       <section aria-labelledby="season-heading" className="year-end-hero relative isolate flex flex-col overflow-hidden bg-[#f8ebd7] text-ink md:grid md:grid-cols-[0.9fr_1.1fr]">
-        <Image
-          src={goldenScene}
-          alt=""
-          fill
-          preload
-          sizes="100vw"
-          className="object-cover object-[43%_center] md:object-[center_58%]"
-        />
-        <div aria-hidden="true" className="year-end-light pointer-events-none absolute inset-0" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10">
           {snowflakes.map(([left, top, size], index) => (
             <span
               key={left}
@@ -33,7 +23,7 @@ export default function ChristmasHero() {
             </span>
           ))}
         </div>
-        <div className="relative z-10 px-6 pb-4 pt-7 text-center sm:px-10 md:self-center md:py-16 md:text-left lg:pl-[12%]">
+        <div className="relative z-20 px-6 pb-4 pt-7 text-center sm:px-10 md:self-center md:py-16 md:text-left lg:pl-[12%]">
           <h1 id="season-heading" className="font-serif text-balance text-[clamp(2.4rem,10vw,3.2rem)] font-medium leading-[0.96] tracking-tight text-[#6f1428] md:text-[clamp(3.3rem,6.1vw,6.25rem)]">
             {collectionNames.christmas}
           </h1>
@@ -47,15 +37,16 @@ export default function ChristmasHero() {
             Explore the Collection <span aria-hidden="true">&rarr;</span>
           </Link>
         </div>
-        <div className="relative min-h-[16rem] flex-1 overflow-hidden md:min-h-[34rem]">
+        <div className="relative min-h-[18rem] flex-1 overflow-hidden md:absolute md:inset-0">
           <Image
-            src={saleModel}
-            alt="Ivory outfit with an embroidered dupatta"
+            src={goldenPortrait}
+            alt="Model in an ivory embroidered dupatta beside a lit Christmas tree and wrapped gifts"
             fill
             preload
-            sizes="(min-width: 768px) 55vw, 100vw"
-            className="h-[175%]! max-w-none object-contain object-[62%_top] drop-shadow-[0_12px_20px_#4a291c30] md:object-[58%_top] [mask-image:linear-gradient(to_bottom,black_50%,transparent_58%)]"
+            sizes="100vw"
+            className="object-cover object-[66%_32%] md:object-[center_16%]"
           />
+          <div aria-hidden="true" className="year-end-light pointer-events-none absolute inset-0" />
         </div>
       </section>
     </div>

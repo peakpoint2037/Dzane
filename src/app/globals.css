@@ -142,12 +142,12 @@ body {
 }
 
 .year-end-light {
-  background: linear-gradient(180deg, #fff6e8 0%, #fff2e1f5 24%, #fff2e175 40%, transparent 60%);
+  background: linear-gradient(180deg, #f8ebd7, transparent 19%);
 }
 
 @media (min-width: 48rem) {
   .year-end-light {
-    background: linear-gradient(90deg, #fff6e9 0%, #fff5e5f5 26%, #fff0dc80 45%, transparent 68%);
+    background: linear-gradient(90deg, #fff6e9f2 0%, #fff1dfd9 24%, #fff1df80 39%, transparent 59%);
   }
 }
 
