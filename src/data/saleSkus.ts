@@ -48,6 +48,13 @@ const fixedFabricPrices = new Map<string, number>([
   ["98f27c09-2e22-488a-bb7c-1686e75524ce", 1199], // Garden Whisper - Warm Taupe
 ]);
 
+const regularSalePrices = new Map<string, number>([
+  ["63386ee1-b4e0-497a-af1a-5df09612d2e1", 699], // Berry Printed Straight Kurti
+  ["07389d93-a6a8-4f40-868b-ba42adf306d1", 999], // Mustard Panel Kurta
+  ["dc61bdfa-490b-4826-ad6c-3b0d9dd1206d", 1799], // Aqua Embroidered Churidar Set
+  ["504cadb0-8379-4b36-a79a-45c52b303feb", 1599], // Rust Grid Classic Saree
+]);
+
 export const christmasEditProductIds = [
   ...discountedReadyToWearIds,
   ...fixedReadyToWearPrices.keys(),
@@ -56,12 +63,15 @@ export const christmasEditProductIds = [
   ...discountedChuridarIds,
   ...fixedFabricPrices.keys(),
 ];
+export const saleProductIds = [...new Set([...christmasEditProductIds, ...regularSalePrices.keys()])];
+
 export const isChristmasSaleActive =
   (christmasDiscount > 0 && discountedSareeIds.length > 0) ||
   (churidarDiscount > 0 && discountedChuridarIds.length > 0) ||
   (readyToWearDiscount > 0 && discountedReadyToWearIds.length > 0) ||
   fixedReadyToWearPrices.size > 0 ||
-  fixedFabricPrices.size > 0;
+  fixedFabricPrices.size > 0 ||
+  regularSalePrices.size > 0;
 
 function getSaleDiscount(product: PublicProduct): number {
   if (!product.inStock || product.sellingPrice <= 0) return 0;
@@ -72,7 +82,7 @@ function getSaleDiscount(product: PublicProduct): number {
 }
 
 export function getSalePrice(product: PublicProduct): number | null {
-  const fixedPrice = fixedReadyToWearPrices.get(product.id) ?? fixedFabricPrices.get(product.id);
+  const fixedPrice = regularSalePrices.get(product.id) ?? fixedReadyToWearPrices.get(product.id) ?? fixedFabricPrices.get(product.id);
   if (fixedPrice !== undefined) {
     return product.inStock && fixedPrice < product.sellingPrice ? fixedPrice : null;
   }

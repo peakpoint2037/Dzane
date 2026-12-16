@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import ComingSoon from "@/components/ComingSoon";
 import ProductBrowser from "@/components/ProductBrowser";
 import { getSalePrice, isChristmasSaleActive, saleName } from "@/data/saleSkus";
-import { fetchChristmasEditProducts } from "@/lib/products";
+import { fetchSaleProducts } from "@/lib/products";
 import sweetDealsPhoto from "../../../../public/images/sweet-deals-christmas-portrait.webp";
 
 export const maxDuration = 30;
@@ -29,7 +29,7 @@ export default async function SalePage() {
     );
   }
 
-  const saleItems = (await fetchChristmasEditProducts()).filter(
+  const saleItems = (await fetchSaleProducts()).filter(
     (product) => getSalePrice(product) !== null,
   );
 

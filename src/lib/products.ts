@@ -1,4 +1,4 @@
-import { christmasEditProductIds } from "@/data/saleSkus";
+import { christmasEditProductIds, saleProductIds } from "@/data/saleSkus";
 
 const API_BASE =
   process.env.PRODUCTS_API_URL ??
@@ -134,9 +134,8 @@ export async function fetchProduct(
   }
 }
 
-// Keep the products in the order specified for the Christmas collection.
-export async function fetchChristmasEditProducts(): Promise<PublicProduct[]> {
-  const products = await Promise.all(christmasEditProductIds.map(fetchProduct));
+async function fetchProductsById(ids: readonly string[]): Promise<PublicProduct[]> {
+  const products = await Promise.all(ids.map(fetchProduct));
   return products
     .filter((product) => product !== null)
     .map(({ images, ...product }) => ({
@@ -147,4 +146,16 @@ export async function fetchChristmasEditProducts(): Promise<PublicProduct[]> {
         images[0]?.imageUrl ??
         null,
     }));
+}
+
+export function fetchChristmasEditProducts(): Promise<PublicProduct[]> {
+  return fetchProductsById(christmasEditProductIds);
+}
+
+export async function fetchSaleProducts(): Promise<PublicProduct[]> {
+  const products = await fetchProductsById(saleProductIds);
+  const categoryOrder = new Map([["readymade-wear", 0], ["sarees", 1], ["churidar-fabric", 2]]);
+  return products.sort((a, b) =>
+    (categoryOrder.get(a.categorySlug ?? "") ?? 3) - (categoryOrder.get(b.categorySlug ?? "") ?? 3),
+  );
 }
