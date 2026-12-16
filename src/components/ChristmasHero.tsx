@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { collectionNames } from "@/data/categories";
 import sleighIllustration from "../../public/images/year-end-santa-sleigh.webp";
+import goldenScene from "../../public/images/golden-year-end-hero.webp";
 import saleModel from "../../public/images/season-sale-model-cutout.webp";
 import salePhoto from "../../public/images/christmas-gift-editorial.webp";
 import { isChristmasSaleActive, saleName } from "@/data/saleSkus";
@@ -11,8 +12,17 @@ const snowflakes = [[4,15,14], [11,62,10], [17,36,19], [26,74,13], [34,19,9], [4
 
 export default function ChristmasHero() {
   return (
-    <div className="mx-auto max-w-[90rem] md:px-7 md:pt-7">
-      <section aria-labelledby="season-heading" className="year-end-hero relative isolate flex flex-col overflow-hidden text-white md:grid md:grid-cols-[0.9fr_1.1fr] md:rounded-xl">
+    <div className="mx-auto max-w-[100rem]">
+      <section aria-labelledby="season-heading" className="year-end-hero relative isolate flex flex-col overflow-hidden bg-[#f8ebd7] text-ink md:grid md:grid-cols-[0.9fr_1.1fr]">
+        <Image
+          src={goldenScene}
+          alt=""
+          fill
+          preload
+          sizes="100vw"
+          className="object-cover object-[43%_center] md:object-[center_58%]"
+        />
+        <div aria-hidden="true" className="year-end-light pointer-events-none absolute inset-0" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           {snowflakes.map(([left, top, size], index) => (
             <span
@@ -24,8 +34,8 @@ export default function ChristmasHero() {
             </span>
           ))}
         </div>
-        <div className="relative z-10 px-5 pb-3 pt-6 text-center sm:px-10 md:self-center md:py-16 md:text-left">
-          <h1 id="season-heading" className="font-serif text-balance text-[clamp(2rem,9vw,2.5rem)] leading-none tracking-tight sm:text-5xl lg:text-6xl">
+        <div className="relative z-10 px-6 pb-4 pt-7 text-center sm:px-10 md:self-center md:py-16 md:text-left lg:pl-[12%]">
+          <h1 id="season-heading" className="font-serif text-balance text-[clamp(2.4rem,10vw,3.2rem)] font-medium leading-[0.96] tracking-tight text-[#6f1428] md:text-[clamp(3.3rem,6.1vw,6.25rem)]">
             {collectionNames.christmas}
           </h1>
           <p className="mx-auto mt-3 max-w-xs text-balance text-sm leading-relaxed sm:max-w-md sm:text-base md:mx-0">
@@ -33,19 +43,19 @@ export default function ChristmasHero() {
           </p>
           <Link
             href="/shop/christmas-edit"
-            className="mt-4 inline-flex min-h-12 w-full max-w-xs items-center justify-center gap-2 md:w-auto rounded-full bg-white px-6 py-3 text-sm font-semibold text-[var(--cherry)] hover:bg-lavender"
+            className="mt-4 inline-flex min-h-12 w-full max-w-xs items-center justify-center gap-2 md:w-auto rounded-sm bg-[var(--cherry)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.13em] text-white hover:brightness-110"
           >
             Explore the Collection <span aria-hidden="true">&rarr;</span>
           </Link>
         </div>
-        <div className="year-end-portrait relative min-h-52 flex-1 overflow-hidden md:min-h-[29rem]">
+        <div className="year-end-portrait relative min-h-[16rem] flex-1 overflow-hidden md:min-h-[34rem]">
           <Image
             src={saleModel}
             alt="Ivory outfit with an embroidered dupatta"
             fill
             preload
             sizes="(min-width: 768px) 55vw, 100vw"
-            className="h-[185%]! max-w-none object-contain object-top [mask-image:linear-gradient(to_bottom,black_38%,transparent_54%)]"
+            className="h-[175%]! max-w-none object-contain object-[62%_top] drop-shadow-[0_12px_20px_#4a291c30] md:object-[58%_top] [mask-image:linear-gradient(to_bottom,black_50%,transparent_58%)]"
           />
           <Image
             src={sleighIllustration}

@@ -139,10 +139,16 @@ body {
 .year-end-hero {
   min-height: calc(100svh - var(--home-header-height, 132px) + 1px);
   min-height: calc(100dvh - var(--home-header-height, 132px) + 1px);
-  background:
-    radial-gradient(ellipse at 72% 76%, #c74345 0%, #962132 32%, transparent 68%),
-    radial-gradient(ellipse at 8% 0%, #9e2038, transparent 58%),
-    linear-gradient(155deg, #540915, #781320 72%, #4e0a16);
+}
+
+.year-end-light {
+  background: linear-gradient(180deg, #fff6e8 0%, #fff2e1f5 24%, #fff2e175 40%, transparent 60%);
+}
+
+@media (min-width: 48rem) {
+  .year-end-light {
+    background: linear-gradient(90deg, #fff6e9 0%, #fff5e5f5 26%, #fff0dc80 45%, transparent 68%);
+  }
 }
 
 .year-end-flake {
@@ -177,7 +183,7 @@ body {
 
 @media (min-width: 48rem) {
   .year-end-hero {
-    min-height: 29rem;
+    min-height: 34rem;
   }
 }
 

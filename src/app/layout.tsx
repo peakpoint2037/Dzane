@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Jost } from "next/font/google";
+import { Bodoni_Moda, DM_Sans } from "next/font/google";
 import "./globals.css";
 import WhatsAppWidget from "@/components/WhatsAppWidget";
 import Footer from "@/components/Footer";
 
-const heading = Playfair_Display({
+const heading = Bodoni_Moda({
   variable: "--font-heading",
   subsets: ["latin"],
 });
 
-const body = Jost({
+const body = DM_Sans({
   variable: "--font-body",
   subsets: ["latin"],
 });
