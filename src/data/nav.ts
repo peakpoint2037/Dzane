@@ -7,7 +7,6 @@ export type NavLink = {
 };
 
 export const navLinks: NavLink[] = [
-  { label: "Home", href: "/" },
   { label: collectionNames.christmas, href: "/shop/christmas-edit" },
   { label: collectionNames.fabrics, href: "/shop/churidars" },
   { label: collectionNames.readyToWear, href: "/shop/readymade-wear" },
