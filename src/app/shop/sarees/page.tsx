@@ -5,7 +5,7 @@ import ProductBrowser from "@/components/ProductBrowser";
 import { NeedleIcon, WhatsAppIcon } from "@/components/icons";
 import { whatsappContacts } from "@/data/contacts";
 import { blouseStitchingPrices } from "@/data/stitching";
-import { fetchProducts } from "@/lib/products";
+import { fetchCatalogProducts } from "@/lib/products";
 
 // Backend can cold-start slowly on Render's free tier — give it room
 // to wake up before Vercel kills the request.
@@ -32,7 +32,7 @@ const ordersContact = whatsappContacts.find(
 );
 
 export default async function SareesPage() {
-  const { items } = await fetchProducts({ category: "sarees", limit: 100 });
+  const items = await fetchCatalogProducts({ category: "sarees" });
 
   return (
     <>

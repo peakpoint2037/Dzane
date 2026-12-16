@@ -1,7 +1,7 @@
 import Header from "./Header";
 import ProductBrowser from "./ProductBrowser";
 import ComingSoon from "./ComingSoon";
-import { fetchProducts } from "@/lib/products";
+import { fetchCatalogProducts } from "@/lib/products";
 
 export default async function CategoryShop({
   categorySlug,
@@ -19,11 +19,10 @@ export default async function CategoryShop({
     ctaLabel: string;
   };
 }) {
-  const { items } = await fetchProducts({
+  const items = await fetchCatalogProducts({
     category: categorySlug,
     sortBy: "createdAt",
     sortDir: "desc",
-    limit: 100,
   });
 
   if (items.length === 0) {

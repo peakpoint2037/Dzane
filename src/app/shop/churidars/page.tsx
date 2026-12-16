@@ -5,7 +5,7 @@ import { collectionNames } from "@/data/categories";
 import ProductBrowser from "@/components/ProductBrowser";
 import { NeedleIcon, ScissorsIcon, WhatsAppIcon } from "@/components/icons";
 import { whatsappContacts } from "@/data/contacts";
-import { fetchProducts } from "@/lib/products";
+import { fetchCatalogProducts } from "@/lib/products";
 
 // Backend can cold-start slowly on Render's free tier — give it room
 // to wake up before Vercel kills the request.
@@ -37,9 +37,8 @@ const stitchingContact = whatsappContacts.find(
 );
 
 export default async function ChuridarsPage() {
-  const { items } = await fetchProducts({
+  const items = await fetchCatalogProducts({
     category: "churidar-fabric",
-    limit: 100,
   });
 
   return (
