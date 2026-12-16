@@ -43,9 +43,9 @@ export default async function ReadymadeWearPage() {
       <main className="flex-1 bg-cream">
         <CollectionBanner
           title={collectionNames.readyToWear}
-          image="/images/fabric-finds-ivory.webp"
-          imageAlt="Seated model in ivory festive attire beside a lit Christmas tree"
-          imagePosition="object-[center_24%]"
+          image="/images/ready-to-charm-blush.webp"
+          imageAlt="Model wearing a blush dress on a sunlit daybed"
+          imagePosition="object-[center_8%]"
         >
           Finished pieces, ready to wear — no stitching wait.
         </CollectionBanner>
