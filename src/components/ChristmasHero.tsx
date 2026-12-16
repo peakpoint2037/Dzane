@@ -34,7 +34,7 @@ export default function ChristmasHero() {
           />
         </div>
         <div className="year-end-copy relative z-20 px-6 pb-6 pt-3 text-center sm:px-10 md:col-start-1 md:row-start-1 md:self-center md:py-12 md:text-left lg:pl-[12%]">
-          <h1 id="season-heading" className="font-serif text-balance text-[clamp(2.4rem,10vw,3.2rem)] font-medium leading-[0.96] tracking-tight text-[#6f1428] md:text-[clamp(3.3rem,6.1vw,6.25rem)]">
+          <h1 id="season-heading" className="font-serif text-[clamp(1.15rem,7vw,2.5rem)] whitespace-nowrap md:text-balance md:whitespace-normal font-medium leading-[0.96] tracking-tight text-[#6f1428] md:text-[clamp(3.3rem,6.1vw,6.25rem)]">
             {collectionNames.christmas}
           </h1>
           <p className="mx-auto mt-3 max-w-xs text-balance text-sm leading-relaxed sm:max-w-md sm:text-base md:mx-0">
