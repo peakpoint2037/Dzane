@@ -23,13 +23,13 @@ export default function ChristmasHero() {
             </span>
           ))}
         </div>
-        <div className="relative z-20 px-6 pb-4 pt-7 text-center sm:px-10 md:self-center md:py-16 md:text-left lg:pl-[12%]">
+        <div className="year-end-copy relative z-20 px-6 pb-4 pt-7 text-center sm:px-10 md:self-center md:py-16 md:text-left lg:pl-[12%]">
           <div className="mb-4 sm:mb-5">
             <Link href="/" aria-label="DZANE home" className="inline-block rounded-sm pl-[0.21em] font-serif text-[clamp(1.25rem,5vw,2.125rem)] text-black font-medium leading-none tracking-[0.21em] md:pl-0">
               DZANE
             </Link>
             <p className="mt-1.5 text-[10px] font-semibold tracking-wide sm:mt-2 sm:text-xs">
-              <span className="dzane-brand-title inline-block">
+              <span className="inline-block">
                 Stitching Studio <span aria-hidden="true" className="px-1">&#10022;</span> Premium Ladies Wear
               </span>
             </p>
@@ -54,9 +54,8 @@ export default function ChristmasHero() {
             fill
             preload
             sizes="(min-width: 1600px) 960px, (min-width: 768px) 60vw, 100vw"
-            className="object-cover object-[center_48%] md:object-[center_46%]"
+            className="year-end-photo object-cover object-[center_48%] md:object-[center_46%]"
           />
-          <div aria-hidden="true" className="year-end-light pointer-events-none absolute inset-0" />
         </div>
       </section>
     </div>
