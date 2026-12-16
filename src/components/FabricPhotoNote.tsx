@@ -7,15 +7,15 @@ export default function FabricPhotoNote({ product }: { product?: string }) {
     : "Hi DZANE! Could you send me photos of the actual fabric, unfolded and in natural light?";
 
   return (
-    <aside aria-label="About fabric photos" className="mx-auto my-5 max-w-xl rounded-lg border border-ink/15 bg-cream px-4 py-3 text-sm leading-relaxed text-ink">
-      <p><strong>About fabric photos.</strong> AI-generated model images are styling previews based on folded fabric photos. The actual colour, print placement, drape and stitched finish may differ.</p>
+    <aside aria-label="About fabric photos" className="mx-auto my-3 max-w-xl rounded-lg border border-ink/15 bg-cream px-3 py-1 text-xs leading-snug text-ink">
+      <p className="pt-1">AI styling previews may differ from the actual fabric.</p>
       <a
         href={`https://wa.me/${contact.phone}?text=${encodeURIComponent(message)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-1 inline-flex min-h-11 items-center font-semibold text-olive underline underline-offset-4"
+        className="inline-flex min-h-11 items-center font-semibold text-olive underline underline-offset-2"
       >
-        Ask for actual fabric photos on WhatsApp
+        Get real fabric photos on WhatsApp
       </a>
     </aside>
   );
