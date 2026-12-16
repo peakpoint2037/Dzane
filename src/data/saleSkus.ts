@@ -42,6 +42,10 @@ const fixedFabricPrices = new Map<string, number>([
   ["307d3e46-e84c-4424-83a0-6b888a592764", 1299], // Rosewood Garden Churidar Fabric - Rust and Teal
   ["91983c0b-0b93-4420-8152-b178a7b99273", 1299], // Rosewood Garden Churidar Fabric - Wine Rose
   ["3075d21d-2196-4e7e-bfcb-7b1002401e4f", 1299], // Rosewood Garden Churidar Fabric - Olive Rose
+  ["2941b855-46be-4a40-9449-a72ecea7906d", 1199], // Garden Whisper - Olive Garden
+  ["885ef989-2db2-4d80-96f4-23fe52f731b8", 1199], // Garden Whisper - Vintage Wine
+  ["0ae911c1-ee9e-44c1-a619-09515519ba1f", 1199], // Garden Whisper - Sage Green
+  ["98f27c09-2e22-488a-bb7c-1686e75524ce", 1199], // Garden Whisper - Warm Taupe
 ]);
 
 export const christmasEditProductIds = [
