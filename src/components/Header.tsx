@@ -96,16 +96,16 @@ export default function Header() {
     <header
       ref={headerRef}
       className={`sticky inset-x-0 top-0 z-50 text-ink transition-colors ${
-        menuOpen ? "bg-lavender" : searchOpen ? "bg-lavender sm:bg-cream" : isHome ? "bg-[#fbf2e3]" : "bg-cream"
+        menuOpen ? "bg-lavender" : searchOpen ? "bg-lavender sm:bg-cream" : "bg-cream"
       }`}
     >
       {/* Announcement bar */}
       {isHome && isChristmasSaleActive ? (
-        <Link href="/shop/sale" className="block bg-[#501023] px-4 py-2 text-center text-xs font-medium tracking-wide text-[#fff5df] hover:bg-[#711a32]">
+        <Link href="/shop/sale" className="storefront-red-band block px-4 py-2 text-center text-xs font-medium tracking-wide text-white hover:underline">
           <span aria-hidden="true">&#10022; </span> Christmas Sweet Deals &middot; {christmasDiscount}% off selected sarees <span aria-hidden="true">&rarr;</span>
         </Link>
       ) : (
-        <div className="hidden bg-olive text-cream/90 md:block">
+        <div className="storefront-red-band hidden text-white md:block">
           <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2 text-[11px] tracking-wide">
             <div className="flex items-center gap-6">
               <span className="flex items-center gap-1.5">
@@ -140,7 +140,7 @@ export default function Header() {
                 openMenu(false);
                 openSearch(false);
               }}
-              className={`inline-flex shrink-0 items-center rounded-sm px-1 font-serif text-xl tracking-[0.16em] hover:text-[#b44051] sm:text-2xl ${isHome ? "flex-col gap-0.5 py-1 leading-none" : "gap-2 py-2"}`}
+              className={`inline-flex shrink-0 items-center rounded-sm px-1 font-serif text-xl tracking-[0.16em] hover:text-[#a61237] sm:text-2xl ${isHome ? "flex-col gap-0.5 py-1 leading-none" : "gap-2 py-2"}`}
             >
               <span aria-hidden="true" className="block size-8 overflow-hidden">
                 <Image
@@ -164,7 +164,7 @@ export default function Header() {
                 <Link
                   href={link.href}
                   aria-current={pathname === link.href ? "page" : undefined}
-                  className="uppercase transition-colors hover:text-gold aria-[current=page]:text-[#781c38]"
+                  className="uppercase transition-colors hover:text-gold aria-[current=page]:text-[#a61237]"
                 >
                   {link.label}
                 </Link>
@@ -187,7 +187,7 @@ export default function Header() {
                 openMenu(false);
                 openSearch(false);
               }}
-              className="grid size-11 place-items-center rounded-full hover:bg-ink/5 hover:text-[#781c38]"
+              className="grid size-11 place-items-center rounded-full hover:bg-ink/5 hover:text-[#a61237]"
             >
               <UserIcon className="size-5" />
             </Link>
@@ -198,7 +198,7 @@ export default function Header() {
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               aria-controls={menuOpen ? "header-more-nav" : undefined}
-              className="grid size-11 place-items-center rounded-full hover:bg-ink/5 hover:text-[#781c38]"
+              className="grid size-11 place-items-center rounded-full hover:bg-ink/5 hover:text-[#a61237]"
             >
               {menuOpen ? <CloseIcon className="size-5" /> : <MenuIcon className="size-6" />}
             </button>
@@ -207,7 +207,7 @@ export default function Header() {
       </nav>
 
       {isHome && (
-        <p className="overflow-hidden border-b border-[#e4cab0] bg-[#fcf0df] px-3 py-1.5 text-center text-[11px] font-semibold tracking-wide text-[#65182e]">
+        <p className="overflow-hidden border-b border-[#f8d4dc] bg-[#fff0f3] px-3 py-1.5 text-center text-[11px] font-semibold tracking-wide text-[#84102f]">
           <span className="dzane-brand-title inline-block whitespace-nowrap">
             Stitching Studio <span aria-hidden="true" className="px-1">&#10022;</span> Premium Ladies Wear
           </span>
@@ -229,7 +229,7 @@ export default function Header() {
                   href={link.href}
                   aria-current={pathname === link.href ? "page" : undefined}
                   onClick={() => openMenu(false)}
-                  className="block py-3 uppercase tracking-wide transition-colors hover:text-gold aria-[current=page]:text-[#781c38]"
+                  className="block py-3 uppercase tracking-wide transition-colors hover:text-gold aria-[current=page]:text-[#a61237]"
                 >
                   {link.label}
                 </Link>

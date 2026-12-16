@@ -23,24 +23,26 @@ export default async function ChristmasEditPage() {
       <main className="christmas-home flex-1">
         <section
           aria-labelledby="christmas-edit-heading"
-          className="relative aspect-[4/3] min-h-64 w-full overflow-hidden bg-[#f4e4d6] sm:aspect-[16/7]"
+          className="relative isolate flex w-full flex-col overflow-hidden bg-linear-to-br from-white via-[#fff0f3] to-[#ed5267] md:min-h-[clamp(26rem,43vw,42rem)] md:justify-center"
         >
-          <Image
-            src={verandaPortrait}
-            alt="Ivory festive outfit on a Kerala veranda decorated with Christmas lights and a star lantern"
-            fill
-            preload
-            sizes="100vw"
-            className="object-cover object-[center_46%] sm:object-[center_44%]"
-          />
-          <div className="absolute inset-0 flex items-center bg-linear-to-r from-[#fff5e8]/95 via-[#fff5e8]/60 to-transparent sm:via-[#fff5e8]/35">
+          <div className="relative aspect-[6/5] overflow-hidden [mask-image:linear-gradient(to_bottom,black_65%,transparent)] md:absolute md:inset-y-0 md:right-0 md:w-[64%] md:aspect-auto md:[mask-image:linear-gradient(to_right,transparent,black_36%)]">
+            <Image
+              src={verandaPortrait}
+              alt="Ivory festive outfit on a Kerala veranda decorated with Christmas lights and a star lantern"
+              fill
+              preload
+              sizes="(min-width: 768px) 64vw, 100vw"
+              className="object-cover object-[center_46%] sm:object-[center_44%]"
+            />
+          </div>
+          <div className="relative -mt-10 px-5 pb-8 text-center md:mt-0 md:px-0 md:py-12 md:text-left">
             <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
-              <div className="max-w-[52%] sm:max-w-sm">
-                <h1 id="christmas-edit-heading" className="font-serif text-3xl leading-none text-[#521025] sm:text-5xl">
+              <div className="mx-auto max-w-sm md:mx-0 md:max-w-[40%]">
+                <h1 id="christmas-edit-heading" className="font-serif text-3xl leading-none text-[#a61237] sm:text-5xl">
                   {collectionNames.christmas}
                 </h1>
                 {isChristmasSaleActive && (
-                  <p className="mt-3 text-sm font-medium text-[#421d28] sm:text-base">
+                  <p className="mt-3 text-sm font-medium text-[#4d2330] sm:text-base">
                     {christmasSaleDescription}
                   </p>
                 )}
@@ -50,7 +52,7 @@ export default async function ChristmasEditPage() {
         </section>
 
         <section aria-labelledby="christmas-sarees-heading" className="mx-auto max-w-7xl px-3 py-8 sm:px-8 sm:py-12">
-          <h2 id="christmas-sarees-heading" className="mb-5 text-center font-serif text-2xl text-[#521025] sm:text-3xl">
+          <h2 id="christmas-sarees-heading" className="mb-5 text-center font-serif text-2xl text-[#a61237] sm:text-3xl">
             Sarees &amp; Churidar Fabrics
           </h2>
           {products.some(({ categorySlug }) => categorySlug === "churidar-fabric") && <FabricPhotoNote />}

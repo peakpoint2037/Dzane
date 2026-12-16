@@ -7,7 +7,7 @@ export default function Footer() {
   )}`;
 
   return (
-    <footer className="border-t border-ink/10 bg-olive py-4 text-cream/80">
+    <footer className="storefront-red-band border-t border-white/20 py-4 text-white">
       <div className="mx-auto max-w-7xl px-6 text-center text-[11px] leading-relaxed">
         <p>
           Some product category images on this website are AI-generated for
@@ -16,7 +16,7 @@ export default function Footer() {
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-gold-light underline underline-offset-2 hover:text-cream"
+            className="font-medium text-white underline underline-offset-2 hover:text-cream"
           >
             Chat with us on WhatsApp
           </a>{" "}

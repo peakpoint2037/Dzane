@@ -2,19 +2,22 @@
 
 :root {
   --background: #ffffff;
+  --cherry: #a61237;
+  --watermelon: #ed5267;
+  --red-gradient: linear-gradient(115deg, var(--cherry), #ba2146 65%, #c62b4c);
   --foreground: #33272a;
 
   --color-cream: #ffffff;
-  --color-cream-dark: #fcebe6;
-  --color-lavender: #fcebe6;
-  --color-lavender-dark: #f5d0c7;
-  --color-olive: #eda98f;
-  --color-olive-light: #f5c4ae;
+  --color-cream-dark: #fff0f3;
+  --color-lavender: #fff0f3;
+  --color-lavender-dark: #f8d4dc;
+  --color-olive: #a61237;
+  --color-olive-light: #ba2146;
   --color-ink: #33272a;
-  --color-gold: #dd7a6a;
-  --color-gold-light: #e89584;
-  --color-gold-dark: #c05f52;
-  --color-plum: #eda98f;
+  --color-gold: #a61237;
+  --color-gold-light: #c62b4c;
+  --color-gold-dark: #84102f;
+  --color-plum: #a61237;
 }
 
 @theme inline {
@@ -83,31 +86,26 @@ body {
 }
 
 .christmas-home {
-  --color-cream: #f8efdf;
-  --color-cream-dark: #eddfc8;
-  --color-lavender: #f2e6d3;
-  --color-lavender-dark: #e8d6bc;
+  --color-cream: #ffffff;
+  --color-cream-dark: #fff0f3;
+  --color-lavender: #fff0f3;
+  --color-lavender-dark: #f8d4dc;
   --color-ink: #39232b;
-  --color-gold: #9e2945;
-  --color-gold-light: #bd4e64;
-  --color-gold-dark: #75172f;
-  --color-olive: #741c35;
-  --color-olive-light: #91304b;
-  --color-plum: #8b2441;
+  --color-gold: #a61237;
+  --color-gold-light: #c62b4c;
+  --color-gold-dark: #84102f;
+  --color-olive: #a61237;
+  --color-olive-light: #ba2146;
+  --color-plum: #a61237;
   background: var(--color-cream);
 }
 
 .christmas-hero {
-  background-image: radial-gradient(ellipse at 16% 25%, #772739, transparent 68%);
+  background-image: radial-gradient(ellipse at 16% 25%, #b62045, transparent 68%);
 }
 
-.christmas-home:has(.christmas-hero) + footer {
-  background: #40131f;
-}
-
-.christmas-home + footer {
-  background: #310b16;
-  color: #f8efdf;
+.storefront-red-band {
+  background: var(--red-gradient);
 }
 
 .dzane-brand-title {
@@ -120,12 +118,12 @@ body {
 }
 
 .christmas-caption {
-  color: #f5d49c;
+  color: #fff0f3;
 }
 
 @supports (background-clip: text) {
   .christmas-caption {
-    background-image: linear-gradient(108deg, #e9bd76 35%, #fff9e6 48%, #f7d99f 54%, #e9bd76 64%);
+    background-image: linear-gradient(108deg, #ffd9e1 35%, #ffffff 48%, #fff0f3 54%, #ffd9e1 64%);
     background-size: 230% 100%;
     background-clip: text;
     color: transparent;
