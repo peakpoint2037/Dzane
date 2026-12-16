@@ -27,6 +27,10 @@ const discountedReadyToWearIds: readonly string[] = [
 
 const fixedSalePrices = new Map<string, number>([
   ["326425da-7ef6-4c81-b412-698b98813bfc", 699], // Berry Floral Straight Top
+  ["c490244b-9e3f-441f-ae2d-86cda43fbc93", 1099], // Peach Everyday Motif Kurta
+  ["231c223a-916d-4153-ba37-1e0b14e63a0d", 1699], // Magenta Border Detail Churidar Set
+  ["9522dd97-12ed-4db4-987a-f73193da0885", 1699], // Rose Pink Floral Churidar Set
+  ["303f7db5-b6ae-4b8c-97f0-2f380f7d6c56", 1699], // Plum Classic Embellished Churidar Set
 ]);
 
 export const christmasEditProductIds = [
