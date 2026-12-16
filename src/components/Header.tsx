@@ -103,7 +103,7 @@ export default function Header() {
     <header
       ref={headerRef}
       className={`sticky inset-x-0 top-0 z-50 text-ink transition-colors ${
-        menuOpen ? "bg-white" : searchOpen ? "bg-lavender sm:bg-cream" : "bg-cream"
+        menuOpen ? "bg-white" : searchOpen ? "bg-lavender sm:bg-cream" : "bg-transparent backdrop-blur-md"
       }`}
     >
       {/* Announcement bar */}
