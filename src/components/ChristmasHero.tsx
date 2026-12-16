@@ -9,21 +9,21 @@ export default function ChristmasHero() {
   return (
     <div className="mx-auto max-w-[90rem] md:px-7 md:pt-7">
       <section aria-labelledby="season-heading" className="grid overflow-hidden bg-cream text-ink md:grid-cols-[0.9fr_1.1fr] md:rounded-xl">
-        <div className="px-5 py-7 text-center sm:px-10 md:self-center md:py-16 md:text-left">
-          <h1 id="season-heading" className="font-serif text-4xl leading-none tracking-tight sm:text-5xl lg:text-6xl">
+        <div className="px-5 pb-4 pt-6 text-center sm:px-10 md:self-center md:py-16 md:text-left">
+          <h1 id="season-heading" className="font-serif text-balance text-[clamp(2rem,9vw,2.5rem)] leading-none tracking-tight sm:text-5xl lg:text-6xl">
             {isChristmasSaleActive ? "End of Season Sale" : "Find Your Next Favourite"}
           </h1>
-          <p className="mt-3 text-sm leading-relaxed sm:text-base">
+          <p className="mx-auto mt-3 max-w-xs text-balance text-sm leading-relaxed sm:max-w-md sm:text-base md:mx-0">
             {isChristmasSaleActive ? christmasSaleDescription : "Explore sarees, ready-to-wear and fabrics for custom stitching."}
           </p>
           <Link
             href={isChristmasSaleActive ? "/shop/sale" : "/shop"}
-            className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--cherry)] px-6 py-3 text-sm font-semibold text-white hover:bg-gold-dark"
+            className="mt-4 inline-flex min-h-12 w-full max-w-xs items-center justify-center gap-2 md:w-auto rounded-full bg-[var(--cherry)] px-6 py-3 text-sm font-semibold text-white hover:bg-gold-dark"
           >
             {isChristmasSaleActive ? "Shop the Sale" : "Explore the Shop"} <span aria-hidden="true">&rarr;</span>
           </Link>
         </div>
-        <div className="relative h-72 overflow-hidden sm:h-96 md:h-auto md:min-h-[29rem] [mask-image:linear-gradient(to_bottom,black_92%,transparent)]">
+        <div className="relative h-[clamp(13rem,56vw,18rem)] overflow-hidden sm:h-96 md:h-auto md:min-h-[29rem] [mask-image:linear-gradient(to_bottom,black_92%,transparent)]">
           <Image
             src={saleModel}
             alt="Ivory outfit with an embroidered dupatta"

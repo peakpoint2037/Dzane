@@ -8,6 +8,7 @@ import OffersSection from "@/components/OffersSection";
 import CategorySection from "@/components/CategorySection";
 import FeaturedVideoSection from "@/components/FeaturedVideoSection";
 import TrustBar from "@/components/TrustBar";
+import { HeartIcon, NeedleIcon } from "@/components/icons";
 
 export default function Home() {
   return (
@@ -15,22 +16,28 @@ export default function Home() {
       <Header />
       <main className="christmas-home flex-1">
         <ChristmasHero />
-        <section aria-labelledby="home-tailoring-heading" className="mx-auto max-w-[90rem] px-3 pt-4 sm:px-7 sm:pt-6">
-          <div className="flex flex-col gap-4 rounded-2xl border border-[#e5ceb5] bg-[#fff8ec] p-4 sm:p-6 md:flex-row md:items-center md:justify-between md:gap-6">
-            <div>
-              <h2 id="home-tailoring-heading" className="font-serif text-2xl text-[var(--cherry)] sm:text-3xl">Custom Stitching</h2>
-              <p className="mt-1 text-sm leading-relaxed text-[#574038]">
-                Bring your own fabric or choose ours, and we&apos;ll stitch it to your measurements.
-              </p>
+        <section aria-labelledby="home-tailoring-heading" className="mx-auto max-w-[90rem] px-4 pt-3 sm:px-7 sm:pt-6">
+          <div className="flex flex-col gap-4 rounded-2xl border border-[var(--cherry)]/15 bg-[#f8e7eb]/55 p-4 sm:p-6 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+            <div className="flex items-start gap-3 sm:items-center sm:gap-4">
+              <span aria-hidden="true" className="relative grid size-12 shrink-0 place-items-center rounded-full bg-white text-[var(--cherry)] sm:size-14">
+                <HeartIcon className="size-6" />
+                <NeedleIcon className="absolute -bottom-0.5 -right-0.5 size-5 rounded-full bg-[#f8e7eb] p-0.5" />
+              </span>
+              <div>
+                <h2 id="home-tailoring-heading" className="font-serif text-2xl text-[var(--cherry)] sm:text-3xl">Custom Stitching, Made with Love</h2>
+                <p className="mt-1 text-sm leading-relaxed text-ink/80">
+                  Bring your own fabric or choose ours. We&apos;ll stitch it to your measurements.
+                </p>
+              </div>
             </div>
-            <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
-              <TailoringWhatsApp />
+            <div className="grid gap-2 sm:flex sm:flex-wrap lg:shrink-0">
               <Link
                 href="/custom-stitching"
                 className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--cherry)] px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-gold-dark sm:w-auto"
               >
-                Explore the Stitching Studio
+                Explore the Stitching Studio <span aria-hidden="true" className="ml-2">&rarr;</span>
               </Link>
+              <TailoringWhatsApp />
             </div>
           </div>
         </section>
