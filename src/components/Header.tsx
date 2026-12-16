@@ -215,7 +215,7 @@ export default function Header() {
 
       {isHome && (
         <div className="overflow-hidden border-b border-ink/10 bg-cream px-4 pb-3 pt-2 text-center text-[var(--cherry)] sm:pb-4 sm:pt-3">
-          <Link href="/" aria-label="DZANE home" className="inline-block rounded-sm pl-[0.21em] font-serif text-[clamp(2.5rem,10vw,4.25rem)] font-medium leading-none tracking-[0.21em]">
+          <Link href="/" aria-label="DZANE home" className="inline-block rounded-sm pl-[0.21em] font-serif text-[clamp(1.25rem,5vw,2.125rem)] text-black font-medium leading-none tracking-[0.21em]">
             DZANE
           </Link>
           <p className="mt-1.5 text-[10px] font-semibold tracking-wide sm:mt-2 sm:text-xs">
