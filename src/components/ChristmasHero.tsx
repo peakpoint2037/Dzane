@@ -4,7 +4,6 @@ import { collectionNames } from "@/data/categories";
 import verandaPortrait from "../../public/images/year-end-veranda.webp";
 import salePhoto from "../../public/images/christmas-service-portrait.webp";
 import { isChristmasSaleActive, saleName } from "@/data/saleSkus";
-import { whatsappContacts } from "@/data/contacts";
 
 const snowflakes = [[4,15,14], [11,62,10], [17,36,19], [26,74,13], [34,19,9], [42,87,10], [53,48,14], [61,15,9], [73,86,16], [81,54,12], [90,24,19], [95,70,10]];
 
@@ -76,19 +75,10 @@ export function ChristmasSaleBanner() {
 }
 
 export function ChristmasGiftHelp() {
-  const message = encodeURIComponent("Hi DZANE! Can you help me choose a Christmas gift?");
   return (
     <section aria-labelledby="christmas-help-heading" className="bg-cream px-6 py-11 text-center text-ink sm:py-14">
       <h2 id="christmas-help-heading" className="font-serif text-3xl sm:text-4xl">Find a gift that feels like them</h2>
       <p className="mt-3 text-sm text-ink/80">We can help you choose a style, fabric, or fit.</p>
-      <a
-        href={`https://wa.me/${whatsappContacts[0].phone}?text=${message}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-6 inline-block rounded-full bg-[var(--cherry)] px-6 py-3 text-sm font-semibold text-white hover:bg-gold-dark"
-      >
-        Ask DZANE on WhatsApp
-      </a>
     </section>
   );
 }
