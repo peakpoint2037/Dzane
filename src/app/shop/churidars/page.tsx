@@ -47,13 +47,13 @@ export default async function ChuridarsPage() {
       <main className="flex-1 bg-cream">
         <section className="relative aspect-[4/3] w-full overflow-hidden bg-lavender sm:aspect-[16/7]">
           <Image
-            src="/images/fabric-finds-cranberry.webp"
-            alt="Model in a cranberry dupatta with a lit Christmas tree at sunset"
+            src="/images/fabric-finds-cranberry-portrait.webp"
+            alt="Model wearing a cranberry outfit with gold floral embroidery"
             fill
             preload
             quality={90}
             sizes="100vw"
-            className="object-cover object-[center_30%] sm:object-[center_21%]"
+            className="object-cover object-[center_16%] sm:object-[center_10%]"
           />
           <div className="absolute inset-0 flex items-center bg-gradient-to-r from-cream/90 via-cream/40 to-transparent">
             <div className="mx-auto w-full max-w-7xl px-6">

@@ -40,13 +40,13 @@ export default async function SareesPage() {
       <main className="flex-1 bg-cream">
         <section className="relative aspect-[4/3] w-full overflow-hidden bg-lavender sm:aspect-[16/7]">
           <Image
-            src="/images/saree-stories-emerald.webp"
-            alt="Emerald saree with a gold border beside a lit Christmas tree in a Kerala courtyard"
+            src="/images/saree-stories-black-gold.webp"
+            alt="Model wearing a black saree with gold stripes"
             fill
             preload
             quality={90}
             sizes="100vw"
-            className="object-cover object-[center_20%]"
+            className="object-cover object-[center_17%] sm:object-[center_14%]"
           />
           <div className="absolute inset-0 flex items-center bg-gradient-to-r from-cream/90 via-cream/40 to-transparent">
             <div className="mx-auto w-full max-w-7xl px-6">
