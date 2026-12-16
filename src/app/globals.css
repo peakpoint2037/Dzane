@@ -127,8 +127,9 @@ body {
   }
 }
 .year-end-hero {
-  min-height: calc(100svh - var(--home-header-height, 132px) + 1px);
-  min-height: calc(100dvh - var(--home-header-height, 132px) + 1px);
+  padding-top: var(--home-header-height, 89px);
+  min-height: calc(100svh + 1px);
+  min-height: calc(100dvh + 1px);
 }
 
 .year-end-photo {
@@ -176,7 +177,8 @@ body {
 
 @media (min-width: 48rem) {
   .year-end-hero {
-    min-height: 34rem;
+    padding-top: var(--home-header-height, 101px);
+    min-height: calc(34rem + var(--home-header-height, 101px));
   }
 }
 
