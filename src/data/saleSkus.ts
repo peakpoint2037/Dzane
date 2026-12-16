@@ -30,11 +30,11 @@ export const saleFeaturedProductIds: readonly string[] = [
 ];
 
 export const christmasEditProductIds = [
+  ...discountedReadyToWearIds,
+  ...saleFeaturedProductIds,
   ...discountedSareeIds,
   "5823852a-f540-4c95-b341-99d4258533c1",
   ...discountedChuridarIds,
-  ...discountedReadyToWearIds,
-  ...saleFeaturedProductIds,
 ];
 export const isChristmasSaleActive =
   (christmasDiscount > 0 && discountedSareeIds.length > 0) ||
