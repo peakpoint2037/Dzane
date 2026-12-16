@@ -1,3 +1,4 @@
+import FabricPhotoNote from "@/components/FabricPhotoNote";
 import Image from "next/image";
 import { collectionNames } from "@/data/categories";
 import Header from "@/components/Header";
@@ -52,6 +53,7 @@ export default async function ChristmasEditPage() {
           <h2 id="christmas-sarees-heading" className="mb-5 text-center font-serif text-2xl text-[#521025] sm:text-3xl">
             Sarees &amp; Churidar Fabrics
           </h2>
+          {products.some(({ categorySlug }) => categorySlug === "churidar-fabric") && <FabricPhotoNote />}
           {products.length > 0 ? (
             <ProductGrid products={products} dense />
           ) : (

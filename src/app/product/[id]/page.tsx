@@ -1,3 +1,4 @@
+import FabricPhotoNote from "@/components/FabricPhotoNote";
 import { collectionNamesBySlug } from "@/data/categories";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
@@ -89,6 +90,9 @@ export default async function ProductPage({
                   : "Out of Stock"}
               </p>
 
+              {product.categorySlug === "churidar-fabric" && (
+                <FabricPhotoNote product={`${product.name} (${product.sku})`} />
+              )}
               {product.description && (
                 <p className="mt-6 text-sm leading-relaxed text-ink/70">
                   {product.description}

@@ -1,3 +1,4 @@
+import FabricPhotoNote from "@/components/FabricPhotoNote";
 import Image from "next/image";
 import { whatsappContacts } from "@/data/contacts";
 import Header from "@/components/Header";
@@ -60,6 +61,7 @@ export default async function SalePage() {
           </div>
         </section>
         <section aria-label="Christmas sale products" className="mx-auto max-w-7xl px-6 py-8">
+          {saleItems.some(({ categorySlug }) => categorySlug === "churidar-fabric") && <FabricPhotoNote />}
           {saleItems.length > 0 ? (
             <ProductBrowser products={saleItems} dense />
           ) : (

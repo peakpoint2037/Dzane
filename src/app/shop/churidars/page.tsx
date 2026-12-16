@@ -1,3 +1,4 @@
+import FabricPhotoNote from "@/components/FabricPhotoNote";
 import Image from "next/image";
 import Header from "@/components/Header";
 import { collectionNames } from "@/data/categories";
@@ -75,22 +76,7 @@ export default async function ChuridarsPage() {
           <p className="mx-auto mt-2 max-w-md text-center text-sm text-ink/70">
             Fabric prices are shown per item. Stitching is charged separately based on the design.
           </p>
-          <p className="mx-auto mt-2 max-w-md text-center text-xs text-ink/50">
-            Model photos may not show the exact fabric print/colour.{" "}
-            {stitchingContact && (
-              <a
-                href={`https://wa.me/${stitchingContact.phone}?text=${encodeURIComponent(
-                  "Hi DZANE! Can you show me the complete fabric before I order?",
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-gold underline underline-offset-2 hover:text-gold-dark"
-              >
-                Chat with us
-              </a>
-            )}{" "}
-            to see the complete fabric before you order.
-          </p>
+          <FabricPhotoNote />
           {items.length > 0 ? (
             <div className="mt-8">
               <ProductBrowser products={items} />
