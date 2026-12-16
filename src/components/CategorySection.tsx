@@ -2,16 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { categories } from "@/data/categories";
 
-const homepagePhotos: Readonly<Record<string, string>> = {
-  "/shop/churidars": "/images/fabric-finds-ivory.webp",
-};
-
-const featuredCategories = categories
-  .filter((category) => category.href !== "/custom-stitching")
-  .map((category) => ({
-    ...category,
-    image: homepagePhotos[category.href] ?? category.image,
-  }));
+const featuredCategories = categories.filter((category) => category.href !== "/custom-stitching");
 
 export default function CategorySection() {
   return (

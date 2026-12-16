@@ -48,9 +48,8 @@ export const categories: Category[] = [
     href: "/shop/churidars",
     cta: "Shop Now",
     gradient: "from-emerald-200/60 via-cream-dark to-cream",
-    image: "/images/fabric-finds-christmas-portrait.webp",
-    imageFocus: "object-[center_28%]",
-    imageScale: 1.14,
+    image: "/images/fabric-finds-cranberry.webp",
+    imageFocus: "object-[center_30%]",
   },
   {
     title: collectionNames.sarees,
