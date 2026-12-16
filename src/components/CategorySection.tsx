@@ -14,7 +14,7 @@ export default function CategorySection() {
             <Link
               key={category.href}
               href={category.href}
-              className="group flex flex-col overflow-hidden rounded-xl border border-[#dbcbb3] bg-[#fff9ed] transition-shadow hover:shadow-md"
+              className="group relative flex flex-col overflow-hidden rounded-xl border border-[#dbcbb3] bg-[#fff9ed] transition-shadow hover:shadow-md"
             >
               <div
                 className={
@@ -26,7 +26,7 @@ export default function CategorySection() {
                 {category.image ? (
                   <Image
                     src={category.image}
-                    alt={category.title}
+                    alt=""
                     fill
                     quality={90}
                     sizes="(min-width: 1024px) 23vw, 47vw"
@@ -46,11 +46,11 @@ export default function CategorySection() {
                   </span>
                 )}
               </div>
-              <div className="flex flex-1 flex-col justify-between gap-2 p-2.5 sm:p-4">
-                <h3 className="font-serif text-[15px] leading-snug text-ink sm:text-base">
+              <div className="absolute inset-x-0 bottom-0 flex flex-col justify-between gap-2 bg-linear-to-t from-black/95 via-black/80 to-transparent px-3 pb-3 pt-9 sm:static sm:flex-1 sm:bg-none sm:p-4">
+                <h3 className="font-serif text-base font-medium leading-snug text-white sm:font-normal sm:text-ink">
                   {category.title}
                 </h3>
-                <span className="inline-flex min-h-9 w-full items-center justify-center rounded-md sm:mt-1 bg-[var(--cherry)] px-2 py-2 text-center text-xs font-medium text-white transition-shadow group-hover:shadow-md">
+                <span aria-hidden="true" className="hidden min-h-9 w-full items-center justify-center rounded-md sm:mt-1 sm:inline-flex bg-[var(--cherry)] px-2 py-2 text-center text-xs font-medium text-white transition-shadow group-hover:shadow-md">
                   {category.cta} →
                 </span>
               </div>
