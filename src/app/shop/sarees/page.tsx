@@ -61,9 +61,6 @@ export default async function SareesPage() {
         </section>
 
         <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
-          <h2 className="text-center font-serif text-2xl text-ink">
-            Shop {collectionNames.sarees}
-          </h2>
           <p className="mx-auto mt-2 max-w-md text-center text-sm text-ink/65">
             Listed prices are for sarees only. Blouse stitching is charged separately.
           </p>

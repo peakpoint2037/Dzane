@@ -48,10 +48,7 @@ export default async function ChristmasEditPage() {
           </div>
         </section>
 
-        <section aria-labelledby="christmas-sarees-heading" className="mx-auto max-w-7xl px-3 py-8 sm:px-8 sm:py-12">
-          <h2 id="christmas-sarees-heading" className="mb-5 text-center font-serif text-2xl text-[var(--cherry)] sm:text-3xl">
-            Sarees &amp; Churidar Fabrics
-          </h2>
+        <section aria-label="Year-End Favourites products" className="mx-auto max-w-7xl px-3 py-8 sm:px-8 sm:py-12">
           {products.some(({ categorySlug }) => categorySlug === "churidar-fabric") && <FabricPhotoNote />}
           {products.length > 0 ? (
             <ProductGrid products={products} dense />

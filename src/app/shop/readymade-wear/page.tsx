@@ -63,9 +63,6 @@ export default async function ReadymadeWearPage() {
         </section>
 
         <section className="mx-auto max-w-5xl px-6 py-14">
-          <h2 className="text-center font-serif text-2xl text-ink">
-            Shop {collectionNames.readyToWear}
-          </h2>
           {items.length > 0 ? (
             <div className="mt-8">
               <ProductBrowser products={items} />

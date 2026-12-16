@@ -68,10 +68,7 @@ export default async function ChuridarsPage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-5xl px-6 py-14">
-          <h2 id="churidar-fabric-collection" className="scroll-mt-28 text-center font-serif text-2xl text-ink">
-            Shop {collectionNames.fabrics}
-          </h2>
+        <section id="churidar-fabric-collection" aria-label="Fabric Finds products" className="mx-auto max-w-5xl scroll-mt-28 px-6 py-14">
           <p className="mx-auto mt-2 max-w-md text-center text-sm text-ink/70">
             Fabric prices are shown per item. Stitching is charged separately based on the design.
           </p>
