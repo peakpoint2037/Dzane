@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { collectionNames } from "@/data/categories";
-import sleighIllustration from "../../public/images/year-end-santa-sleigh.webp";
 import goldenScene from "../../public/images/golden-year-end-hero.webp";
 import saleModel from "../../public/images/season-sale-model-cutout.webp";
 import salePhoto from "../../public/images/christmas-gift-editorial.webp";
@@ -48,7 +47,7 @@ export default function ChristmasHero() {
             Explore the Collection <span aria-hidden="true">&rarr;</span>
           </Link>
         </div>
-        <div className="year-end-portrait relative min-h-[16rem] flex-1 overflow-hidden md:min-h-[34rem]">
+        <div className="relative min-h-[16rem] flex-1 overflow-hidden md:min-h-[34rem]">
           <Image
             src={saleModel}
             alt="Ivory outfit with an embroidered dupatta"
@@ -56,12 +55,6 @@ export default function ChristmasHero() {
             preload
             sizes="(min-width: 768px) 55vw, 100vw"
             className="h-[175%]! max-w-none object-contain object-[62%_top] drop-shadow-[0_12px_20px_#4a291c30] md:object-[58%_top] [mask-image:linear-gradient(to_bottom,black_50%,transparent_58%)]"
-          />
-          <Image
-            src={sleighIllustration}
-            alt=""
-            sizes="(min-width: 768px) 185px, 115px"
-            className="year-end-sleigh pointer-events-none absolute left-full top-[12%] w-[7.2rem] md:top-[20%] md:w-[11.5rem]"
           />
         </div>
       </section>

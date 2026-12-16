@@ -159,26 +159,10 @@ body {
   animation: year-end-snowfall linear infinite;
 }
 
-.year-end-portrait {
-  container-type: inline-size;
-}
-
-.year-end-sleigh {
-  filter: drop-shadow(0 3px 9px #47132345);
-  animation: year-end-sleigh-glide 12s linear infinite;
-}
-
 @keyframes year-end-snowfall {
   0% { transform: translate(12px, -18vh) rotate(-22deg); opacity: 0; }
   20%, 70% { opacity: 0.58; }
   100% { transform: translate(-22px, 27vh) rotate(36deg); opacity: 0; }
-}
-
-@keyframes year-end-sleigh-glide {
-  0% { transform: translate(0, 0) rotate(-3deg); }
-  28% { transform: translate(calc(-28cqw - 28%), -0.5rem) rotate(2deg); }
-  65% { transform: translate(calc(-65cqw - 65%), 0.35rem) rotate(-2deg); }
-  100% { transform: translate(calc(-100cqw - 100%), -0.4rem) rotate(1deg); }
 }
 
 @media (min-width: 48rem) {
@@ -188,13 +172,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .year-end-flake,
-  .year-end-sleigh {
+  .year-end-flake {
     animation: none;
-  }
-
-  .year-end-sleigh {
-    right: 1rem;
-    left: auto;
   }
 }
