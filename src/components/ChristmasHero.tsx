@@ -24,6 +24,16 @@ export default function ChristmasHero() {
           ))}
         </div>
         <div className="relative z-20 px-6 pb-4 pt-7 text-center sm:px-10 md:self-center md:py-16 md:text-left lg:pl-[12%]">
+          <div className="mb-4 sm:mb-5">
+            <Link href="/" aria-label="DZANE home" className="inline-block rounded-sm pl-[0.21em] font-serif text-[clamp(1.25rem,5vw,2.125rem)] text-black font-medium leading-none tracking-[0.21em] md:pl-0">
+              DZANE
+            </Link>
+            <p className="mt-1.5 text-[10px] font-semibold tracking-wide sm:mt-2 sm:text-xs">
+              <span className="dzane-brand-title inline-block">
+                Stitching Studio <span aria-hidden="true" className="px-1">&#10022;</span> Premium Ladies Wear
+              </span>
+            </p>
+          </div>
           <h1 id="season-heading" className="font-serif text-balance text-[clamp(2.4rem,10vw,3.2rem)] font-medium leading-[0.96] tracking-tight text-[#6f1428] md:text-[clamp(3.3rem,6.1vw,6.25rem)]">
             {collectionNames.christmas}
           </h1>

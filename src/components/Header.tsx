@@ -213,18 +213,6 @@ export default function Header() {
         </div>
       </nav>
 
-      {isHome && (
-        <div className="overflow-hidden border-b border-ink/10 bg-cream px-4 pb-3 pt-2 text-center text-[var(--cherry)] sm:pb-4 sm:pt-3">
-          <Link href="/" aria-label="DZANE home" className="inline-block rounded-sm pl-[0.21em] font-serif text-[clamp(1.25rem,5vw,2.125rem)] text-black font-medium leading-none tracking-[0.21em]">
-            DZANE
-          </Link>
-          <p className="mt-1.5 text-[10px] font-semibold tracking-wide sm:mt-2 sm:text-xs">
-            <span className="dzane-brand-title inline-block">
-              Stitching Studio <span aria-hidden="true" className="px-1">&#10022;</span> Premium Ladies Wear
-            </span>
-          </p>
-        </div>
-      )}
 
       {/* More navigation */}
       {menuOpen && (
