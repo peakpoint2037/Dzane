@@ -33,7 +33,7 @@ export default function Home() {
               </div>
             </div>
             <div className="lg:shrink-0">
-              <TailoringWhatsApp />
+              <TailoringWhatsApp concierge />
             </div>
           </div>
         </section>
