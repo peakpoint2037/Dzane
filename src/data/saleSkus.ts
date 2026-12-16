@@ -53,6 +53,12 @@ const regularSalePrices = new Map<string, number>([
   ["07389d93-a6a8-4f40-868b-ba42adf306d1", 999], // Mustard Panel Kurta
   ["dc61bdfa-490b-4826-ad6c-3b0d9dd1206d", 1799], // Aqua Embroidered Churidar Set
   ["504cadb0-8379-4b36-a79a-45c52b303feb", 1599], // Rust Grid Classic Saree
+  ["1417bd3e-b346-4d2e-88a3-203799391adb", 1099], // Emerald Madhavi Butta Saree
+  ["2ed72742-a1cd-4d88-b575-7526855dc721", 1599], // Peacock Teal Saree
+  ["e356fca5-f72e-431a-b09d-4dcf49f24777", 599], // Roselle Bloom Churidar Fabric - Deep Teal
+  ["b7414726-1513-4a3b-96ae-fa6c214ff9c7", 599], // Roselle Bloom Churidar Fabric - Golden Mustard
+  ["7aa6caee-4c60-4a18-85ff-b4701af811da", 599], // Roselle Bloom Churidar Fabric - Taupe Brown
+  ["9303e804-c180-4737-bcea-603aadb6e0bb", 599], // Roselle Bloom Churidar Fabric - Dusty Mauve
 ]);
 
 export const christmasEditProductIds = [
