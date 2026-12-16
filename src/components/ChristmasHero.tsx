@@ -1,16 +1,29 @@
 import Image from "next/image";
 import Link from "next/link";
 import { collectionNames } from "@/data/categories";
+import sleighIllustration from "../../public/images/year-end-santa-sleigh.webp";
 import saleModel from "../../public/images/season-sale-model-cutout.webp";
 import salePhoto from "../../public/images/christmas-gift-editorial.webp";
 import { isChristmasSaleActive, saleName } from "@/data/saleSkus";
 import { whatsappContacts } from "@/data/contacts";
 
+const snowflakes = [[4,15,14], [11,62,10], [17,36,19], [26,74,13], [34,19,9], [42,87,10], [53,48,14], [61,15,9], [73,86,16], [81,54,12], [90,24,19], [95,70,10]];
+
 export default function ChristmasHero() {
   return (
     <div className="mx-auto max-w-[90rem] md:px-7 md:pt-7">
       <section aria-labelledby="season-heading" className="year-end-hero relative isolate flex flex-col overflow-hidden text-white md:grid md:grid-cols-[0.9fr_1.1fr] md:rounded-xl">
-        <div aria-hidden="true" className="year-end-snow pointer-events-none absolute inset-0" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          {snowflakes.map(([left, top, size], index) => (
+            <span
+              key={left}
+              className="year-end-flake"
+              style={{ left: `${left}%`, top: `${top}%`, fontSize: size, animationDelay: `${(index % 4) * 150}ms` }}
+            >
+              {index % 2 === 0 ? "\u2744\uFE0E" : "\u2745\uFE0E"}
+            </span>
+          ))}
+        </div>
         <div className="relative z-10 px-5 pb-3 pt-6 text-center sm:px-10 md:self-center md:py-16 md:text-left">
           <h1 id="season-heading" className="font-serif text-balance text-[clamp(2rem,9vw,2.5rem)] leading-none tracking-tight sm:text-5xl lg:text-6xl">
             {collectionNames.christmas}
@@ -32,9 +45,14 @@ export default function ChristmasHero() {
             fill
             preload
             sizes="(min-width: 768px) 55vw, 100vw"
-            className="h-[185%]! max-w-none object-contain object-top [mask-image:linear-gradient(to_bottom,black_49%,transparent_55%)]"
+            className="h-[185%]! max-w-none object-contain object-top [mask-image:linear-gradient(to_bottom,black_38%,transparent_54%)]"
           />
-          <span aria-hidden="true" className="year-end-sleigh pointer-events-none absolute right-4 top-3 select-none text-lg sm:right-7 sm:text-2xl">&#129420; &#129420; &#128759;&#127877;</span>
+          <Image
+            src={sleighIllustration}
+            alt=""
+            sizes="(min-width: 768px) 185px, 115px"
+            className="year-end-sleigh pointer-events-none absolute left-3 top-[12%] w-[7.2rem] sm:left-8 md:top-[20%] md:w-[11.5rem]"
+          />
         </div>
       </section>
     </div>

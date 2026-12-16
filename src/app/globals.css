@@ -138,30 +138,35 @@ body {
 }
 .year-end-hero {
   min-height: calc(100svh - var(--home-header-height, 132px));
-  background: radial-gradient(ellipse at 75% 65%, #bd3856, transparent 75%), var(--cherry);
+  background:
+    radial-gradient(ellipse at 70% 100%, #edb8af 0%, #ba5f70 28%, transparent 68%),
+    radial-gradient(ellipse at 14% 0%, #a03252, transparent 57%),
+    linear-gradient(155deg, #481326, #7b243e 72%, #a34b5b);
 }
 
-.year-end-snow {
-  background-image:
-    radial-gradient(circle at 14px 18px, #fff9 1px, transparent 2px),
-    radial-gradient(circle at 63px 48px, #fff7 1px, transparent 2px),
-    radial-gradient(circle at 106px 30px, #fffb 1.5px, transparent 2.5px);
-  background-size: 127px 83px, 149px 101px, 173px 113px;
-  animation: year-end-snowfall 4.8s ease-out both;
+.year-end-flake {
+  position: absolute;
+  color: #fff8ef;
+  opacity: 0.48;
+  line-height: 1;
+  animation: year-end-snowfall 4.25s ease-out both;
 }
 
 .year-end-sleigh {
-  animation: year-end-sleigh-glide 4.8s ease-in-out both;
+  filter: drop-shadow(0 3px 9px #47132345);
+  animation: year-end-sleigh-glide 4.7s ease-out both;
 }
 
 @keyframes year-end-snowfall {
-  from { background-position: 0 -92px, 0 -120px, 0 -151px; }
-  to { background-position: 12px 0, 20px 0, 28px 0; }
+  from { transform: translate(8px, -3rem) rotate(-28deg); opacity: 0; }
+  30% { opacity: 0.65; }
+  to { transform: translate(0, 0) rotate(14deg); opacity: 0.48; }
 }
 
 @keyframes year-end-sleigh-glide {
-  from { transform: translateX(calc(100% + 2rem)); }
-  to { transform: translateX(0); }
+  from { transform: translate(80%, 1.1rem) rotate(-5deg); opacity: 0; }
+  45% { transform: translate(32%, -0.4rem) rotate(2deg); opacity: 1; }
+  to { transform: translate(0, 0) rotate(-2deg); opacity: 1; }
 }
 
 @media (min-width: 48rem) {
@@ -171,7 +176,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .year-end-snow,
+  .year-end-flake,
   .year-end-sleigh {
     animation: none;
   }
