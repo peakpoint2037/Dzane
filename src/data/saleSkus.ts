@@ -25,26 +25,38 @@ const discountedReadyToWearIds: readonly string[] = [
   "05aa0c43-3b75-45a9-8fbc-e8399d0d2982",
 ];
 
-const fixedSalePrices = new Map<string, number>([
+const fixedReadyToWearPrices = new Map<string, number>([
   ["326425da-7ef6-4c81-b412-698b98813bfc", 699], // Berry Floral Straight Top
   ["c490244b-9e3f-441f-ae2d-86cda43fbc93", 1099], // Peach Everyday Motif Kurta
   ["231c223a-916d-4153-ba37-1e0b14e63a0d", 1699], // Magenta Border Detail Churidar Set
   ["9522dd97-12ed-4db4-987a-f73193da0885", 1699], // Rose Pink Floral Churidar Set
   ["303f7db5-b6ae-4b8c-97f0-2f380f7d6c56", 1699], // Plum Classic Embellished Churidar Set
+  ["c186af0f-fc9a-4eab-b1f2-d4ee03ad7724", 1699], // Wine Embroidered Yoke Churidar Set
+  ["b380e80f-cd9b-47a7-8002-216a89f4a4f8", 1499], // Heritage Panel Churidar Set- Olive
+  ["ec8a5564-0ef1-488d-8364-3c0bc1c52b68", 1499], // Heritage Panel Churidar Set - Wine
+]);
+
+const fixedFabricPrices = new Map<string, number>([
+  ["b475f342-02bc-465c-b947-45be1a4b383b", 999], // Ivory Rosevine Silk Churidar Fabric Set
+  ["5538ab80-35f8-4b90-af2f-c8ac714f1011", 899], // Rose Trellis Semi-Linen Churidar Fabric Set
+  ["307d3e46-e84c-4424-83a0-6b888a592764", 1299], // Rosewood Garden Churidar Fabric - Rust and Teal
+  ["91983c0b-0b93-4420-8152-b178a7b99273", 1299], // Rosewood Garden Churidar Fabric - Wine Rose
 ]);
 
 export const christmasEditProductIds = [
   ...discountedReadyToWearIds,
-  ...fixedSalePrices.keys(),
+  ...fixedReadyToWearPrices.keys(),
   ...discountedSareeIds,
   "5823852a-f540-4c95-b341-99d4258533c1",
   ...discountedChuridarIds,
+  ...fixedFabricPrices.keys(),
 ];
 export const isChristmasSaleActive =
   (christmasDiscount > 0 && discountedSareeIds.length > 0) ||
   (churidarDiscount > 0 && discountedChuridarIds.length > 0) ||
   (readyToWearDiscount > 0 && discountedReadyToWearIds.length > 0) ||
-  fixedSalePrices.size > 0;
+  fixedReadyToWearPrices.size > 0 ||
+  fixedFabricPrices.size > 0;
 
 function getSaleDiscount(product: PublicProduct): number {
   if (!product.inStock || product.sellingPrice <= 0) return 0;
@@ -55,7 +67,7 @@ function getSaleDiscount(product: PublicProduct): number {
 }
 
 export function getSalePrice(product: PublicProduct): number | null {
-  const fixedPrice = fixedSalePrices.get(product.id);
+  const fixedPrice = fixedReadyToWearPrices.get(product.id) ?? fixedFabricPrices.get(product.id);
   if (fixedPrice !== undefined) {
     return product.inStock && fixedPrice < product.sellingPrice ? fixedPrice : null;
   }
