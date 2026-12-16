@@ -2,6 +2,7 @@ import type { PublicProduct } from "@/lib/products";
 
 export const christmasDiscount = 20;
 export const churidarDiscount = 10;
+const readyToWearDiscount = 20;
 export const saleName = "Sale";
 
 const discountedSareeIds: readonly string[] = [
@@ -18,17 +19,28 @@ const discountedChuridarIds: readonly string[] = [
   "dd58ebfa-d71b-4c8b-90fa-e37c3e0e02f4", // Olive
 ];
 
+const discountedReadyToWearIds: readonly string[] = [
+  "7a58902a-7a33-4e28-b8cb-06bc74dc76c4",
+  "885d9ab4-0b3d-41ec-b607-40c9af0e78f1",
+  "05aa0c43-3b75-45a9-8fbc-e8399d0d2982",
+];
+
 export const christmasEditProductIds = [
   ...discountedSareeIds,
   "5823852a-f540-4c95-b341-99d4258533c1",
   ...discountedChuridarIds,
+  ...discountedReadyToWearIds,
 ];
-export const isChristmasSaleActive = (christmasDiscount > 0 && discountedSareeIds.length > 0) || (churidarDiscount > 0 && discountedChuridarIds.length > 0);
+export const isChristmasSaleActive =
+  (christmasDiscount > 0 && discountedSareeIds.length > 0) ||
+  (churidarDiscount > 0 && discountedChuridarIds.length > 0) ||
+  (readyToWearDiscount > 0 && discountedReadyToWearIds.length > 0);
 
 function getSaleDiscount(product: PublicProduct): number {
   if (!product.inStock || product.sellingPrice <= 0) return 0;
   if (discountedSareeIds.includes(product.id)) return christmasDiscount;
   if (discountedChuridarIds.includes(product.id)) return churidarDiscount;
+  if (discountedReadyToWearIds.includes(product.id)) return readyToWearDiscount;
   return 0;
 }
 
