@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { collectionNames } from "@/data/categories";
-import goldenPortrait from "../../public/images/golden-year-end-portrait.webp";
+import verandaPortrait from "../../public/images/year-end-veranda.webp";
 import salePhoto from "../../public/images/christmas-gift-editorial.webp";
 import { isChristmasSaleActive, saleName } from "@/data/saleSkus";
 import { whatsappContacts } from "@/data/contacts";
@@ -11,7 +11,7 @@ const snowflakes = [[4,15,14], [11,62,10], [17,36,19], [26,74,13], [34,19,9], [4
 export default function ChristmasHero() {
   return (
     <div className="mx-auto max-w-[100rem]">
-      <section aria-labelledby="season-heading" className="year-end-hero relative isolate flex flex-col overflow-hidden bg-[#f8ebd7] text-ink md:grid md:grid-cols-[0.9fr_1.1fr]">
+      <section aria-labelledby="season-heading" className="year-end-hero relative isolate flex flex-col overflow-hidden bg-linear-to-br from-[#fff8ec] to-[#f8ebd7] text-ink md:grid md:grid-cols-[0.8fr_1.2fr]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10">
           {snowflakes.map(([left, top, size], index) => (
             <span
@@ -37,14 +37,14 @@ export default function ChristmasHero() {
             Explore the Collection <span aria-hidden="true">&rarr;</span>
           </Link>
         </div>
-        <div className="relative min-h-[18rem] flex-1 overflow-hidden md:absolute md:inset-0">
+        <div className="relative min-h-[19rem] flex-1 overflow-hidden md:min-h-[34rem]">
           <Image
-            src={goldenPortrait}
-            alt="Model in an ivory embroidered dupatta beside a lit Christmas tree and wrapped gifts"
+            src={verandaPortrait}
+            alt="Model in a red kurta and green dupatta beside a lit Christmas tree on a Kerala veranda"
             fill
             preload
-            sizes="100vw"
-            className="object-cover object-[66%_32%] md:object-[center_16%]"
+            sizes="(min-width: 1600px) 960px, (min-width: 768px) 60vw, 100vw"
+            className="object-cover object-[center_48%] md:object-[center_46%]"
           />
           <div aria-hidden="true" className="year-end-light pointer-events-none absolute inset-0" />
         </div>
