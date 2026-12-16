@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import saleModel from "../../public/images/season-sale-model-cutout.webp";
 import salePhoto from "../../public/images/christmas-gift-editorial.webp";
-import { christmasDiscount, christmasSaleDescription, isChristmasSaleActive } from "@/data/saleSkus";
+import { christmasDiscount, christmasSaleDescription, isChristmasSaleActive, seasonSaleName } from "@/data/saleSkus";
 import { whatsappContacts } from "@/data/contacts";
 
 export default function ChristmasHero() {
@@ -11,10 +11,10 @@ export default function ChristmasHero() {
       <section aria-labelledby="season-heading" className="grid overflow-hidden bg-cream text-ink md:grid-cols-[0.9fr_1.1fr] md:rounded-xl">
         <div className="px-5 pb-4 pt-6 text-center sm:px-10 md:self-center md:py-16 md:text-left">
           <h1 id="season-heading" className="font-serif text-balance text-[clamp(2rem,9vw,2.5rem)] leading-none tracking-tight sm:text-5xl lg:text-6xl">
-            {isChristmasSaleActive ? "End of Season Sale" : "Find Your Next Favourite"}
+            {isChristmasSaleActive ? seasonSaleName : "Find Your Next Favourite"}
           </h1>
           <p className="mx-auto mt-3 max-w-xs text-balance text-sm leading-relaxed sm:max-w-md sm:text-base md:mx-0">
-            {isChristmasSaleActive ? christmasSaleDescription : "Explore sarees, ready-to-wear and fabrics for custom stitching."}
+            {isChristmasSaleActive ? `Christmas and New Year offers. ${christmasSaleDescription}` : "Explore sarees, ready-to-wear and fabrics for custom stitching."}
           </p>
           <Link
             href={isChristmasSaleActive ? "/shop/sale" : "/shop"}
@@ -49,7 +49,7 @@ export function ChristmasSaleBanner() {
           <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-[var(--cherry)]/40 to-transparent md:bg-linear-to-l" />
         </div>
         <div className="px-5 py-7 text-center sm:px-12 md:py-10 md:text-left lg:px-[12%] lg:py-16">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold">Sweet Deals</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold">{seasonSaleName}</p>
           <h2 id="christmas-sale-heading" className="mt-3 font-serif text-4xl leading-tight sm:text-5xl">
             Selected sarees, <em className="block font-normal text-gold">{christmasDiscount}% off.</em>
           </h2>

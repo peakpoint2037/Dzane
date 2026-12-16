@@ -2,6 +2,7 @@ import type { PublicProduct } from "@/lib/products";
 
 export const christmasDiscount = 20;
 export const churidarDiscount = 10;
+export const seasonSaleName = "Season’s Sweet Deals";
 export const christmasSaleDescription = `${christmasDiscount}% off selected sarees and ${churidarDiscount}% off the Noelle Floral Embroidered Churidar Fabric Set.`;
 
 const discountedSareeIds: readonly string[] = [

@@ -6,7 +6,7 @@ import ProductGallery from "@/components/ProductGallery";
 import { WhatsAppIcon } from "@/components/icons";
 import { whatsappContacts } from "@/data/contacts";
 import { fetchProduct } from "@/lib/products";
-import { getSaleDiscount, getSalePrice } from "@/data/saleSkus";
+import { getSaleDiscount, getSalePrice, seasonSaleName } from "@/data/saleSkus";
 
 // Backend can cold-start slowly on Render's free tier — give it room
 // to wake up before Vercel kills the request.
@@ -74,7 +74,7 @@ export default async function ProductPage({
                     <del className="mr-3 text-lg text-ink/60">&#8377;{product.sellingPrice}</del>
                     <span className="text-[var(--cherry)]">&#8377;{salePrice}</span>
                     <span className="ml-3 text-sm font-semibold text-[var(--cherry)]">
-                      End of Season Sale &middot; {getSaleDiscount(product)}% off
+                      {seasonSaleName} &middot; {getSaleDiscount(product)}% off
                     </span>
                   </>
                 ) : (

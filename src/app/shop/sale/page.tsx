@@ -4,14 +4,14 @@ import { whatsappContacts } from "@/data/contacts";
 import Header from "@/components/Header";
 import ComingSoon from "@/components/ComingSoon";
 import ProductBrowser from "@/components/ProductBrowser";
-import { christmasSaleDescription, getSalePrice, isChristmasSaleActive } from "@/data/saleSkus";
+import { christmasSaleDescription, getSalePrice, isChristmasSaleActive, seasonSaleName } from "@/data/saleSkus";
 import { fetchChristmasEditProducts } from "@/lib/products";
 import sweetDealsPhoto from "../../../../public/images/sweet-deals-christmas-portrait.webp";
 
 export const maxDuration = 30;
 
 export const metadata = {
-  title: isChristmasSaleActive ? "End of Season Sale | DZANE" : "Offers | DZANE",
+  title: isChristmasSaleActive ? `${seasonSaleName} | DZANE` : "Offers | DZANE",
   description: isChristmasSaleActive
     ? christmasSaleDescription
     : "Check back for future DZANE offers.",
@@ -52,23 +52,23 @@ export default async function SalePage() {
           <div className="absolute inset-0 flex items-center bg-linear-to-r from-[#faf7f2]/95 via-[#faf7f2]/60 to-transparent sm:via-[#faf7f2]/35">
             <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
               <div className="max-w-[52%] sm:max-w-sm">
-                <h1 id="sale-heading" className="font-serif text-3xl leading-none text-[var(--cherry)] sm:text-5xl">End of Season Sale</h1>
+                <h1 id="sale-heading" className="font-serif text-3xl leading-none text-[var(--cherry)] sm:text-5xl">{seasonSaleName}</h1>
                 <p className="mt-3 text-sm font-medium text-[#421d28] sm:text-base">
-                  {christmasSaleDescription} Order via WhatsApp.
+                  Christmas and New Year offers. {christmasSaleDescription} Order via WhatsApp.
                 </p>
               </div>
             </div>
           </div>
         </section>
-        <section aria-label="Christmas sale products" className="mx-auto max-w-7xl px-6 py-8">
+        <section aria-label={seasonSaleName} className="mx-auto max-w-7xl px-6 py-8">
           {saleItems.some(({ categorySlug }) => categorySlug === "churidar-fabric") && <FabricPhotoNote />}
           {saleItems.length > 0 ? (
             <ProductBrowser products={saleItems} dense />
           ) : (
             <div className="py-10 text-center">
-              <p className="text-ink">Ask us which pieces are available in the End of Season Sale.</p>
+              <p className="text-ink">Ask us which pieces are available in {seasonSaleName}.</p>
               <a
-                href={`https://wa.me/${whatsappContacts[0].phone}?text=${encodeURIComponent("Hi DZANE! Which items are available in the End of Season Sale?")}`}
+                href={`https://wa.me/${whatsappContacts[0].phone}?text=${encodeURIComponent(`Hi DZANE! Which items are available in ${seasonSaleName}?`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-5 inline-flex rounded-full bg-[var(--cherry)] px-6 py-3 text-sm font-semibold text-white hover:bg-[var(--cherry)]"

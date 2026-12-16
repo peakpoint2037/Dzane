@@ -1,9 +1,10 @@
 import FabricPhotoNote from "@/components/FabricPhotoNote";
 import Image from "next/image";
+import Link from "next/link";
 import { collectionNames } from "@/data/categories";
 import Header from "@/components/Header";
 import ProductGrid from "@/components/ProductGrid";
-import { christmasSaleDescription, isChristmasSaleActive } from "@/data/saleSkus";
+import { christmasSaleDescription, isChristmasSaleActive, seasonSaleName } from "@/data/saleSkus";
 import { fetchChristmasEditProducts } from "@/lib/products";
 import verandaPortrait from "../../../../public/images/christmas-edit-veranda-portrait.webp";
 
@@ -42,9 +43,14 @@ export default async function ChristmasEditPage() {
                   {collectionNames.christmas}
                 </h1>
                 {isChristmasSaleActive && (
-                  <p className="mt-3 text-sm font-medium text-[#4d2330] sm:text-base">
-                    {christmasSaleDescription}
-                  </p>
+                  <>
+                    <p className="mt-3 text-sm font-medium text-[#4d2330] sm:text-base">
+                      Christmas and New Year offers. {christmasSaleDescription}
+                    </p>
+                    <Link href="/shop/sale" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--cherry)] px-5 py-2 text-sm font-semibold text-white">
+                      {seasonSaleName} <span aria-hidden="true">&rarr;</span>
+                    </Link>
+                  </>
                 )}
               </div>
             </div>

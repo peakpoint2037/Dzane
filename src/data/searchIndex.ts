@@ -1,5 +1,5 @@
 import { collectionNames } from "./categories";
-import { isChristmasSaleActive } from "./saleSkus";
+import { isChristmasSaleActive, seasonSaleName } from "./saleSkus";
 
 export type SearchEntry = {
   title: string;
@@ -59,9 +59,9 @@ export const searchIndex: SearchEntry[] = [
   },
   ...(isChristmasSaleActive ? [
     {
-      title: "Sweet Deals",
+      title: seasonSaleName,
       href: "/shop/sale",
-      description: "Discounted DZANE pieces, while stocks last.",
+      description: "Christmas and New Year offers on selected DZANE pieces.",
       keywords: ["sale", "discount", "offer", "clearance"],
     },
   ] : []),
