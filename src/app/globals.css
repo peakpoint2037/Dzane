@@ -98,7 +98,11 @@ body {
 }
 
 .christmas-hero {
-  background-image: radial-gradient(ellipse at 16% 25%, #6f1832, transparent 68%);
+  background-image: radial-gradient(ellipse at 16% 25%, #b51b25, transparent 68%);
+}
+
+.christmas-home:has(.christmas-hero) + footer {
+  background: #741018;
 }
 
 .christmas-home + footer {
