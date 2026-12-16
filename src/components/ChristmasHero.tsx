@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { collectionNames } from "@/data/categories";
 import verandaPortrait from "../../public/images/year-end-veranda.webp";
-import salePhoto from "../../public/images/christmas-gift-editorial.webp";
+import salePhoto from "../../public/images/christmas-service-portrait.webp";
 import { isChristmasSaleActive, saleName } from "@/data/saleSkus";
 import { whatsappContacts } from "@/data/contacts";
 
@@ -59,9 +59,8 @@ export function ChristmasSaleBanner() {
   return (
     <section aria-labelledby="christmas-sale-heading" className="mx-3 overflow-hidden rounded-2xl bg-[#f8e7eb] text-ink sm:mx-7 md:mx-0 md:rounded-none">
       <div className="mx-auto grid max-w-[90rem] md:grid-cols-[1.05fr_0.95fr]">
-        <div className="relative aspect-[5/3] md:aspect-auto">
-          <Image src={salePhoto} alt="" fill sizes="(min-width: 768px) 53vw, 100vw" className="object-cover object-right" />
-          <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-[var(--cherry)]/40 to-transparent md:bg-linear-to-l" />
+        <div className="relative aspect-[5/4] md:aspect-auto md:min-h-96">
+          <Image src={salePhoto} alt="Model wearing an ivory embroidered dupatta on a Kerala veranda" fill sizes="(min-width: 768px) 53vw, 100vw" className="object-cover object-[center_55%] md:object-[center_57%]" />
         </div>
         <div className="px-5 py-7 text-center sm:px-12 md:py-10 md:text-left lg:px-[12%] lg:py-16">
           <h2 id="christmas-sale-heading" className="mt-3 font-serif text-4xl leading-tight sm:text-5xl">
