@@ -9,8 +9,9 @@ import { whatsappContacts } from "@/data/contacts";
 export default function ChristmasHero() {
   return (
     <div className="mx-auto max-w-[90rem] md:px-7 md:pt-7">
-      <section aria-labelledby="season-heading" className="grid overflow-hidden bg-cream text-ink md:grid-cols-[0.9fr_1.1fr] md:rounded-xl">
-        <div className="px-5 pb-4 pt-6 text-center sm:px-10 md:self-center md:py-16 md:text-left">
+      <section aria-labelledby="season-heading" className="year-end-hero relative isolate flex flex-col overflow-hidden text-white md:grid md:grid-cols-[0.9fr_1.1fr] md:rounded-xl">
+        <div aria-hidden="true" className="year-end-snow pointer-events-none absolute inset-0" />
+        <div className="relative z-10 px-5 pb-3 pt-6 text-center sm:px-10 md:self-center md:py-16 md:text-left">
           <h1 id="season-heading" className="font-serif text-balance text-[clamp(2rem,9vw,2.5rem)] leading-none tracking-tight sm:text-5xl lg:text-6xl">
             {collectionNames.christmas}
           </h1>
@@ -19,20 +20,21 @@ export default function ChristmasHero() {
           </p>
           <Link
             href="/shop/christmas-edit"
-            className="mt-4 inline-flex min-h-12 w-full max-w-xs items-center justify-center gap-2 md:w-auto rounded-full bg-[var(--cherry)] px-6 py-3 text-sm font-semibold text-white hover:bg-gold-dark"
+            className="mt-4 inline-flex min-h-12 w-full max-w-xs items-center justify-center gap-2 md:w-auto rounded-full bg-white px-6 py-3 text-sm font-semibold text-[var(--cherry)] hover:bg-lavender"
           >
             Explore the Collection <span aria-hidden="true">&rarr;</span>
           </Link>
         </div>
-        <div className="relative h-[clamp(13rem,56vw,18rem)] overflow-hidden sm:h-96 md:h-auto md:min-h-[29rem] [mask-image:linear-gradient(to_bottom,black_92%,transparent)]">
+        <div className="relative min-h-52 flex-1 overflow-hidden md:min-h-[29rem]">
           <Image
             src={saleModel}
             alt="Ivory outfit with an embroidered dupatta"
             fill
             preload
             sizes="(min-width: 768px) 55vw, 100vw"
-            className="h-[185%]! max-w-none object-contain object-top"
+            className="h-[185%]! max-w-none object-contain object-top [mask-image:linear-gradient(to_bottom,black_49%,transparent_55%)]"
           />
+          <span aria-hidden="true" className="year-end-sleigh pointer-events-none absolute right-4 top-3 select-none text-lg sm:right-7 sm:text-2xl">&#129420; &#129420; &#128759;&#127877;</span>
         </div>
       </section>
     </div>

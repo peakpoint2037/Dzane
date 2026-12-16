@@ -136,3 +136,43 @@ body {
     animation: none;
   }
 }
+.year-end-hero {
+  min-height: calc(100svh - var(--home-header-height, 132px));
+  background: radial-gradient(ellipse at 75% 65%, #bd3856, transparent 75%), var(--cherry);
+}
+
+.year-end-snow {
+  background-image:
+    radial-gradient(circle at 14px 18px, #fff9 1px, transparent 2px),
+    radial-gradient(circle at 63px 48px, #fff7 1px, transparent 2px),
+    radial-gradient(circle at 106px 30px, #fffb 1.5px, transparent 2.5px);
+  background-size: 127px 83px, 149px 101px, 173px 113px;
+  animation: year-end-snowfall 4.8s ease-out both;
+}
+
+.year-end-sleigh {
+  animation: year-end-sleigh-glide 4.8s ease-in-out both;
+}
+
+@keyframes year-end-snowfall {
+  from { background-position: 0 -92px, 0 -120px, 0 -151px; }
+  to { background-position: 12px 0, 20px 0, 28px 0; }
+}
+
+@keyframes year-end-sleigh-glide {
+  from { transform: translateX(calc(100% + 2rem)); }
+  to { transform: translateX(0); }
+}
+
+@media (min-width: 48rem) {
+  .year-end-hero {
+    min-height: 29rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .year-end-snow,
+  .year-end-sleigh {
+    animation: none;
+  }
+}

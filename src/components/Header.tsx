@@ -48,12 +48,19 @@ export default function Header() {
   useEffect(() => {
     const header = headerRef.current;
     if (!header) return;
-    const measure = () => setHeaderHeight(header.offsetHeight);
+    const measure = () => {
+      const height = header.offsetHeight;
+      setHeaderHeight(height);
+      if (isHome) document.documentElement.style.setProperty("--home-header-height", `${height}px`);
+    };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(header);
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      observer.disconnect();
+      if (isHome) document.documentElement.style.removeProperty("--home-header-height");
+    };
+  }, [isHome]);
 
   // Prevent the page behind the full-screen mobile menu or search sheet from
   // scrolling underneath them.
