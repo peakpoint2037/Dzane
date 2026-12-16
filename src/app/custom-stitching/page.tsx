@@ -12,7 +12,6 @@ import {
   WhatsAppIcon,
 } from "@/components/icons";
 import { whatsappContacts } from "@/data/contacts";
-import { blouseStitchingPrices } from "@/data/stitching";
 
 export const metadata = {
   title: "Custom Stitching | DZANE",
@@ -39,12 +38,6 @@ const steps = [
     description:
       "Every piece is cut and stitched by hand in our studio — nothing rushed, nothing machine-templated.",
   },
-];
-
-const stitchingPrices = [
-  { item: "Churidar", price: "₹500 onwards" },
-  ...blouseStitchingPrices,
-  { item: "Nighty", price: "₹100 onwards" },
 ];
 
 const stitchedCategories = [
@@ -140,51 +133,6 @@ export default function CustomStitchingPage() {
               </a>
             </div>
           )}
-        </section>
-
-        <section className="border-t border-ink/10 bg-lavender/30 py-14">
-          <div className="mx-auto max-w-5xl px-6">
-            <div className="flex items-center justify-center gap-2">
-              <TagIcon className="h-5 w-5 text-gold" />
-              <h2 className="font-serif text-2xl text-ink">
-                Stitching Charges
-              </h2>
-            </div>
-            <p className="mx-auto mt-2 max-w-md text-center text-sm text-ink/60">
-              Stitching only &mdash; fabric is priced separately. Message us
-              for an exact quote.
-            </p>
-
-            <div className="mx-auto mt-8 grid max-w-2xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {stitchingPrices.map((item) => (
-                <div
-                  key={item.item}
-                  className="rounded-md border border-ink/10 bg-white p-5 text-center"
-                >
-                  <p className="font-serif text-lg text-ink">{item.item}</p>
-                  <p className="mt-1 font-serif text-xl text-gold">
-                    {item.price}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            {stitchingContact && (
-              <div className="mt-6 text-center">
-                <a
-                  href={`https://wa.me/${stitchingContact.phone}?text=${encodeURIComponent(
-                    "Hi DZANE! I'd like more details on stitching charges."
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-sm bg-olive px-8 py-3 text-xs font-semibold uppercase tracking-widest text-cream transition-colors hover:bg-olive-light"
-                >
-                  <WhatsAppIcon className="h-4 w-4" />
-                  Ask Our Stitching &amp; Tailoring Team
-                </a>
-              </div>
-            )}
-          </div>
         </section>
 
         <section className="border-t border-ink/10 bg-cream py-14">
