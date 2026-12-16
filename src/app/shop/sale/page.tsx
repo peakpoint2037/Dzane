@@ -4,7 +4,7 @@ import { whatsappContacts } from "@/data/contacts";
 import Header from "@/components/Header";
 import ComingSoon from "@/components/ComingSoon";
 import ProductBrowser from "@/components/ProductBrowser";
-import { getSalePrice, isChristmasSaleActive, saleFeaturedProductIds, saleName } from "@/data/saleSkus";
+import { getSalePrice, isChristmasSaleActive, saleName } from "@/data/saleSkus";
 import { fetchChristmasEditProducts } from "@/lib/products";
 import sweetDealsPhoto from "../../../../public/images/sweet-deals-christmas-portrait.webp";
 
@@ -13,7 +13,7 @@ export const maxDuration = 30;
 export const metadata = {
   title: isChristmasSaleActive ? `${saleName} | DZANE` : "Offers | DZANE",
   description: isChristmasSaleActive
-    ? "Browse current offers and featured picks on selected DZANE pieces."
+    ? "Browse current offers on selected DZANE pieces."
     : "Check back for future DZANE offers.",
 };
 
@@ -30,7 +30,7 @@ export default async function SalePage() {
   }
 
   const saleItems = (await fetchChristmasEditProducts()).filter(
-    (product) => product.inStock && (getSalePrice(product) !== null || saleFeaturedProductIds.includes(product.id)),
+    (product) => getSalePrice(product) !== null,
   );
 
   return (
@@ -43,7 +43,7 @@ export default async function SalePage() {
           imageAlt="Red floral outfit in a Kerala garden decorated for Christmas"
           imagePosition="object-[center_22%]"
         >
-          Browse current offers and featured picks. Order through WhatsApp.
+          Browse current offers. Order through WhatsApp.
         </CollectionBanner>
         <section aria-label={saleName} className="mx-auto max-w-7xl px-6 py-8">
           {saleItems.some(({ categorySlug }) => categorySlug === "churidar-fabric") && <FabricPhotoNote />}
