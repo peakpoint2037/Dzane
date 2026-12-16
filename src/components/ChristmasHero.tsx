@@ -42,7 +42,7 @@ export default function ChristmasHero() {
           </p>
           <Link
             href="/shop/christmas-edit"
-            className="mt-4 inline-flex min-h-12 w-full max-w-xs items-center justify-center gap-2 md:w-auto rounded-sm bg-[var(--cherry)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.13em] text-white hover:brightness-110"
+            className="mt-4 inline-flex min-h-12 w-full max-w-xs items-center justify-center gap-2 md:w-auto rounded-xl bg-[var(--cherry)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.13em] text-white hover:brightness-110"
           >
             Explore the Collection <span aria-hidden="true">&rarr;</span>
           </Link>

@@ -72,7 +72,7 @@ export default function ProductBrowser({
               <button
                 type="button"
                 onClick={() => setVisibleCount((count) => count + 24)}
-                className="rounded-sm bg-olive px-8 py-3 text-sm text-cream"
+                className="rounded-xl bg-olive px-8 py-3 text-sm text-cream"
               >
                 Show more products ({filtered.length - visibleCount} remaining)
               </button>

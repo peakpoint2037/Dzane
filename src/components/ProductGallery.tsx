@@ -42,7 +42,7 @@ export default function ProductGallery({
               type="button"
               onClick={() => setSelected(i)}
               aria-label={`Show photo ${i + 1} of ${images.length}`}
-              className={`relative aspect-square overflow-hidden rounded-md border transition-colors ${
+              className={`relative aspect-square overflow-hidden rounded-xl border transition-colors ${
                 i === selected
                   ? "border-gold"
                   : "border-ink/10 hover:border-ink/30"

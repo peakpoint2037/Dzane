@@ -453,7 +453,7 @@ export default function Hero() {
           ref={ctaRef}
           href={CTA_HREF}
           onClick={handleCtaClick}
-          className="pointer-events-auto rounded-sm bg-olive px-8 py-3 text-xs font-semibold uppercase tracking-widest text-cream shadow-lg transition-colors hover:bg-olive-light max-md:py-4"
+          className="pointer-events-auto rounded-xl bg-olive px-8 py-3 text-xs font-semibold uppercase tracking-widest text-cream shadow-lg transition-colors hover:bg-olive-light max-md:py-4"
         >
           Explore Collection
         </Link>

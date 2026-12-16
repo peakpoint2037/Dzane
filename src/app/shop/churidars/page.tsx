@@ -108,7 +108,7 @@ export default async function ChuridarsPage() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-sm bg-olive px-8 py-3 text-xs font-semibold uppercase tracking-widest text-cream transition-colors hover:bg-olive-light"
+                className="inline-flex items-center gap-2 rounded-xl bg-olive px-8 py-3 text-xs font-semibold uppercase tracking-widest text-cream transition-colors hover:bg-olive-light"
               >
                 <ScissorsIcon className="h-4 w-4" />
                 Choose Fabric &amp; Get Stitching Quote
@@ -136,7 +136,7 @@ export default async function ChuridarsPage() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2 rounded-sm border border-ink/30 px-8 py-3 text-xs font-semibold uppercase tracking-widest text-ink transition-colors hover:border-ink"
+                className="mt-5 inline-flex items-center gap-2 rounded-xl border border-ink/30 px-8 py-3 text-xs font-semibold uppercase tracking-widest text-ink transition-colors hover:border-ink"
               >
                 <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
                 Chat With Our Tailors

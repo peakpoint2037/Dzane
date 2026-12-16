@@ -104,7 +104,7 @@ export default async function ProductPage({
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-8 inline-flex items-center gap-2 rounded-sm bg-olive px-8 py-3 text-xs font-semibold uppercase tracking-widest text-cream transition-colors hover:bg-olive-light"
+                  className="mt-8 inline-flex items-center gap-2 rounded-xl bg-olive px-8 py-3 text-xs font-semibold uppercase tracking-widest text-cream transition-colors hover:bg-olive-light"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                   Order via WhatsApp

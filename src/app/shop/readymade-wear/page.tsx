@@ -98,7 +98,7 @@ export default async function ReadymadeWearPage() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-sm bg-olive px-8 py-3 text-xs font-semibold uppercase tracking-widest text-cream transition-colors hover:bg-olive-light"
+                className="inline-flex items-center gap-2 rounded-xl bg-olive px-8 py-3 text-xs font-semibold uppercase tracking-widest text-cream transition-colors hover:bg-olive-light"
               >
                 <WhatsAppIcon className="h-4 w-4" />
                 Browse &amp; Order
