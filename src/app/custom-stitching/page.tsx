@@ -88,7 +88,7 @@ export default function CustomStitchingPage() {
         <section aria-labelledby="tailoring-contact-heading" className="mx-auto max-w-5xl px-4 pt-5 sm:px-6 sm:pt-8">
           <div className="flex flex-col gap-4 rounded-xl border border-[#e5ceb5] bg-[#fff8ec] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <div>
-              <h2 id="tailoring-contact-heading" className="font-serif text-xl text-[#521025] sm:text-2xl">Talk to Our Tailors</h2>
+              <h2 id="tailoring-contact-heading" className="font-serif text-xl text-[var(--cherry)] sm:text-2xl">Talk to Our Tailors</h2>
               <p className="mt-1 text-sm text-ink/70">Ask about stitching, measurements, or bringing your own fabric.</p>
             </div>
             <div className="shrink-0">

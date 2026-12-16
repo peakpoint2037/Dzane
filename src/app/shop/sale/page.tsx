@@ -52,7 +52,7 @@ export default async function SalePage() {
           <div className="absolute inset-0 flex items-center bg-linear-to-r from-[#faf7f2]/95 via-[#faf7f2]/60 to-transparent sm:via-[#faf7f2]/35">
             <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
               <div className="max-w-[52%] sm:max-w-sm">
-                <h1 id="sale-heading" className="font-serif text-3xl leading-none text-[#521025] sm:text-5xl">End of Season Sale</h1>
+                <h1 id="sale-heading" className="font-serif text-3xl leading-none text-[var(--cherry)] sm:text-5xl">End of Season Sale</h1>
                 <p className="mt-3 text-sm font-medium text-[#421d28] sm:text-base">
                   {christmasSaleDescription} Order via WhatsApp.
                 </p>
@@ -71,7 +71,7 @@ export default async function SalePage() {
                 href={`https://wa.me/${whatsappContacts[0].phone}?text=${encodeURIComponent("Hi DZANE! Which items are available in the End of Season Sale?")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex rounded-full bg-[#74182d] px-6 py-3 text-sm font-semibold text-white hover:bg-[#9e2945]"
+                className="mt-5 inline-flex rounded-full bg-[var(--cherry)] px-6 py-3 text-sm font-semibold text-white hover:bg-[var(--cherry)]"
               >
                 Ask on WhatsApp
               </a>

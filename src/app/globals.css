@@ -9,13 +9,13 @@
   --color-cream-dark: #F8E7EB;
   --color-lavender: #F8E7EB;
   --color-lavender-dark: #efd7dd;
-  --color-olive: #A6193C;
-  --color-olive-light: #ba2146;
+  --color-olive: var(--cherry);
+  --color-olive-light: var(--cherry);
   --color-ink: #2D2327;
-  --color-gold: #A6193C;
-  --color-gold-light: #c62b4c;
-  --color-gold-dark: #84102f;
-  --color-plum: #A6193C;
+  --color-gold: var(--cherry);
+  --color-gold-light: var(--cherry);
+  --color-gold-dark: var(--cherry);
+  --color-plum: var(--cherry);
 }
 
 @theme inline {
@@ -89,12 +89,12 @@ body {
   --color-lavender: #F8E7EB;
   --color-lavender-dark: #efd7dd;
   --color-ink: #2D2327;
-  --color-gold: #A6193C;
-  --color-gold-light: #c62b4c;
-  --color-gold-dark: #84102f;
-  --color-olive: #A6193C;
-  --color-olive-light: #ba2146;
-  --color-plum: #A6193C;
+  --color-gold: var(--cherry);
+  --color-gold-light: var(--cherry);
+  --color-gold-dark: var(--cherry);
+  --color-olive: var(--cherry);
+  --color-olive-light: var(--cherry);
+  --color-plum: var(--cherry);
   background: var(--color-cream);
 }
 

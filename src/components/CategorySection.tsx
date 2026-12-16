@@ -59,7 +59,7 @@ export default function CategorySection() {
                 <h3 className="font-serif text-[15px] leading-snug text-ink sm:text-base">
                   {category.title}
                 </h3>
-                <span className="inline-flex min-h-9 w-full items-center justify-center rounded-md sm:mt-1 bg-[#711a32] px-2 py-2 text-center text-xs font-medium text-white group-hover:bg-[#8c2440]">
+                <span className="inline-flex min-h-9 w-full items-center justify-center rounded-md sm:mt-1 bg-[var(--cherry)] px-2 py-2 text-center text-xs font-medium text-white transition-shadow group-hover:shadow-md">
                   {category.cta} →
                 </span>
               </div>

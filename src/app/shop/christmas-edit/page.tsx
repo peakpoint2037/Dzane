@@ -38,7 +38,7 @@ export default async function ChristmasEditPage() {
           <div className="relative -mt-10 px-5 pb-8 text-center md:mt-0 md:px-0 md:py-12 md:text-left">
             <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
               <div className="mx-auto max-w-sm md:mx-0 md:max-w-[40%]">
-                <h1 id="christmas-edit-heading" className="font-serif text-3xl leading-none text-[#a61237] sm:text-5xl">
+                <h1 id="christmas-edit-heading" className="font-serif text-3xl leading-none text-[var(--cherry)] sm:text-5xl">
                   {collectionNames.christmas}
                 </h1>
                 {isChristmasSaleActive && (
@@ -52,7 +52,7 @@ export default async function ChristmasEditPage() {
         </section>
 
         <section aria-labelledby="christmas-sarees-heading" className="mx-auto max-w-7xl px-3 py-8 sm:px-8 sm:py-12">
-          <h2 id="christmas-sarees-heading" className="mb-5 text-center font-serif text-2xl text-[#a61237] sm:text-3xl">
+          <h2 id="christmas-sarees-heading" className="mb-5 text-center font-serif text-2xl text-[var(--cherry)] sm:text-3xl">
             Sarees &amp; Churidar Fabrics
           </h2>
           {products.some(({ categorySlug }) => categorySlug === "churidar-fabric") && <FabricPhotoNote />}

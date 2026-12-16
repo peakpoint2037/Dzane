@@ -46,7 +46,7 @@ export function ChristmasSaleBanner() {
       <div className="mx-auto grid max-w-[90rem] md:grid-cols-[1.05fr_0.95fr]">
         <div className="relative aspect-[5/3] md:aspect-auto">
           <Image src={salePhoto} alt="" fill sizes="(min-width: 768px) 53vw, 100vw" className="object-cover object-right" />
-          <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-[#a61237]/40 to-transparent md:bg-linear-to-l" />
+          <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-[var(--cherry)]/40 to-transparent md:bg-linear-to-l" />
         </div>
         <div className="px-5 py-7 text-center sm:px-12 md:py-10 md:text-left lg:px-[12%] lg:py-16">
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold">Sweet Deals</p>
@@ -54,7 +54,7 @@ export function ChristmasSaleBanner() {
             Selected sarees, <em className="block font-normal text-gold">{christmasDiscount}% off.</em>
           </h2>
           <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-ink/80 md:mx-0">Save on selected sarees and order through WhatsApp.</p>
-          <Link href="/shop/sale" className="mt-6 inline-flex items-center gap-3 rounded-full bg-[var(--cherry)] px-5 py-3 text-sm font-semibold text-white hover:bg-[#84102f]">
+          <Link href="/shop/sale" className="mt-6 inline-flex items-center gap-3 rounded-full bg-[var(--cherry)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--cherry)]">
             Shop the sale <span aria-hidden="true">&rarr;</span>
           </Link>
         </div>

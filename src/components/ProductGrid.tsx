@@ -28,7 +28,7 @@ function ProductCard({ product }: { product: PublicProduct }) {
           </span>
         )}
         {salePrice !== null && (
-          <span className="absolute top-2 left-2 rounded-full bg-[#a6193c] px-2.5 py-1 text-xs font-semibold text-white">
+          <span className="absolute top-2 left-2 rounded-full bg-[var(--cherry)] px-2.5 py-1 text-xs font-semibold text-white">
             {getSaleDiscount(product)}% off
           </span>
         )}
@@ -56,7 +56,7 @@ function ProductCard({ product }: { product: PublicProduct }) {
           {salePrice !== null ? (
             <>
               <del className="mr-2 text-sm text-ink/60">&#8377;{product.sellingPrice}</del>
-              <span className="font-semibold text-[#a6193c]">&#8377;{salePrice}</span>
+              <span className="font-semibold text-[var(--cherry)]">&#8377;{salePrice}</span>
             </>
           ) : (
             <>&#8377;{product.sellingPrice}</>

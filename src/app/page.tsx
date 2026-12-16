@@ -18,7 +18,7 @@ export default function Home() {
         <section aria-labelledby="home-tailoring-heading" className="mx-auto max-w-[90rem] px-3 pt-4 sm:px-7 sm:pt-6">
           <div className="flex flex-col gap-4 rounded-2xl border border-[#e5ceb5] bg-[#fff8ec] p-4 sm:p-6 md:flex-row md:items-center md:justify-between md:gap-6">
             <div>
-              <h2 id="home-tailoring-heading" className="font-serif text-2xl text-[#521025] sm:text-3xl">Custom Stitching</h2>
+              <h2 id="home-tailoring-heading" className="font-serif text-2xl text-[var(--cherry)] sm:text-3xl">Custom Stitching</h2>
               <p className="mt-1 text-sm leading-relaxed text-[#574038]">
                 Bring your own fabric or choose ours, and we&apos;ll stitch it to your measurements.
               </p>

@@ -140,7 +140,7 @@ export default function Header() {
                 openMenu(false);
                 openSearch(false);
               }}
-              className={`inline-flex shrink-0 items-center rounded-sm px-1 font-serif text-xl tracking-[0.16em] hover:text-[#a61237] sm:text-2xl ${isHome ? "flex-col gap-0.5 py-1 leading-none" : "gap-2 py-2"}`}
+              className={`inline-flex shrink-0 items-center rounded-sm px-1 font-serif text-xl tracking-[0.16em] hover:text-[var(--cherry)] sm:text-2xl ${isHome ? "flex-col gap-0.5 py-1 leading-none" : "gap-2 py-2"}`}
             >
               <span aria-hidden="true" className="block size-8 overflow-hidden">
                 <Image
@@ -164,7 +164,7 @@ export default function Header() {
                 <Link
                   href={link.href}
                   aria-current={pathname === link.href ? "page" : undefined}
-                  className="uppercase transition-colors hover:text-gold aria-[current=page]:text-[#a61237]"
+                  className="uppercase transition-colors hover:text-gold aria-[current=page]:text-[var(--cherry)]"
                 >
                   {link.label}
                 </Link>
@@ -187,7 +187,7 @@ export default function Header() {
                 openMenu(false);
                 openSearch(false);
               }}
-              className="grid size-11 place-items-center rounded-full hover:bg-ink/5 hover:text-[#a61237]"
+              className="grid size-11 place-items-center rounded-full hover:bg-ink/5 hover:text-[var(--cherry)]"
             >
               <UserIcon className="size-5" />
             </Link>
@@ -198,7 +198,7 @@ export default function Header() {
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               aria-controls={menuOpen ? "header-more-nav" : undefined}
-              className="grid size-11 place-items-center rounded-full hover:bg-ink/5 hover:text-[#a61237]"
+              className="grid size-11 place-items-center rounded-full hover:bg-ink/5 hover:text-[var(--cherry)]"
             >
               {menuOpen ? <CloseIcon className="size-5" /> : <MenuIcon className="size-6" />}
             </button>
@@ -207,7 +207,7 @@ export default function Header() {
       </nav>
 
       {isHome && (
-        <p className="overflow-hidden border-b border-[#f8d4dc] bg-[#fff0f3] px-3 py-1.5 text-center text-[11px] font-semibold tracking-wide text-[#84102f]">
+        <p className="overflow-hidden border-b border-[#f8d4dc] bg-[#fff0f3] px-3 py-1.5 text-center text-[11px] font-semibold tracking-wide text-[var(--cherry)]">
           <span className="dzane-brand-title inline-block whitespace-nowrap">
             Stitching Studio <span aria-hidden="true" className="px-1">&#10022;</span> Premium Ladies Wear
           </span>
@@ -229,7 +229,7 @@ export default function Header() {
                   href={link.href}
                   aria-current={pathname === link.href ? "page" : undefined}
                   onClick={() => openMenu(false)}
-                  className="block py-3 uppercase tracking-wide transition-colors hover:text-gold aria-[current=page]:text-[#a61237]"
+                  className="block py-3 uppercase tracking-wide transition-colors hover:text-gold aria-[current=page]:text-[var(--cherry)]"
                 >
                   {link.label}
                 </Link>
