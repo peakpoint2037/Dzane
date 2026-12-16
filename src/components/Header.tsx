@@ -147,7 +147,7 @@ export default function Header() {
                 openMenu(false);
                 openSearch(false);
               }}
-              className={`inline-flex shrink-0 items-center rounded-sm px-1 font-serif text-xl tracking-[0.16em] hover:text-[var(--cherry)] sm:text-2xl ${isHome ? "flex-col gap-0.5 py-1 leading-none" : "gap-2 py-2"}`}
+              className={`inline-flex shrink-0 items-center rounded-sm px-1 font-serif text-xl tracking-[0.16em] hover:text-[var(--cherry)] sm:text-2xl ${isHome ? "min-h-11 min-w-11 justify-center" : "gap-2 py-2"}`}
             >
               <span aria-hidden="true" className="block size-8 overflow-hidden">
                 <Image
@@ -159,7 +159,7 @@ export default function Header() {
                   className="max-w-none"
                 />
               </span>
-              <span>DZANE</span>
+              {!isHome && <span>DZANE</span>}
             </Link>
           </div>
 
@@ -214,11 +214,16 @@ export default function Header() {
       </nav>
 
       {isHome && (
-        <p className="overflow-hidden border-b border-[#f8d4dc] bg-[#fff0f3] px-3 py-1.5 text-center text-[11px] font-semibold tracking-wide text-[var(--cherry)]">
-          <span className="dzane-brand-title inline-block whitespace-nowrap">
-            Stitching Studio <span aria-hidden="true" className="px-1">&#10022;</span> Premium Ladies Wear
-          </span>
-        </p>
+        <div className="overflow-hidden border-b border-ink/10 bg-cream px-4 pb-3 pt-2 text-center text-[var(--cherry)] sm:pb-4 sm:pt-3">
+          <Link href="/" aria-label="DZANE home" className="inline-block rounded-sm pl-[0.21em] font-serif text-[clamp(2.5rem,10vw,4.25rem)] font-medium leading-none tracking-[0.21em]">
+            DZANE
+          </Link>
+          <p className="mt-1.5 text-[10px] font-semibold tracking-wide sm:mt-2 sm:text-xs">
+            <span className="dzane-brand-title inline-block">
+              Stitching Studio <span aria-hidden="true" className="px-1">&#10022;</span> Premium Ladies Wear
+            </span>
+          </p>
+        </div>
       )}
 
       {/* More navigation */}
