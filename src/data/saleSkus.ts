@@ -41,6 +41,7 @@ const fixedFabricPrices = new Map<string, number>([
   ["5538ab80-35f8-4b90-af2f-c8ac714f1011", 899], // Rose Trellis Semi-Linen Churidar Fabric Set
   ["307d3e46-e84c-4424-83a0-6b888a592764", 1299], // Rosewood Garden Churidar Fabric - Rust and Teal
   ["91983c0b-0b93-4420-8152-b178a7b99273", 1299], // Rosewood Garden Churidar Fabric - Wine Rose
+  ["3075d21d-2196-4e7e-bfcb-7b1002401e4f", 1299], // Rosewood Garden Churidar Fabric - Olive Rose
 ]);
 
 export const christmasEditProductIds = [
