@@ -1,5 +1,5 @@
+import CollectionBanner from "@/components/CollectionBanner";
 import FabricPhotoNote from "@/components/FabricPhotoNote";
-import Image from "next/image";
 import { whatsappContacts } from "@/data/contacts";
 import Header from "@/components/Header";
 import ComingSoon from "@/components/ComingSoon";
@@ -37,29 +37,14 @@ export default async function SalePage() {
     <>
       <Header />
       <main className="flex-1 bg-[#faf7f2]">
-        <section
-          aria-labelledby="sale-heading"
-          className="relative aspect-[4/3] min-h-64 w-full overflow-hidden bg-[#f8e7eb] sm:aspect-[16/7]"
+        <CollectionBanner
+          title={saleName}
+          image={sweetDealsPhoto}
+          imageAlt="Red floral outfit in a Kerala garden decorated for Christmas"
+          imagePosition="object-[center_22%]"
         >
-          <Image
-            src={sweetDealsPhoto}
-            alt="Red floral outfit in a Kerala garden decorated for Christmas"
-            fill
-            preload
-            sizes="100vw"
-            className="object-cover object-[center_22%]"
-          />
-          <div className="absolute inset-0 flex items-center bg-linear-to-r from-[#faf7f2]/95 via-[#faf7f2]/60 to-transparent sm:via-[#faf7f2]/35">
-            <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
-              <div className="max-w-[52%] sm:max-w-sm">
-                <h1 id="sale-heading" className="font-serif text-3xl leading-none text-[var(--cherry)] sm:text-5xl">{saleName}</h1>
-                <p className="mt-3 text-sm font-medium text-[#421d28] sm:text-base">
-                  Browse current offers and order through WhatsApp.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+          Browse current offers and order through WhatsApp.
+        </CollectionBanner>
         <section aria-label={saleName} className="mx-auto max-w-7xl px-6 py-8">
           {saleItems.some(({ categorySlug }) => categorySlug === "churidar-fabric") && <FabricPhotoNote />}
           {saleItems.length > 0 ? (

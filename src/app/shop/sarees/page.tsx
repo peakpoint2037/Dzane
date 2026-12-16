@@ -1,3 +1,4 @@
+import CollectionBanner from "@/components/CollectionBanner";
 import Image from "next/image";
 import Header from "@/components/Header";
 import { collectionNames } from "@/data/categories";
@@ -38,27 +39,14 @@ export default async function SareesPage() {
     <>
       <Header />
       <main className="flex-1 bg-cream">
-        <section className="relative aspect-[4/3] w-full overflow-hidden bg-lavender sm:aspect-[16/7]">
-          <Image
-            src="/images/saree-stories-black-gold.webp"
-            alt="Model wearing a black saree with gold stripes"
-            fill
-            preload
-            quality={90}
-            sizes="100vw"
-            className="object-cover object-[center_17%] sm:object-[center_14%]"
-          />
-          <div className="absolute inset-0 flex items-center bg-gradient-to-r from-cream/90 via-cream/40 to-transparent">
-            <div className="mx-auto w-full max-w-7xl px-6">
-              <h1 className="max-w-md font-serif text-3xl text-ink sm:text-4xl">
-                {collectionNames.sarees}
-              </h1>
-              <p className="mt-2 max-w-sm text-sm text-ink/70 sm:text-base">
-                Ready-made sarees for everyday wear and special occasions.
-              </p>
-            </div>
-          </div>
-        </section>
+        <CollectionBanner
+          title={collectionNames.sarees}
+          image="/images/saree-stories-black-gold.webp"
+          imageAlt="Model wearing a black saree with gold stripes"
+          imagePosition="object-[center_15%]"
+        >
+          Ready-made sarees for everyday wear and special occasions.
+        </CollectionBanner>
 
         <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
           <p className="mx-auto mt-2 max-w-md text-center text-sm text-ink/65">

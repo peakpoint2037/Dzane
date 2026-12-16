@@ -1,3 +1,4 @@
+import CollectionBanner from "@/components/CollectionBanner";
 import FabricPhotoNote from "@/components/FabricPhotoNote";
 import Image from "next/image";
 import Header from "@/components/Header";
@@ -45,28 +46,15 @@ export default async function ChuridarsPage() {
     <>
       <Header />
       <main className="flex-1 bg-cream">
-        <section className="relative aspect-[4/3] w-full overflow-hidden bg-lavender sm:aspect-[16/7]">
-          <Image
-            src="/images/fabric-finds-cranberry-portrait.webp"
-            alt="Model wearing a cranberry outfit with gold floral embroidery"
-            fill
-            preload
-            quality={90}
-            sizes="100vw"
-            className="object-cover object-[center_16%] sm:object-[center_10%]"
-          />
-          <div className="absolute inset-0 flex items-center bg-gradient-to-r from-cream/90 via-cream/40 to-transparent">
-            <div className="mx-auto w-full max-w-7xl px-6">
-              <h1 className="max-w-md font-serif text-3xl text-ink sm:text-4xl">
-                {collectionNames.fabrics}
-              </h1>
-              <p className="mt-2 max-w-sm text-sm text-ink/70 sm:text-base">
-                Pick a fabric and we&apos;ll stitch it to your
+        <CollectionBanner
+          title={collectionNames.fabrics}
+          image="/images/fabric-finds-cranberry-portrait.webp"
+          imageAlt="Model wearing a cranberry outfit with gold floral embroidery"
+          imagePosition="object-[center_12%]"
+        >
+          Pick a fabric and we&apos;ll stitch it to your
                 size, or bring your own fabric to us.
-              </p>
-            </div>
-          </div>
-        </section>
+        </CollectionBanner>
 
         <section id="churidar-fabric-collection" aria-label="Fabric Finds products" className="mx-auto max-w-5xl scroll-mt-28 px-6 py-14">
           <p className="mx-auto mt-2 max-w-md text-center text-sm text-ink/70">
