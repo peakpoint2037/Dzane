@@ -16,6 +16,7 @@ export default function Home() {
       <Header />
       <main className="christmas-home flex-1">
         <ChristmasHero />
+        <CategorySection />
         <section aria-labelledby="home-tailoring-heading" className="mx-auto max-w-[90rem] px-4 pt-2 sm:px-7 sm:pt-6">
           <div className="flex flex-col gap-2.5 rounded-xl sm:gap-4 sm:rounded-2xl border border-[var(--cherry)]/15 bg-[#f8e7eb]/55 p-3 sm:p-6 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
             <div className="flex items-start gap-2.5 sm:items-center sm:gap-4">
@@ -42,7 +43,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <CategorySection />
         <ChristmasSaleBanner />
         <TrustBar />
         <FeaturedVideoSection
