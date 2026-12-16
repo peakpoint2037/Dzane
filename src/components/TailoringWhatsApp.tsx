@@ -12,7 +12,7 @@ export default function TailoringWhatsApp() {
       href={`https://wa.me/${contact.phone}?text=${encodeURIComponent(contact.message)}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-[#174936] px-4 py-2.5 text-left text-white transition-colors hover:bg-[#256249] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174936] sm:w-auto sm:px-6"
+      className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-[#174936] px-4 py-2.5 text-left text-white transition-colors hover:bg-[#256249] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174936] sm:w-auto sm:px-6"
     >
       <span aria-hidden="true"><WhatsAppIcon className="size-5" /></span>
       <span className="flex flex-col">

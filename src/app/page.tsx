@@ -35,7 +35,7 @@ export default function Home() {
             <div className="grid gap-1.5 sm:flex sm:flex-wrap sm:gap-2 lg:shrink-0">
               <Link
                 href="/custom-stitching"
-                className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[var(--cherry)] px-3 py-2 text-center text-xs font-semibold text-white hover:bg-gold-dark sm:min-h-12 sm:w-auto sm:px-4 sm:py-2.5 sm:text-sm"
+                className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[var(--cherry)] px-3 py-2 text-center text-xs font-semibold text-white hover:bg-gold-dark sm:min-h-12 sm:w-auto sm:px-4 sm:py-2.5 sm:text-sm"
               >
                 Explore the Stitching Studio <span aria-hidden="true" className="ml-2">&rarr;</span>
               </Link>

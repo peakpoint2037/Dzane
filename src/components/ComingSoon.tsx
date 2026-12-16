@@ -35,13 +35,13 @@ export default function ComingSoon({
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-xl bg-gold px-6 py-2.5 text-sm font-medium text-cream transition-colors hover:bg-gold-dark"
+              className="rounded-full bg-gold px-6 py-2.5 text-sm font-medium text-cream transition-colors hover:bg-gold-dark"
             >
               {ctaLabel}
             </a>
             <Link
               href="/"
-              className="rounded-xl border border-ink/15 px-6 py-2.5 text-sm font-medium text-ink transition-colors hover:border-gold hover:text-gold"
+              className="rounded-full border border-ink/15 px-6 py-2.5 text-sm font-medium text-ink transition-colors hover:border-gold hover:text-gold"
             >
               Back to Home
             </Link>

@@ -37,7 +37,7 @@ export default function FeaturedVideoSection({
               {children}
             </div>
           )}
-          <Link href={href} className="inline-block rounded-xl bg-olive px-8 py-3 text-xs font-semibold uppercase tracking-widest text-cream transition-colors hover:bg-olive-light">
+          <Link href={href} className="inline-block rounded-full bg-olive px-8 py-3 text-xs font-semibold uppercase tracking-widest text-cream transition-colors hover:bg-olive-light">
             {linkLabel}
           </Link>
         </div>

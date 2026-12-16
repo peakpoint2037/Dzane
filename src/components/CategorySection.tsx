@@ -50,7 +50,7 @@ export default function CategorySection() {
                 <h3 className="font-serif text-base font-medium leading-snug text-white sm:font-normal sm:text-ink">
                   {category.title}
                 </h3>
-                <span aria-hidden="true" className="hidden min-h-9 w-full items-center justify-center rounded-xl sm:mt-1 sm:inline-flex bg-[var(--cherry)] px-2 py-2 text-center text-xs font-medium text-white transition-shadow group-hover:shadow-md">
+                <span aria-hidden="true" className="hidden min-h-9 w-full items-center justify-center rounded-full sm:mt-1 sm:inline-flex bg-[var(--cherry)] px-2 py-2 text-center text-xs font-medium text-white transition-shadow group-hover:shadow-md">
                   {category.cta} →
                 </span>
               </div>
