@@ -23,14 +23,14 @@ export default function ChristmasHero() {
             {isChristmasSaleActive ? "Shop the Sale" : "Explore the Shop"} <span aria-hidden="true">&rarr;</span>
           </Link>
         </div>
-        <div className="relative h-72 overflow-hidden sm:h-96 md:h-auto md:min-h-[29rem]">
+        <div className="relative h-72 overflow-hidden sm:h-96 md:h-auto md:min-h-[29rem] [mask-image:linear-gradient(to_bottom,black_92%,transparent)]">
           <Image
             src={saleModel}
             alt="Ivory outfit with an embroidered dupatta"
             fill
             preload
             sizes="(min-width: 768px) 55vw, 100vw"
-            className="object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_83%,transparent)]"
+            className="h-[185%]! max-w-none object-contain object-top"
           />
         </div>
       </section>
