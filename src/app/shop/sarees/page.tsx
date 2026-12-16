@@ -40,8 +40,8 @@ export default async function SareesPage() {
       <main className="flex-1 bg-cream">
         <section className="relative aspect-[4/3] w-full overflow-hidden bg-lavender sm:aspect-[16/7]">
           <Image
-            src="/images/christmas-edit-sarees.webp"
-            alt="Red saree with a gold border beside a lit Christmas tree in a Kerala courtyard"
+            src="/images/saree-stories-emerald.webp"
+            alt="Emerald saree with a gold border beside a lit Christmas tree in a Kerala courtyard"
             fill
             preload
             quality={90}

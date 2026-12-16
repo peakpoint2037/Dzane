@@ -56,7 +56,7 @@ export const categories: Category[] = [
     href: "/shop/sarees",
     cta: "Shop Now",
     gradient: "from-amber-200/70 via-cream-dark to-cream",
-    image: "/images/christmas-edit-sarees.webp",
+    image: "/images/saree-stories-emerald.webp",
     imageFocus: "object-[center_25%]",
   },
 ];
