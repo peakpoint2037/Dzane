@@ -16,24 +16,25 @@ export default function Home() {
       <Header />
       <main className="christmas-home flex-1">
         <ChristmasHero />
-        <section aria-labelledby="home-tailoring-heading" className="mx-auto max-w-[90rem] px-4 pt-3 sm:px-7 sm:pt-6">
-          <div className="flex flex-col gap-4 rounded-2xl border border-[var(--cherry)]/15 bg-[#f8e7eb]/55 p-4 sm:p-6 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
-            <div className="flex items-start gap-3 sm:items-center sm:gap-4">
-              <span aria-hidden="true" className="relative grid size-12 shrink-0 place-items-center rounded-full bg-white text-[var(--cherry)] sm:size-14">
-                <HeartIcon className="size-6" />
-                <NeedleIcon className="absolute -bottom-0.5 -right-0.5 size-5 rounded-full bg-[#f8e7eb] p-0.5" />
+        <section aria-labelledby="home-tailoring-heading" className="mx-auto max-w-[90rem] px-4 pt-2 sm:px-7 sm:pt-6">
+          <div className="flex flex-col gap-2.5 rounded-xl sm:gap-4 sm:rounded-2xl border border-[var(--cherry)]/15 bg-[#f8e7eb]/55 p-3 sm:p-6 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+            <div className="flex items-start gap-2.5 sm:items-center sm:gap-4">
+              <span aria-hidden="true" className="relative grid size-9 shrink-0 place-items-center rounded-full bg-white text-[var(--cherry)] sm:size-14">
+                <HeartIcon className="size-4 sm:size-6" />
+                <NeedleIcon className="absolute -bottom-0.5 -right-0.5 size-4 rounded-full bg-[#f8e7eb] p-0.5 sm:size-5" />
               </span>
               <div>
-                <h2 id="home-tailoring-heading" className="font-serif text-2xl text-[var(--cherry)] sm:text-3xl">Custom Stitching, Made with Love</h2>
-                <p className="mt-1 text-sm leading-relaxed text-ink/80">
-                  Bring your own fabric or choose ours. We&apos;ll stitch it to your measurements.
+                <h2 id="home-tailoring-heading" className="font-serif text-lg leading-tight text-[var(--cherry)] sm:text-3xl">Custom Stitching, Made with Love</h2>
+                <p className="mt-0.5 text-xs leading-snug text-ink/80 sm:mt-1 sm:text-sm sm:leading-relaxed">
+                  <span className="sm:hidden">Your fabric or ours, stitched to fit.</span>
+                  <span className="hidden sm:inline">Bring your own fabric or choose ours. We&apos;ll stitch it to your measurements.</span>
                 </p>
               </div>
             </div>
-            <div className="grid gap-2 sm:flex sm:flex-wrap lg:shrink-0">
+            <div className="grid gap-1.5 sm:flex sm:flex-wrap sm:gap-2 lg:shrink-0">
               <Link
                 href="/custom-stitching"
-                className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--cherry)] px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-gold-dark sm:w-auto"
+                className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[var(--cherry)] px-3 py-2 text-center text-xs font-semibold text-white hover:bg-gold-dark sm:min-h-12 sm:w-auto sm:px-4 sm:py-2.5 sm:text-sm"
               >
                 Explore the Stitching Studio <span aria-hidden="true" className="ml-2">&rarr;</span>
               </Link>
