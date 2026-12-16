@@ -11,7 +11,7 @@ const snowflakes = [[4,15,14], [11,62,10], [17,36,19], [26,74,13], [34,19,9], [4
 export default function ChristmasHero() {
   return (
     <div className="mx-auto max-w-[100rem]">
-      <section aria-labelledby="season-heading" className="year-end-hero relative isolate flex flex-col overflow-hidden bg-linear-to-br from-[#fff8ec] to-[#f8ebd7] text-ink md:grid md:grid-cols-[0.8fr_1.2fr] md:grid-rows-[1fr_auto_auto_1fr]">
+      <section aria-labelledby="season-heading" className="year-end-hero relative isolate flex flex-col overflow-hidden bg-linear-to-br from-[#fff8ec] to-[#f8ebd7] text-ink md:grid md:grid-cols-[0.8fr_1.2fr]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10">
           {snowflakes.map(([left, top, size], index) => (
             <span
@@ -23,17 +23,7 @@ export default function ChristmasHero() {
             </span>
           ))}
         </div>
-        <div className="year-end-copy relative z-20 px-6 pb-2 pt-5 text-center sm:px-10 md:col-start-1 md:row-start-2 md:pb-5 md:pt-0 md:text-left lg:pl-[12%]">
-          <Link href="/" aria-label="DZANE home" className="inline-block rounded-sm pl-[0.21em] font-serif text-[clamp(1.25rem,5vw,2.125rem)] text-black font-medium leading-none tracking-[0.21em] md:pl-0">
-            DZANE
-          </Link>
-          <p className="mt-1.5 text-[10px] font-semibold tracking-wide sm:mt-2 sm:text-xs">
-            <span className="inline-block">
-              Stitching Studio <span aria-hidden="true" className="px-1">&#10022;</span> Premium Ladies Wear
-            </span>
-          </p>
-        </div>
-        <div className="relative min-h-[19rem] flex-1 overflow-hidden md:col-start-2 md:row-start-1 md:row-span-4 md:min-h-[34rem]">
+        <div className="relative min-h-[19rem] flex-1 overflow-hidden md:col-start-2 md:row-start-1 md:min-h-[34rem]">
           <Image
             src={verandaPortrait}
             alt="Model in a red kurta and green dupatta beside a lit Christmas tree on a Kerala veranda"
@@ -43,7 +33,7 @@ export default function ChristmasHero() {
             className="year-end-photo object-cover object-[center_48%] md:object-[center_46%]"
           />
         </div>
-        <div className="year-end-copy relative z-20 px-6 pb-6 pt-3 text-center sm:px-10 md:col-start-1 md:row-start-3 md:py-0 md:text-left lg:pl-[12%]">
+        <div className="year-end-copy relative z-20 px-6 pb-6 pt-3 text-center sm:px-10 md:col-start-1 md:row-start-1 md:self-center md:py-12 md:text-left lg:pl-[12%]">
           <h1 id="season-heading" className="font-serif text-balance text-[clamp(2.4rem,10vw,3.2rem)] font-medium leading-[0.96] tracking-tight text-[#6f1428] md:text-[clamp(3.3rem,6.1vw,6.25rem)]">
             {collectionNames.christmas}
           </h1>
