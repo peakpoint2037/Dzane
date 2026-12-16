@@ -49,5 +49,10 @@ export function getSalePrice(product: PublicProduct): number | null {
   if (discount <= 0) return null;
 
   const regularPriceInPaise = Math.round(product.sellingPrice * 100);
-  return Math.ceil((regularPriceInPaise * (100 - discount)) / 10_000);
+  const discountedPrice = Math.ceil((regularPriceInPaise * (100 - discount)) / 10_000);
+  const nearestPriceEndingIn99 = Math.round((discountedPrice + 1) / 100) * 100 - 1;
+  const highestSalePrice = Math.ceil((regularPriceInPaise + 100) / 10_000) * 100 - 101;
+  const salePrice = Math.min(nearestPriceEndingIn99, highestSalePrice);
+
+  return salePrice > 0 ? salePrice : null;
 }
