@@ -27,7 +27,7 @@ export default function Home() {
               <TailoringWhatsApp />
               <Link
                 href="/custom-stitching"
-                className="inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-[#a9747d] px-4 py-2.5 text-center text-sm font-semibold text-[#62172d] hover:bg-[#f5dfd7] sm:w-auto"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--cherry)] px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-gold-dark sm:w-auto"
               >
                 Explore the Stitching Studio
               </Link>
@@ -60,7 +60,7 @@ export default function Home() {
         <HowWeWorkSection />
         <OffersSection />
         <section id="customer-reviews" className="mx-auto max-w-6xl px-4 py-6 text-center">
-          <Link href="/reviews" className="inline-flex min-h-11 items-center rounded-full border border-[#a9747d] bg-[#fff8ec] px-5 text-sm font-semibold text-[#62172d] hover:bg-[#f5dfd7]">
+          <Link href="/reviews" className="inline-flex min-h-11 items-center rounded-full bg-[var(--cherry)] px-5 text-sm font-semibold text-white hover:bg-gold-dark">
             Explore Styled in DZANE <span aria-hidden="true" className="ml-2">→</span>
           </Link>
         </section>

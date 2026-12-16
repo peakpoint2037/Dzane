@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import servicePortrait from "../../public/images/christmas-service-portrait.webp";
+import saleModel from "../../public/images/season-sale-model-cutout.webp";
 import salePhoto from "../../public/images/christmas-gift-editorial.webp";
 import { christmasDiscount, christmasSaleDescription, isChristmasSaleActive } from "@/data/saleSkus";
 import { whatsappContacts } from "@/data/contacts";
@@ -18,21 +18,20 @@ export default function ChristmasHero() {
           </p>
           <Link
             href={isChristmasSaleActive ? "/shop/sale" : "/shop"}
-            className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-olive px-6 py-3 text-sm font-semibold text-white hover:bg-gold-dark"
+            className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--cherry)] px-6 py-3 text-sm font-semibold text-white hover:bg-gold-dark"
           >
             {isChristmasSaleActive ? "Shop the Sale" : "Explore the Shop"} <span aria-hidden="true">&rarr;</span>
           </Link>
         </div>
-        <div className="relative aspect-[5/4] overflow-hidden bg-lavender md:aspect-auto md:min-h-[29rem]">
+        <div className="relative h-72 overflow-hidden sm:h-96 md:h-auto md:min-h-[29rem]">
           <Image
-            src={servicePortrait}
+            src={saleModel}
             alt="Ivory outfit with an embroidered dupatta"
             fill
             preload
             sizes="(min-width: 768px) 55vw, 100vw"
-            className="object-cover object-[center_63%]"
+            className="object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_83%,transparent)]"
           />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-b from-[#f8e7eb]/45 to-transparent md:bg-linear-to-r md:from-[#f8e7eb]/65" />
         </div>
       </section>
     </div>
@@ -55,7 +54,7 @@ export function ChristmasSaleBanner() {
             Selected sarees, <em className="block font-normal text-gold">{christmasDiscount}% off.</em>
           </h2>
           <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-ink/80 md:mx-0">Save on selected sarees and order through WhatsApp.</p>
-          <Link href="/shop/sale" className="mt-6 inline-flex items-center gap-3 rounded-full bg-[#a61237] px-5 py-3 text-sm font-semibold text-white hover:bg-[#84102f]">
+          <Link href="/shop/sale" className="mt-6 inline-flex items-center gap-3 rounded-full bg-[var(--cherry)] px-5 py-3 text-sm font-semibold text-white hover:bg-[#84102f]">
             Shop the sale <span aria-hidden="true">&rarr;</span>
           </Link>
         </div>
@@ -74,7 +73,7 @@ export function ChristmasGiftHelp() {
         href={`https://wa.me/${whatsappContacts[0].phone}?text=${message}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-6 inline-block rounded-full bg-[#ffffff] px-6 py-3 text-sm font-semibold text-[#84102f] hover:bg-[#fff0f3]"
+        className="mt-6 inline-block rounded-full bg-[var(--cherry)] px-6 py-3 text-sm font-semibold text-white hover:bg-gold-dark"
       >
         Ask DZANE on WhatsApp
       </a>
