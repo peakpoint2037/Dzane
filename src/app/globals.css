@@ -137,11 +137,12 @@ body {
   }
 }
 .year-end-hero {
-  min-height: calc(100svh - var(--home-header-height, 132px));
+  min-height: calc(100svh - var(--home-header-height, 132px) + 1px);
+  min-height: calc(100dvh - var(--home-header-height, 132px) + 1px);
   background:
-    radial-gradient(ellipse at 70% 100%, #edb8af 0%, #ba5f70 28%, transparent 68%),
-    radial-gradient(ellipse at 14% 0%, #a03252, transparent 57%),
-    linear-gradient(155deg, #481326, #7b243e 72%, #a34b5b);
+    radial-gradient(ellipse at 72% 76%, #c74345 0%, #962132 32%, transparent 68%),
+    radial-gradient(ellipse at 8% 0%, #9e2038, transparent 58%),
+    linear-gradient(155deg, #540915, #781320 72%, #4e0a16);
 }
 
 .year-end-flake {
@@ -149,24 +150,33 @@ body {
   color: #fff8ef;
   opacity: 0.48;
   line-height: 1;
-  animation: year-end-snowfall 4.25s ease-out both;
+  animation: year-end-snowfall linear infinite;
+}
+
+.year-end-portrait {
+  container-type: inline-size;
 }
 
 .year-end-sleigh {
   filter: drop-shadow(0 3px 9px #47132345);
-  animation: year-end-sleigh-glide 4.7s ease-out both;
+  animation: year-end-sleigh-glide 12s linear infinite;
+}
+
+#pause-holiday-motion:checked ~ * :is(.year-end-flake, .year-end-sleigh) {
+  animation-play-state: paused;
 }
 
 @keyframes year-end-snowfall {
-  from { transform: translate(8px, -3rem) rotate(-28deg); opacity: 0; }
-  30% { opacity: 0.65; }
-  to { transform: translate(0, 0) rotate(14deg); opacity: 0.48; }
+  0% { transform: translate(12px, -18vh) rotate(-22deg); opacity: 0; }
+  20%, 70% { opacity: 0.58; }
+  100% { transform: translate(-22px, 27vh) rotate(36deg); opacity: 0; }
 }
 
 @keyframes year-end-sleigh-glide {
-  from { transform: translate(80%, 1.1rem) rotate(-5deg); opacity: 0; }
-  45% { transform: translate(32%, -0.4rem) rotate(2deg); opacity: 1; }
-  to { transform: translate(0, 0) rotate(-2deg); opacity: 1; }
+  0% { transform: translate(0, 0) rotate(-3deg); }
+  28% { transform: translate(calc(-28cqw - 28%), -0.5rem) rotate(2deg); }
+  65% { transform: translate(calc(-65cqw - 65%), 0.35rem) rotate(-2deg); }
+  100% { transform: translate(calc(-100cqw - 100%), -0.4rem) rotate(1deg); }
 }
 
 @media (min-width: 48rem) {
@@ -179,5 +189,10 @@ body {
   .year-end-flake,
   .year-end-sleigh {
     animation: none;
+  }
+
+  .year-end-sleigh {
+    right: 1rem;
+    left: auto;
   }
 }

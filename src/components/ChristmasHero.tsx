@@ -13,12 +13,18 @@ export default function ChristmasHero() {
   return (
     <div className="mx-auto max-w-[90rem] md:px-7 md:pt-7">
       <section aria-labelledby="season-heading" className="year-end-hero relative isolate flex flex-col overflow-hidden text-white md:grid md:grid-cols-[0.9fr_1.1fr] md:rounded-xl">
+        <input id="pause-holiday-motion" type="checkbox" className="peer sr-only" />
+        <label htmlFor="pause-holiday-motion" className="absolute bottom-2 left-2 z-20 grid size-11 cursor-pointer place-items-center rounded-full border border-white/30 bg-black/15 text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-checked:[&>span:first-child]:hidden peer-checked:[&>span:nth-child(2)]:block motion-reduce:hidden">
+          <span aria-hidden="true">&#x2161;</span>
+          <span aria-hidden="true" className="hidden">&#x25B8;</span>
+          <span className="sr-only">Pause holiday animations</span>
+        </label>
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           {snowflakes.map(([left, top, size], index) => (
             <span
               key={left}
               className="year-end-flake"
-              style={{ left: `${left}%`, top: `${top}%`, fontSize: size, animationDelay: `${(index % 4) * 150}ms` }}
+              style={{ left: `${left}%`, top: `${top}%`, fontSize: size, animationDelay: `-${index * 0.79}s`, animationDuration: `${8 + (index % 5)}s` }}
             >
               {index % 2 === 0 ? "\u2744\uFE0E" : "\u2745\uFE0E"}
             </span>
@@ -38,7 +44,7 @@ export default function ChristmasHero() {
             Explore the Collection <span aria-hidden="true">&rarr;</span>
           </Link>
         </div>
-        <div className="relative min-h-52 flex-1 overflow-hidden md:min-h-[29rem]">
+        <div className="year-end-portrait relative min-h-52 flex-1 overflow-hidden md:min-h-[29rem]">
           <Image
             src={saleModel}
             alt="Ivory outfit with an embroidered dupatta"
@@ -51,9 +57,15 @@ export default function ChristmasHero() {
             src={sleighIllustration}
             alt=""
             sizes="(min-width: 768px) 185px, 115px"
-            className="year-end-sleigh pointer-events-none absolute left-3 top-[12%] w-[7.2rem] sm:left-8 md:top-[20%] md:w-[11.5rem]"
+            className="year-end-sleigh pointer-events-none absolute left-full top-[12%] w-[7.2rem] md:top-[20%] md:w-[11.5rem]"
           />
         </div>
+        <a
+          href="#collection"
+          className="relative z-10 mx-auto inline-flex min-h-14 items-center gap-2 px-3 pb-1 text-center text-sm font-medium text-white underline-offset-4 hover:underline focus-visible:outline-2 md:hidden"
+        >
+          Scroll for regular collections <span aria-hidden="true">&darr;</span>
+        </a>
       </section>
     </div>
   );
