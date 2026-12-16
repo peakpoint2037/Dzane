@@ -43,13 +43,13 @@ export default async function ReadymadeWearPage() {
       <main className="flex-1 bg-cream">
         <section className="relative aspect-[4/3] w-full overflow-hidden bg-lavender sm:aspect-[16/7]">
           <Image
-            src="/images/ready-to-wear-christmas-portrait.webp"
-            alt="Red festive outfit on a Kerala veranda decorated for Christmas"
+            src="/images/fabric-finds-ivory.webp"
+            alt="Seated model in ivory festive attire beside a lit Christmas tree"
             fill
             preload
             quality={90}
             sizes="100vw"
-            className="object-cover object-[center_14%]"
+            className="object-cover object-[center_26%] sm:object-[center_19%]"
           />
           <div className="absolute inset-0 flex items-center bg-gradient-to-r from-cream/90 via-cream/40 to-transparent">
             <div className="mx-auto w-full max-w-7xl px-6">

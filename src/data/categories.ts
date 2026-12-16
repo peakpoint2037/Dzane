@@ -40,8 +40,8 @@ export const categories: Category[] = [
     href: "/shop/readymade-wear",
     cta: "Shop Now",
     gradient: "from-fuchsia-200/60 via-cream-dark to-cream",
-    image: "/images/ready-to-wear-christmas-portrait.webp",
-    imageFocus: "object-[center_28%]",
+    image: "/images/fabric-finds-ivory.webp",
+    imageFocus: "object-[center_30%]",
   },
   {
     title: collectionNames.fabrics,
