@@ -25,16 +25,22 @@ const discountedReadyToWearIds: readonly string[] = [
   "05aa0c43-3b75-45a9-8fbc-e8399d0d2982",
 ];
 
+export const saleFeaturedProductIds: readonly string[] = [
+  "326425da-7ef6-4c81-b412-698b98813bfc", // Berry Floral Straight Top
+];
+
 export const christmasEditProductIds = [
   ...discountedSareeIds,
   "5823852a-f540-4c95-b341-99d4258533c1",
   ...discountedChuridarIds,
   ...discountedReadyToWearIds,
+  ...saleFeaturedProductIds,
 ];
 export const isChristmasSaleActive =
   (christmasDiscount > 0 && discountedSareeIds.length > 0) ||
   (churidarDiscount > 0 && discountedChuridarIds.length > 0) ||
-  (readyToWearDiscount > 0 && discountedReadyToWearIds.length > 0);
+  (readyToWearDiscount > 0 && discountedReadyToWearIds.length > 0) ||
+  saleFeaturedProductIds.length > 0;
 
 function getSaleDiscount(product: PublicProduct): number {
   if (!product.inStock || product.sellingPrice <= 0) return 0;
