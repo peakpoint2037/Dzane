@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import SiteSearch from "./SiteSearch";
-import { christmasDiscount, isChristmasSaleActive, seasonSaleName } from "@/data/saleSkus";
+import { isChristmasSaleActive, saleName } from "@/data/saleSkus";
 import { navLinks } from "@/data/nav";
 import {
   LeafIcon,
@@ -102,7 +102,7 @@ export default function Header() {
       {/* Announcement bar */}
       {isHome && isChristmasSaleActive ? (
         <Link href="/shop/sale" className="storefront-red-band block px-4 py-2 text-center text-xs font-medium tracking-wide text-white hover:underline">
-          <span aria-hidden="true">&#10022; </span> {seasonSaleName} &middot; {christmasDiscount}% off selected sarees <span aria-hidden="true">&rarr;</span>
+          <span aria-hidden="true">&#10022; </span> Shop the {saleName} <span aria-hidden="true">&rarr;</span>
         </Link>
       ) : (
         <div className="storefront-red-band hidden text-white md:block">

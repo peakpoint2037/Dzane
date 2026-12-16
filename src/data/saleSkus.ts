@@ -2,8 +2,7 @@ import type { PublicProduct } from "@/lib/products";
 
 export const christmasDiscount = 20;
 export const churidarDiscount = 10;
-export const seasonSaleName = "Season’s Sweet Deals";
-export const christmasSaleDescription = `${christmasDiscount}% off selected sarees and ${churidarDiscount}% off the Noelle Floral Embroidered Churidar Fabric Set.`;
+export const saleName = "Sale";
 
 const discountedSareeIds: readonly string[] = [
   "37609d6e-7828-45f3-a1a3-028af0740fbd",
@@ -26,7 +25,7 @@ export const christmasEditProductIds = [
 ];
 export const isChristmasSaleActive = (christmasDiscount > 0 && discountedSareeIds.length > 0) || (churidarDiscount > 0 && discountedChuridarIds.length > 0);
 
-export function getSaleDiscount(product: PublicProduct): number {
+function getSaleDiscount(product: PublicProduct): number {
   if (!product.inStock || product.sellingPrice <= 0) return 0;
   if (discountedSareeIds.includes(product.id)) return christmasDiscount;
   if (discountedChuridarIds.includes(product.id)) return churidarDiscount;

@@ -1,6 +1,6 @@
 export const collectionNames = {
   readyToWear: "Ready to Charm",
-  christmas: "Christmas Treats",
+  christmas: "Christmas & New Year Edit",
   fabrics: "Fabric Finds",
   lounge: "Cozy Lounge",
   nightyFabrics: "Dreamy Nighty Fabrics",

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { PublicProduct } from "@/lib/products";
 
-import { getSaleDiscount, getSalePrice } from "@/data/saleSkus";
+import { getSalePrice, saleName } from "@/data/saleSkus";
 
 function ProductCard({ product }: { product: PublicProduct }) {
   const salePrice = getSalePrice(product);
@@ -29,7 +29,7 @@ function ProductCard({ product }: { product: PublicProduct }) {
         )}
         {salePrice !== null && (
           <span className="absolute top-2 left-2 rounded-full bg-[var(--cherry)] px-2.5 py-1 text-xs font-semibold text-white">
-            {getSaleDiscount(product)}% off
+            {saleName}
           </span>
         )}
         {!product.inStock && (
