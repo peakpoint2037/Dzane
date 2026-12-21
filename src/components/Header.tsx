@@ -25,6 +25,7 @@ export default function Header() {
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [headerHeight, setHeaderHeight] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
 
   // The menu and the search sheet both fill the screen below the header, so
   // only one may be open at a time — otherwise you get two panels stacked
@@ -60,6 +61,16 @@ export default function Header() {
       if (isHome) document.documentElement.style.removeProperty("--home-header-height");
     };
   }, [isHome]);
+
+  useEffect(() => {
+    if (!isHome) return;
+    const updateBackground = () => setScrolled(window.scrollY > 24);
+    updateBackground();
+    window.addEventListener("scroll", updateBackground, { passive: true });
+    return () => window.removeEventListener("scroll", updateBackground);
+  }, [isHome]);
+
+  const overWallpaper = isHome && !scrolled && !menuOpen && !searchOpen;
 
   // Prevent the page behind the full-screen mobile menu or search sheet from
   // scrolling underneath them.
@@ -102,7 +113,7 @@ export default function Header() {
     <header
       ref={headerRef}
       className={`${isHome ? "fixed" : "sticky"} inset-x-0 top-0 z-50 text-ink transition-colors ${
-        menuOpen ? "bg-white" : searchOpen ? "bg-lavender sm:bg-cream" : "bg-[#fff8ec]"
+        menuOpen ? "bg-white" : searchOpen ? "bg-lavender sm:bg-cream" : isHome ? (scrolled ? "bg-white" : "bg-transparent") : "bg-[#fff8ec]"
       }`}
     >
       {/* Announcement bar */}
@@ -140,7 +151,7 @@ export default function Header() {
       )}
 
       {/* Primary navigation and storefront controls */}
-      <nav className="border-b border-ink/10">
+      <nav className={`border-b ${overWallpaper ? "border-transparent" : "border-ink/10"}`}>
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 sm:px-6 sm:py-3">
           <div className="-ml-2 flex items-center gap-2">
             <Link

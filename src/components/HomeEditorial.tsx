@@ -16,10 +16,9 @@ const photos = [
 
 export function HomeEditorialHero() {
   const [current, setCurrent] = useState(0);
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
 
@@ -27,12 +26,12 @@ export function HomeEditorialHero() {
       setCurrent((index) => (index + 1) % photos.length);
     }, 5500);
     return () => window.clearTimeout(timer);
-  }, [current, paused]);
+  }, [current]);
 
   return (
     <section aria-labelledby="home-editorial-heading" className="year-end-hero flex flex-col bg-[#f6e7d5]" style={{ minHeight: "100svh" }}>
       <div className="relative flex flex-1 flex-col md:justify-center">
-        <div className="relative min-h-64 flex-1 overflow-hidden md:absolute md:inset-0">
+        <div className="relative -mt-[var(--home-header-height,89px)] min-h-[calc(16rem+var(--home-header-height,89px))] flex-1 overflow-hidden md:absolute md:inset-x-0 md:bottom-0 md:top-[calc(-1*var(--home-header-height,101px))] md:mt-0">
           {photos.map(({ name, position }, index) => (
             <Image
               key={name}
@@ -58,21 +57,6 @@ export function HomeEditorialHero() {
           <Link href="/shop/christmas-edit" className="mt-4 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--cherry)] px-6 text-sm font-semibold text-white hover:brightness-110 focus-visible:ring-2 focus-visible:ring-[var(--cherry)] focus-visible:ring-offset-2 md:mt-6">
             Shop Year-End Favourites <span aria-hidden="true">&rarr;</span>
           </Link>
-        </div>
-
-        <div role="group" aria-label="Hero slideshow" className="relative mx-auto mb-3 flex h-10 items-center rounded-full bg-[#fff8ef]/95 px-2 text-[#6f1428] md:absolute md:bottom-5 md:left-[8vw] md:mb-0">
-          {photos.map(({ name }, index) => (
-            <button
-              key={name}
-              type="button"
-              aria-label={`Show photo ${index + 1} and pause rotation`}
-              aria-current={index === current ? "true" : undefined}
-              onClick={() => { setCurrent(index); setPaused(true); }}
-              className="grid h-full w-7 place-items-center rounded-full focus-visible:ring-2 focus-visible:ring-inset"
-            >
-              <span aria-hidden="true" className={`size-2 rounded-full border border-current ${index === current ? "bg-current" : ""}`} />
-            </button>
-          ))}
         </div>
       </div>
     </section>
