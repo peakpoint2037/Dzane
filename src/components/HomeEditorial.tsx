@@ -15,6 +15,21 @@ const photos = [
   { name: "lemon-yellow", position: "80%" },
 ];
 
+const snowflakes = [
+  { left: 5, top: 18, size: 14, duration: 12, delay: -7 },
+  { left: 12, top: 58, size: 21, duration: 16, delay: -10 },
+  { left: 20, top: 33, size: 10, duration: 10, delay: -4 },
+  { left: 29, top: 21, size: 17, duration: 14, delay: -8 },
+  { left: 36, top: 66, size: 11, duration: 12, delay: -3 },
+  { left: 43, top: 44, size: 16, duration: 13, delay: -11 },
+  { left: 50, top: 24, size: 12, duration: 11, delay: -5 },
+  { left: 58, top: 60, size: 20, duration: 16, delay: -8 },
+  { left: 68, top: 76, size: 12, duration: 13, delay: -9 },
+  { left: 86, top: 65, size: 17, duration: 15, delay: -6 },
+  { left: 92, top: 22, size: 12, duration: 11, delay: -4 },
+  { left: 97, top: 46, size: 16, duration: 14, delay: -12 },
+];
+
 export function HomeEditorialHero() {
   const [current, setCurrent] = useState(0);
 
@@ -44,6 +59,24 @@ export function HomeEditorialHero() {
           />
         ))}
         <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-[#281713]/95 via-[#281713]/5 via-49% to-transparent md:bg-linear-to-r md:from-[#f6e7d5]/85 md:via-[#f6e7d5]/35 md:via-45% md:to-transparent" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_12%_12%,#ffd48c45,transparent_45%),radial-gradient(ellipse_at_90%_92%,#9e24432e,transparent_42%)]" />
+        <div aria-hidden="true" className="absolute inset-0">
+          {snowflakes.map(({ left, top, size, duration, delay }) => (
+            <span
+              key={left}
+              className="year-end-flake drop-shadow-[0_1px_2px_#45291c]"
+              style={{
+                left: `${left}%`,
+                top: `${top}%`,
+                fontSize: size,
+                animationDuration: `${duration}s`,
+                animationDelay: `${delay}s`,
+              }}
+            >
+              &#10052;
+            </span>
+          ))}
+        </div>
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[var(--home-header-height,89px)] bg-linear-to-b from-[#f6e7d5] via-[#f6e7d5]/70 to-transparent md:hidden" />
       </div>
 
