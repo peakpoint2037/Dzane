@@ -10,7 +10,6 @@ const photos = [
   { name: "seated-red", position: "83%" },
   { name: "black-saree", position: "84%" },
   { name: "blush-dress", position: "79%" },
-  { name: "crimson-churidar", position: "71%" },
 ];
 
 export function HomeEditorialHero() {
