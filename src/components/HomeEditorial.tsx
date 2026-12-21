@@ -49,7 +49,7 @@ export function HomeEditorialHero() {
 
       <div className="relative mt-auto px-5 pb-20 pt-24 text-left text-white md:px-[7vw] md:pb-[clamp(4rem,12vh,8rem)] md:pt-14 md:text-[#382724]">
         <h1 id="home-editorial-heading" className="max-w-[13ch] font-serif text-[clamp(2.5rem,10vw,3.75rem)] leading-[0.98] tracking-tight text-[#fff8ef] md:max-w-[12ch] md:text-[clamp(3.75rem,6.2vw,7rem)] md:text-[#6f1428]">
-          Dress for the occasion
+          A Season to Savour
         </h1>
         <p className="mt-3 max-w-[32ch] text-sm leading-relaxed md:mt-5 md:text-[clamp(1rem,1.3vw,1.25rem)]">
           Festive sarees, ready-to-wear favourites and fabrics to make your own.
