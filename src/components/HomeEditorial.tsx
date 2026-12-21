@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const photos = [
-  { name: "red-floral", position: "86%" },
   { name: "ivory-dupatta", position: "79%" },
   { name: "seated-red", position: "83%" },
   { name: "rust-kurta", position: "81%" },
@@ -38,7 +37,8 @@ export function HomeEditorialHero() {
             alt=""
             fill
             preload={index === 0}
-            sizes="100vw"
+            quality={90}
+            sizes="(width < 48rem) min(1672px, max(100vw, 177.7svh)), 100vw"
             style={{ objectPosition: `${position} 20%` }}
             className={`object-cover transition-opacity duration-700 motion-reduce:transition-none ${index === current ? "opacity-100" : "opacity-0"}`}
           />
