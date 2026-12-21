@@ -3,16 +3,6 @@ import Link from "next/link";
 import blackSaree from "../../public/images/saree-stories-black-gold.webp";
 import verandaPortrait from "../../public/images/year-end-veranda.webp";
 import blushDress from "../../public/images/ready-to-charm-blush.webp";
-import { fetchProduct } from "@/lib/products";
-import ProductGrid from "./ProductGrid";
-
-const featuredIds = [
-  "7a58902a-7a33-4e28-b8cb-06bc74dc76c4", // Ruby Reverie
-  "885d9ab4-0b3d-41ec-b607-40c9af0e78f1", // Ivory Holly
-  "1417bd3e-b346-4d2e-88a3-203799391adb", // Emerald Madhavi
-  "504cadb0-8379-4b36-a79a-45c52b303feb", // Rust Grid
-  "2941b855-46be-4a40-9449-a72ecea7906d", // Garden Whisper
-];
 
 export function HomeEditorialHero() {
   return (
@@ -49,28 +39,6 @@ export function HomeEditorialHero() {
           </Link>
         </div>
       </div>
-    </section>
-  );
-}
-
-export async function HomeEditorialPicks() {
-  const results = await Promise.all(featuredIds.map(fetchProduct));
-  const products = results.flatMap((product) => {
-    if (!product?.inStock) return [];
-    const { images, ...card } = product;
-    return [{ ...card, primaryImageUrl: card.primaryImageUrl ?? images.find((image) => image.isPrimary)?.imageUrl ?? images[0]?.imageUrl ?? null }];
-  });
-  if (products.length === 0) return null;
-
-  return (
-    <section aria-labelledby="home-picks-heading" className="mx-auto max-w-7xl px-4 pb-2 pt-9 sm:px-8 sm:pt-14">
-      <div className="mb-5 flex flex-wrap items-end justify-between gap-2 sm:mb-7">
-        <h2 id="home-picks-heading" className="font-serif text-3xl leading-tight text-[#6f1428] sm:text-4xl">Pieces to celebrate in</h2>
-        <Link href="/shop/christmas-edit" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#6f1428] underline underline-offset-4">
-          View the collection <span aria-hidden="true">&rarr;</span>
-        </Link>
-      </div>
-      <ProductGrid products={products} dense />
     </section>
   );
 }

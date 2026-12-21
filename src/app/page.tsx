@@ -1,19 +1,16 @@
 import YearEndOfferPopup from "@/components/YearEndOfferPopup";
 import Link from "next/link";
-import { Suspense } from "react";
 import TailoringWhatsApp from "@/components/TailoringWhatsApp";
 import Header from "@/components/Header";
 import { collectionNames } from "@/data/categories";
 import { ChristmasSaleBanner } from "@/components/ChristmasHero";
-import { HomeEditorialHero, HomeEditorialPicks } from "@/components/HomeEditorial";
+import { HomeEditorialHero } from "@/components/HomeEditorial";
 import HowWeWorkSection from "@/components/HowWeWorkSection";
 import OffersSection from "@/components/OffersSection";
 import CategorySection from "@/components/CategorySection";
 import FeaturedVideoSection from "@/components/FeaturedVideoSection";
 import TrustBar from "@/components/TrustBar";
 import { HeartIcon, NeedleIcon } from "@/components/icons";
-
-export const maxDuration = 30;
 
 export default function Home() {
   return (
@@ -22,9 +19,6 @@ export default function Home() {
       <YearEndOfferPopup />
       <main className="christmas-home flex-1">
         <HomeEditorialHero />
-        <Suspense fallback={null}>
-          <HomeEditorialPicks />
-        </Suspense>
         <CategorySection />
         <section aria-labelledby="home-tailoring-heading" className="mx-auto mb-5 sm:mb-8 max-w-[90rem] px-4 pt-2 sm:px-7 sm:pt-6">
           <div className="flex flex-col gap-2.5 rounded-xl sm:gap-4 sm:rounded-2xl border border-[var(--cherry)]/15 bg-[#f8e7eb]/55 p-3 sm:p-6 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
