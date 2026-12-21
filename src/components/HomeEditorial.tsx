@@ -44,7 +44,7 @@ export function HomeEditorialHero() {
   }, [current]);
 
   return (
-    <section aria-labelledby="home-editorial-heading" className="year-end-hero relative isolate flex flex-col overflow-hidden bg-[#f6e7d5]" style={{ minHeight: "100svh" }}>
+    <section aria-labelledby="home-editorial-heading" className="relative isolate flex min-h-lvh flex-col overflow-hidden bg-[#f6e7d5] pt-[var(--home-header-height,89px)] md:min-h-svh md:pt-[var(--home-header-height,101px)]">
       <div className="pointer-events-none absolute inset-0">
         {photos.map(({ name, position }, index) => (
           <Image
@@ -79,7 +79,7 @@ export function HomeEditorialHero() {
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[var(--home-header-height,89px)] bg-linear-to-b from-[#f6e7d5] via-[#f6e7d5]/70 to-transparent md:hidden" />
       </div>
 
-      <div className="relative mt-auto px-5 pb-20 pt-24 text-left text-white md:px-[7vw] md:pb-[clamp(4rem,12vh,8rem)] md:pt-14 md:text-[#382724]">
+      <div className="relative mt-auto px-5 pb-[calc(5rem+100lvh-100svh)] pt-24 text-left text-white md:px-[7vw] md:pb-[clamp(4rem,12vh,8rem)] md:pt-14 md:text-[#382724]">
         <h1 id="home-editorial-heading" className="max-w-[13ch] font-serif text-[clamp(2.5rem,10vw,3.75rem)] leading-[0.98] tracking-tight text-[#fff8ef] md:max-w-[12ch] md:text-[clamp(3.75rem,6.2vw,7rem)] md:text-[#6f1428]">
           A Little Festive Magic
         </h1>
