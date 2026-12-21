@@ -17,7 +17,7 @@ export default function Home() {
     <>
       <Header />
       <YearEndOfferPopup />
-      <main className="christmas-home flex-1">
+      <main className="christmas-home flex-1" style={{ "--color-cream": "#fff" } as React.CSSProperties}>
         <HomeEditorialHero />
         <CategorySection />
         <section aria-labelledby="home-tailoring-heading" className="mx-auto mb-5 sm:mb-8 max-w-[90rem] px-4 pt-2 sm:px-7 sm:pt-6">
