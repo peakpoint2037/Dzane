@@ -29,35 +29,34 @@ export function HomeEditorialHero() {
   }, [current]);
 
   return (
-    <section aria-labelledby="home-editorial-heading" className="year-end-hero flex flex-col bg-[#f6e7d5]" style={{ minHeight: "100svh" }}>
-      <div className="relative flex flex-1 flex-col md:justify-center">
-        <div className="relative -mt-[var(--home-header-height,89px)] min-h-[calc(16rem+var(--home-header-height,89px))] flex-1 overflow-hidden md:absolute md:inset-x-0 md:bottom-0 md:top-[calc(-1*var(--home-header-height,101px))] md:mt-0">
-          {photos.map(({ name, position }, index) => (
-            <Image
-              key={name}
-              src={`/images/home-wallpaper-${name}.webp`}
-              alt=""
-              fill
-              preload={index === 0}
-              sizes="100vw"
-              style={{ objectPosition: `${position} 20%` }}
-              className={`object-cover transition-opacity duration-700 motion-reduce:transition-none ${index === current ? "opacity-100" : "opacity-0"}`}
-            />
-          ))}
-          <div aria-hidden="true" className="absolute inset-0 hidden bg-linear-to-r from-[#f6e7d5]/80 via-[#f6e7d5]/15 to-transparent md:block" />
-        </div>
+    <section aria-labelledby="home-editorial-heading" className="year-end-hero relative isolate flex flex-col overflow-hidden bg-[#f6e7d5]" style={{ minHeight: "100svh" }}>
+      <div className="pointer-events-none absolute inset-0">
+        {photos.map(({ name, position }, index) => (
+          <Image
+            key={name}
+            src={`/images/home-wallpaper-${name}.webp`}
+            alt=""
+            fill
+            preload={index === 0}
+            sizes="100vw"
+            style={{ objectPosition: `${position} 20%` }}
+            className={`object-cover transition-opacity duration-700 motion-reduce:transition-none ${index === current ? "opacity-100" : "opacity-0"}`}
+          />
+        ))}
+        <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-[#281713]/95 via-[#281713]/10 via-55% to-transparent md:bg-linear-to-r md:from-[#f6e7d5]/85 md:via-[#f6e7d5]/35 md:via-45% md:to-transparent" />
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[calc(var(--home-header-height,89px)+1.5rem)] bg-linear-to-b from-[#f6e7d5] via-[#f6e7d5]/70 to-transparent md:hidden" />
+      </div>
 
-        <div className="relative px-5 pb-5 pt-5 text-center text-[#382724] md:px-[8vw] md:pb-20 md:pt-10 md:text-left">
-          <h1 id="home-editorial-heading" className="font-serif text-[clamp(2rem,5vw,5.5rem)] leading-[1.05] text-[#6f1428] md:max-w-[10ch]">
-            Dress for the occasion
-          </h1>
-          <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed md:mx-0 md:mt-5 md:text-base">
-            Festive sarees, ready-to-wear favourites and fabrics to make your own.
-          </p>
-          <Link href="/shop/christmas-edit" className="mt-4 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--cherry)] px-6 text-sm font-semibold text-white hover:brightness-110 focus-visible:ring-2 focus-visible:ring-[var(--cherry)] focus-visible:ring-offset-2 md:mt-6">
-            Shop Year-End Favourites <span aria-hidden="true">&rarr;</span>
-          </Link>
-        </div>
+      <div className="relative mt-auto px-5 pb-20 pt-24 text-left text-white md:px-[7vw] md:pb-[clamp(4rem,12vh,8rem)] md:pt-14 md:text-[#382724]">
+        <h1 id="home-editorial-heading" className="max-w-[13ch] font-serif text-[clamp(2.5rem,10vw,3.75rem)] leading-[0.98] tracking-tight text-[#fff8ef] md:max-w-[12ch] md:text-[clamp(3.75rem,6.2vw,7rem)] md:text-[#6f1428]">
+          Dress for the occasion
+        </h1>
+        <p className="mt-3 max-w-[32ch] text-sm leading-relaxed md:mt-5 md:text-[clamp(1rem,1.3vw,1.25rem)]">
+          Festive sarees, ready-to-wear favourites and fabrics to make your own.
+        </p>
+        <Link href="/shop/christmas-edit" className="mt-4 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--cherry)] px-6 text-sm font-semibold text-white hover:brightness-110 focus-visible:ring-2 focus-visible:ring-[var(--cherry)] focus-visible:ring-offset-2 md:mt-6">
+          Shop Year-End Favourites <span aria-hidden="true">&rarr;</span>
+        </Link>
       </div>
     </section>
   );
