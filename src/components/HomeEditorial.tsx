@@ -5,9 +5,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const photos = [
+  { name: "rust-kurta", position: "81%" },
   { name: "ivory-dupatta", position: "79%" },
   { name: "seated-red", position: "83%" },
-  { name: "rust-kurta", position: "81%" },
   { name: "black-saree", position: "84%" },
   { name: "blush-dress", position: "79%" },
   { name: "crimson-churidar", position: "71%" },
