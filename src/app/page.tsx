@@ -1,3 +1,4 @@
+import YearEndOfferPopup from "@/components/YearEndOfferPopup";
 import Link from "next/link";
 import TailoringWhatsApp from "@/components/TailoringWhatsApp";
 import Header from "@/components/Header";
@@ -14,6 +15,7 @@ export default function Home() {
   return (
     <>
       <Header />
+      <YearEndOfferPopup />
       <main className="christmas-home flex-1">
         <ChristmasHero />
         <CategorySection />
