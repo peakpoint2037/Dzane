@@ -33,18 +33,16 @@ export function HomeEditorialHero() {
         {photos.map(({ name, position }, index) => (
           <Image
             key={name}
-            src={`/images/home-wallpaper-${name}.webp`}
+            src={`/images/home-wallpaper-${name}-hd.webp`}
             alt=""
             fill
             preload={index === 0}
-            quality={90}
-            sizes="(width < 48rem) min(1672px, max(100vw, 177.7svh)), 100vw"
             style={{ objectPosition: `${position} 20%` }}
             className={`object-cover transition-opacity duration-700 motion-reduce:transition-none ${index === current ? "opacity-100" : "opacity-0"}`}
           />
         ))}
-        <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-[#281713]/95 via-[#281713]/10 via-55% to-transparent md:bg-linear-to-r md:from-[#f6e7d5]/85 md:via-[#f6e7d5]/35 md:via-45% md:to-transparent" />
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[calc(var(--home-header-height,89px)+1.5rem)] bg-linear-to-b from-[#f6e7d5] via-[#f6e7d5]/70 to-transparent md:hidden" />
+        <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-[#281713]/95 via-[#281713]/5 via-49% to-transparent md:bg-linear-to-r md:from-[#f6e7d5]/85 md:via-[#f6e7d5]/35 md:via-45% md:to-transparent" />
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[var(--home-header-height,89px)] bg-linear-to-b from-[#f6e7d5] via-[#f6e7d5]/70 to-transparent md:hidden" />
       </div>
 
       <div className="relative mt-auto px-5 pb-20 pt-24 text-left text-white md:px-[7vw] md:pb-[clamp(4rem,12vh,8rem)] md:pt-14 md:text-[#382724]">
