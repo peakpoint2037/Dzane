@@ -10,7 +10,6 @@ const photos = [
   { name: "seated-red", position: "83%" },
   { name: "black-saree", position: "84%" },
   { name: "blush-dress", position: "79%" },
-  { name: "teal-ledge", position: "79%" },
   { name: "rust-brown-smile", position: "81%" },
   { name: "lemon-yellow", position: "80%" },
 ];
