@@ -6,7 +6,7 @@ import ComingSoon from "@/components/ComingSoon";
 import ProductBrowser from "@/components/ProductBrowser";
 import { getSalePrice, isChristmasSaleActive, saleName } from "@/data/saleSkus";
 import { fetchSaleProducts } from "@/lib/products";
-import sweetDealsPhoto from "../../../../public/images/sweet-deals-christmas-portrait.webp";
+import saleBannerPhoto from "../../../../public/images/home-wallpaper-rust-brown-smile-hd.webp";
 
 export const maxDuration = 30;
 
@@ -39,9 +39,9 @@ export default async function SalePage() {
       <main className="flex-1 bg-[#faf7f2]">
         <CollectionBanner
           title={saleName}
-          image={sweetDealsPhoto}
-          imageAlt="Red floral outfit in a Kerala garden decorated for Christmas"
-          imagePosition="object-[center_22%]"
+          image={saleBannerPhoto}
+          imageAlt="Model wearing a rust-brown kurta against a sunlit cream wall"
+          imagePosition="object-[86%_top] md:object-[right_top]"
         >
           Browse current offers. Order through WhatsApp.
         </CollectionBanner>
