@@ -22,7 +22,7 @@ export function HomeEditorialHero() {
 
     const timer = window.setTimeout(() => {
       setCurrent((index) => (index + 1) % photos.length);
-    }, 5500);
+    }, 4000);
     return () => window.clearTimeout(timer);
   }, [current]);
 
