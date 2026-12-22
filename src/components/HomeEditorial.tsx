@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 
 const photos = [
   { name: "rust-kurta", position: "81%" },
@@ -54,29 +54,29 @@ export function HomeEditorialHero() {
             fill
             preload={index === 0}
             style={{ objectPosition: `${position} 20%` }}
-            className={`object-cover transition-opacity duration-700 motion-reduce:transition-none ${index === current ? "opacity-100" : "opacity-0"}`}
+            className={`object-cover contrast-[1.04] transition-opacity md:contrast-100 duration-700 motion-reduce:transition-none ${index === current ? "opacity-100" : "opacity-0"}`}
           />
         ))}
-        <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-[#281713]/95 via-[#281713]/5 via-49% to-transparent md:bg-linear-to-r md:from-[#f6e7d5]/85 md:via-[#f6e7d5]/35 md:via-45% md:to-transparent" />
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_12%_12%,#ffd48c45,transparent_45%),radial-gradient(ellipse_at_90%_92%,#9e24432e,transparent_42%)]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-[#281713]/95 via-transparent via-47% to-transparent md:bg-linear-to-r md:from-[#f6e7d5]/85 md:via-[#f6e7d5]/35 md:via-45% md:to-transparent" />
+        <div aria-hidden="true" className="absolute inset-0 hidden md:block bg-[radial-gradient(ellipse_at_12%_12%,#ffd48c45,transparent_45%),radial-gradient(ellipse_at_90%_92%,#9e24432e,transparent_42%)]" />
         <div aria-hidden="true" className="absolute inset-0">
           {snowflakes.map(({ left, top, size, duration, delay }) => (
             <span
               key={left}
-              className="year-end-flake drop-shadow-[0_1px_2px_#45291c]"
+              className="year-end-flake text-[length:calc(var(--flake-size)*0.55)] drop-shadow-[0_1px_2px_#45291c] md:text-[length:var(--flake-size)]"
               style={{
                 left: `${left}%`,
                 top: `${top}%`,
-                fontSize: size,
+                "--flake-size": `${size}px`,
                 animationDuration: `${duration}s`,
                 animationDelay: `${delay}s`,
-              }}
+              } as CSSProperties}
             >
-              &#10052;
+              &#10052;&#65038;
             </span>
           ))}
         </div>
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[var(--home-header-height,89px)] bg-linear-to-b from-[#f6e7d5] via-[#f6e7d5]/70 to-transparent md:hidden" />
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[var(--home-header-height,89px)] bg-linear-to-b from-[#f6e7d5] via-[#f6e7d5]/45 to-transparent md:hidden" />
       </div>
 
       <div className="relative mt-auto px-5 pb-[calc(5rem+100lvh-100svh)] pt-24 text-left text-white md:px-[7vw] md:pb-[clamp(4rem,12vh,8rem)] md:pt-14 md:text-[#382724]">
