@@ -43,10 +43,12 @@ export default function Home() {
         <ChristmasSaleBanner />
         <TrustBar />
         <FeaturedVideoSection
-          id="plum-floral-video"
-          title="Plum Floral, in Motion"
-          source="/videos/dzane-plum-floral.mp4"
-          poster="/images/dzane-plum-floral-poster.webp"
+          id="dzane-in-motion"
+          title="DZANE in Motion"
+          playOnDemand
+          hdrSource="/videos/dzane-motion-hdr.mp4"
+          source="/videos/dzane-motion.mp4"
+          poster="/images/dzane-motion-poster.webp"
           href="/shop/readymade-wear"
           linkLabel={`Shop ${collectionNames.readyToWear}`}
         />
