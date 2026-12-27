@@ -19,10 +19,15 @@ const discountedChuridarIds: readonly string[] = [
   "dd58ebfa-d71b-4c8b-90fa-e37c3e0e02f4", // Olive
 ];
 
+// Keep the last advertised price visible for these sets after they sell out.
+const soldOutSalePrices = new Map<string, number>([
+  ["885d9ab4-0b3d-41ec-b607-40c9af0e78f1", 2399], // Ivory Holly
+  ["05aa0c43-3b75-45a9-8fbc-e8399d0d2982", 2399], // Cinnamon Grace
+]);
+
 const discountedReadyToWearIds: readonly string[] = [
   "7a58902a-7a33-4e28-b8cb-06bc74dc76c4",
-  "885d9ab4-0b3d-41ec-b607-40c9af0e78f1",
-  "05aa0c43-3b75-45a9-8fbc-e8399d0d2982",
+  ...soldOutSalePrices.keys(),
 ];
 
 const fixedReadyToWearPrices = new Map<string, number>([
@@ -82,7 +87,7 @@ export const isChristmasSaleActive =
   regularSalePrices.size > 0;
 
 function getSaleDiscount(product: PublicProduct): number {
-  if (!product.inStock || product.sellingPrice <= 0) return 0;
+  if (product.sellingPrice <= 0) return 0;
   if (discountedSareeIds.includes(product.id)) return christmasDiscount;
   if (discountedChuridarIds.includes(product.id)) return churidarDiscount;
   if (discountedReadyToWearIds.includes(product.id)) return readyToWearDiscount;
@@ -90,9 +95,14 @@ function getSaleDiscount(product: PublicProduct): number {
 }
 
 export function getSalePrice(product: PublicProduct): number | null {
+  if (!product.inStock) {
+    const lastPrice = soldOutSalePrices.get(product.id);
+    return lastPrice !== undefined && lastPrice < product.sellingPrice ? lastPrice : null;
+  }
+
   const fixedPrice = regularSalePrices.get(product.id) ?? fixedReadyToWearPrices.get(product.id) ?? fixedFabricPrices.get(product.id);
   if (fixedPrice !== undefined) {
-    return product.inStock && fixedPrice < product.sellingPrice ? fixedPrice : null;
+    return fixedPrice < product.sellingPrice ? fixedPrice : null;
   }
 
   const discount = getSaleDiscount(product);
