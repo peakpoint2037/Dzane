@@ -45,12 +45,10 @@ export default function Home() {
         <FeaturedVideoSection
           id="dzane-in-motion"
           title="DZANE in Motion"
-          playOnDemand
-          hdrSource="/videos/dzane-motion-hdr.mp4"
-          source="/videos/dzane-motion.mp4"
-          poster="/images/dzane-motion-poster.webp"
-          href="/shop/readymade-wear"
-          linkLabel={`Shop ${collectionNames.readyToWear}`}
+          source="/videos/dzane-ember-brown.mp4"
+          poster="/images/dzane-ember-brown.webp"
+          href="/product/4b04420b-30ae-40e8-9db4-d4b5a4299b89"
+          linkLabel="Shop Ember Brown Embroidered Kurta"
         />
         <FeaturedVideoSection
           id="lemon-blossom-video"

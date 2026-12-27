@@ -6,9 +6,7 @@ type FeaturedVideoProps = {
   id: string;
   title: string;
   source: string;
-  hdrSource?: string;
   poster: string;
-  playOnDemand?: boolean;
   href: string;
   linkLabel: string;
   children?: ReactNode;
@@ -18,9 +16,7 @@ export default function FeaturedVideoSection({
   id,
   title,
   source,
-  hdrSource,
   poster,
-  playOnDemand,
   href,
   linkLabel,
   children,
@@ -34,13 +30,7 @@ export default function FeaturedVideoSection({
             {title}
           </h2>
         </div>
-        <FeaturedVideoPlayer
-          id={id}
-          source={source}
-          hdrSource={hdrSource}
-          poster={poster}
-          playOnDemand={playOnDemand}
-        />
+        <FeaturedVideoPlayer id={id} source={source} poster={poster} />
         <div className="mt-6 text-center">
           {children && (
             <div className="mx-auto mb-6 max-w-xl space-y-2 px-6 text-sm text-ink/80 sm:text-base">

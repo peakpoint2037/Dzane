@@ -26,6 +26,7 @@ const discountedReadyToWearIds: readonly string[] = [
 ];
 
 const fixedReadyToWearPrices = new Map<string, number>([
+  ["4b04420b-30ae-40e8-9db4-d4b5a4299b89", 2399], // Ember Brown Embroidered Kurta
   ["d02f1068-4dea-4ffc-8e3a-6eda5954590c", 2399], // Pistachio Bloom Churidar Set
   ["326425da-7ef6-4c81-b412-698b98813bfc", 699], // Berry Floral Straight Top
   ["c490244b-9e3f-441f-ae2d-86cda43fbc93", 1099], // Peach Everyday Motif Kurta
